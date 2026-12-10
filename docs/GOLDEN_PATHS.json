@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0",
+  "project": "Project ASCEND 2",
+  "principle": "Single canonical owner per concept (ADR-001). Never duplicate logic across modules.",
+  "owners": {
+    "config": {
+      "module": "ascend2/config.py",
+      "responsibility": "Runtime paths, local gitignored keys/ascend.env loading, port/host/Tailscale settings. Zero committed secrets or PII.",
+      "protected_by": ["tests/test_governance_guards.py", "tests/test_adversarial_fuzz.py"]
+    },
+    "profile": {
+      "module": "ascend2/profile.py",
+      "responsibility": "Verified candidate record for Robert Cedric Jude, 6 validated career tracks, and explicit epistemic non-claims boundary.",
+      "protected_by": ["tests/test_outcomes_and_ats_resume.py", "tests/test_governance_guards.py"]
+    },
+    "storage": {
+      "module": "ascend2/storage.py",
+      "responsibility": "Compact indexed WAL-mode SQLite schema, single-instance session lock, verified online backup and isolated restore integrity.",
+      "protected_by": ["tests/test_storage_and_perf.py"]
+    },
+    "extract": {
+      "module": "ascend2/extract.py",
+      "responsibility": "Typed PostingFacts extraction (deterministic baseline + pluggable free-tier LLM reader) and deterministic verbatim quote verifier.",
+      "protected_by": ["tests/test_extract_and_quotes.py", "tests/test_invariants_and_mutations.py", "tests/test_adversarial_fuzz.py"]
+    },
+    "policy": {
+      "module": "ascend2/policy.py",
+      "config": "config/policy.yaml",
+      "responsibility": "Declarative plain-text policy loader, deterministic hard exclusions (salary, remote negation, commute, terms, two-tier domain/sub-unit, hard creds, source integrity), and 3-state condition evaluator (PASS/FAIL/UNKNOWN).",
+      "protected_by": ["tests/test_calibration_corpus.py", "tests/test_invariants_and_mutations.py"]
+    },
+    "rank": {
+      "module": "ascend2/rank.py",
+      "responsibility": "Transparent Expected Value (EV) ranker, empirical base-rate uncertainty discounting, honest freshness multiplier strictly from posted_at, Ask-at-first-contact badges, and Stretch/Borderline routing.",
+      "protected_by": ["tests/test_calibration_corpus.py", "tests/test_storage_and_perf.py", "tests/test_invariants_and_mutations.py"]
+    },
+    "measure": {
+      "module": "ascend2/measure.py",
+      "responsibility": "Weekly stratified 30-job sampling, Precision & False-Negative/Hide-Rate metrics, pre-release policy diff & shadow comparison, and decoupled extraction-accuracy benchmark.",
+      "protected_by": ["tests/test_measure_and_diff.py", "tests/test_extract_and_quotes.py"]
+    },
+    "coverage": {
+      "module": "ascend2/coverage.py",
+      "config": "config/universe.yaml",
+      "responsibility": "Curated 6-track employer universe, polite ATS/feed collectors (Greenhouse, Ashby, Lever, Pinpoint, SmartRecruiters, Workable, Workday CXS, HigherEd/EdTech RSS, USAJOBS, Jooble), bounded primary-source lead resolution, and budgeted daily research sessions.",
+      "protected_by": ["tests/test_coverage_and_visibility.py"]
+    },
+    "outcomes": {
+      "module": "ascend2/outcomes.py",
+      "responsibility": "Application lifecycle tracking, north-star KPIs (Interviews/Month, Apps/Week, Median Days to Apply), empirical category-count base-rate updates, and ATS-safe single-column PDF/DOCX/TXT application prep.",
+      "protected_by": ["tests/test_outcomes_and_ats_resume.py"]
+    },
+    "visibility": {
+      "module": "ascend2/visibility.py",
+      "responsibility": "Daily sanitized status_snapshot.json and research_health.json export with strict zero-PII and zero-secret guarantees.",
+      "protected_by": ["tests/test_coverage_and_visibility.py", "tests/test_adversarial_fuzz.py"]
+    },
+    "web": {
+      "module": "ascend2/web/app.py",
+      "responsibility": "Action-first responsive desktop/mobile FastAPI dashboard (Apply Now default, Weekly Measurement, Applications/Outcomes, Coverage/Health) with Tailscale ASCEND_ALLOWED_LOGINS privacy guard.",
+      "protected_by": ["tests/test_web_e2e.py"]
+    }
+  }
+}

@@ -1,0 +1,143 @@
+# Project ASCEND 2 — Declarative Plain-Text Policy Table (Single Source of Truth)
+# Evaluated strictly against verified PostingFacts (never raw HTML/free text).
+policy_version: "2.0.0"
+
+compensation:
+  private_remote_floor_usd: 72000
+  ky_public_floor_usd: 75000
+  hybrid_attractive_floor_usd: 85000
+  annualize_hourly_multiplier: 2080
+
+geography:
+  home_city: "Frankfort, KY"
+  central_ky_commute_cities:
+    - "frankfort"
+    - "lexington"
+    - "georgetown"
+    - "versailles"
+    - "midway"
+    - "lawrenceburg"
+    - "shelbyville"
+    - "nicholasville"
+    - "winchester"
+    - "paris"
+    - "louisville"
+  regional_1day_commute_cities:
+    - "cincinnati"
+    - "covington"
+    - "newport, ky"
+    - "columbus, oh"
+    - "indianapolis"
+    - "nashville"
+    - "knoxville"
+    - "huntington, wv"
+    - "charleston, wv"
+    - "bowling green, ky"
+    - "richmond, ky"
+  max_hybrid_days_central_ky: 2
+  max_hybrid_days_regional: 1
+
+employment_terms:
+  excluded_types:
+    - "part_time"
+    - "adjunct"
+    - "temporary"
+    - "short_term_contract"
+    - "internship"
+    - "student_work_study"
+    - "hourly_gig"
+    - "heavy_weekend_mandatory"
+
+source_integrity:
+  min_meaningful_chars: 400
+  placeholder_employers:
+    - ""
+    - "unknown"
+    - "confidential"
+    - "n/a"
+    - "none"
+    - "employer"
+    - "company"
+    - "hiring company"
+    - "undisclosed"
+
+domain_exclusions:
+  # Employer-level excluded categories (non-overridable hard FAIL)
+  excluded_employer_domains:
+    - "healthcare_clinical"
+    - "pharma_biotech"
+    - "health_plan_pbm"
+    - "medical_staffing"
+    - "banking_lending"
+    - "accounting_investment"
+    - "insurance"
+    - "aviation_aerospace_defense"
+    - "heavy_engineering_oil_construction"
+    - "law_firm_legal_practice"
+    - "k12_classroom_school"
+    - "cold_commercial_sales"
+  # University / institution sub-unit exclusions (ONLY when hiring_unit matches, not partner units)
+  excluded_hiring_units:
+    - "school_of_medicine"
+    - "college_of_nursing"
+    - "pharmacy_dentistry_vet"
+    - "gme_ume_lcme"
+    - "clinical_allied_health"
+    - "academic_medical_center"
+    - "college_of_engineering_aviation"
+    - "law_school"
+  # Categories where compliance/academy Instructional Design is permitted if duties are learning-design
+  academy_id_exempt_domains:
+    - "tech_compliance_academy"
+
+hard_qualification_disqualifiers:
+  - "mandatory_phd"
+  - "mandatory_jd"
+  - "mandatory_rn_md_clinical_license"
+  - "mandatory_cpa"
+  - "mandatory_cs_se_degree"
+  - "executive_vp_dean_10plus_years"
+
+# Learnable preferred skills that MUST NEVER act as hard disqualifiers
+learnable_skills_never_hard_fail:
+  - "canvas"
+  - "blackboard"
+  - "d2l"
+  - "brightspace"
+  - "articulate"
+  - "storyline"
+  - "captivate"
+  - "wcag"
+  - "accessibility"
+  - "salesforce"
+  - "hubspot"
+  - "sql"
+  - "tableau"
+  - "jira"
+
+ev_ranking:
+  apply_now_threshold: 50.0
+  stretch_threshold: 40.0
+  base_rate_priors:
+    pay_unlisted: 0.78
+    ky_unlisted_on_us_remote: 0.92
+    hybrid_days_unclear: 0.65
+    employment_terms_unlisted: 0.96
+    territory_ambiguous: 0.72
+  freshness_multipliers:
+    fresh: 1.25       # <= 3 days
+    recent: 1.12      # 4-7 days
+    active: 1.00      # 8-30 days
+    stale: 0.45       # 31-60 days (hidden by default)
+    old: 0.15         # > 60 days (archived/hidden by default)
+    unknown: 0.80     # Date unknown (never in 24h-14d filters)
+  stale_after_days: 30
+  old_after_days: 60
+  track_weights:
+    higher_ed_id: 1.00
+    edtech_curriculum_pl: 1.00
+    edtech_partnerships: 0.94
+    edtech_solutions: 0.92
+    workforce_pmo_ops: 0.90
+    gov_sports_compliance_academy: 0.93
+    general_aligned: 0.72

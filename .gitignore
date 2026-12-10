@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+dist/
+build/
+
+# Secrets, PII & Local Runtime (NEVER COMMIT)
+keys/
+*.env
+.env
+.env.*
+data/
+logs/
+backups/
+exports/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.key
+*.enc
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

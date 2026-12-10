@@ -1,0 +1,783 @@
+# Project ASCEND 2 — Curated 6-Track Employer Universe (184 Live-Verified Clean Boards)
+universe_version: 2.5.0
+segments:
+  higher_ed_general:
+    label: General Higher Education (CTL, ID, Online Learning, Academic Ops)
+    track_id: higher_ed_id
+  edtech_curriculum_assessment:
+    label: EdTech, Curriculum Adoption, Coaching & Assessment
+    track_id: edtech_curriculum_pl
+  edtech_partnerships_solutions:
+    label: EdTech Customer/Partner Success, Corporate Learning & Technical Solutions
+    track_id: edtech_partnerships
+  civic_workforce_nonprofit:
+    label: Education, Civic, Humanities & Workforce Development Nonprofits/Services
+    track_id: workforce_pmo_ops
+  ky_public_and_adult_ed:
+    label: Public Sector, GovTech & Adult-Facing Education/Regulatory Roles
+    track_id: gov_sports_compliance_academy
+  sports_governance_and_tech_academy:
+    label: Sports Governance, Tech Operations & Non-Banking Academies
+    track_id: gov_sports_compliance_academy
+employers:
+- name: Coursera
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: coursera
+- name: Duolingo
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: duolingo
+- name: Khan Academy
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: khanacademy
+- name: Newsela
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: newsela
+- name: Amplify
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: amplify
+- name: Instructure
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: instructure
+- name: 2U
+  segment: higher_ed_general
+  ats: greenhouse
+  slug: 2u
+- name: Guild
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: guild
+- name: Guild (Ashby)
+  segment: civic_workforce_nonprofit
+  ats: ashby
+  slug: guild
+- name: Outschool
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: outschool
+- name: Brainly
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: brainly
+- name: Multiverse
+  segment: civic_workforce_nonprofit
+  ats: ashby
+  slug: multiverse
+- name: Springboard
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: springboard
+- name: General Assembly
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: generalassembly
+- name: Skillsoft
+  segment: edtech_partnerships_solutions
+  ats: greenhouse
+  slug: skillsoft
+- name: Degreed
+  segment: edtech_partnerships_solutions
+  ats: greenhouse
+  slug: degreed
+- name: Docebo
+  segment: edtech_partnerships_solutions
+  ats: ashby
+  slug: docebo
+- name: BetterUp
+  segment: edtech_partnerships_solutions
+  ats: ashby
+  slug: betterup
+- name: Learneo (Course Hero)
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: learneo
+- name: Clever
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: clever
+- name: ClassDojo
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: classdojo
+- name: Thinkific
+  segment: edtech_partnerships_solutions
+  ats: ashby
+  slug: thinkific
+- name: Articulate
+  segment: edtech_partnerships_solutions
+  ats: lever
+  slug: articulate
+- name: Leading Educators
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: leadingeducators
+- name: EdReports
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: edreports
+- name: Jobs for the Future (JFF)
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: jobsforthefuture
+- name: Handshake
+  segment: higher_ed_general
+  ats: ashby
+  slug: handshake
+- name: brightwheel
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: brightwheel
+- name: MagicSchool
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: magicschool
+- name: Campus.edu
+  segment: higher_ed_general
+  ats: ashby
+  slug: campus
+- name: Great Minds
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: greatminds
+- name: IXL Learning
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: ixllearning
+- name: GoGuardian
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: goguardian
+- name: Edmentum
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: edmentum
+- name: Teachstone
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: teachstone
+- name: D2L
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: d2l
+- name: Noodle
+  segment: higher_ed_general
+  ats: lever
+  slug: noodle
+- name: Stellic
+  segment: higher_ed_general
+  ats: ashby
+  slug: stellic
+- name: Element451
+  segment: higher_ed_general
+  ats: ashby
+  slug: element451
+- name: Teach For All
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: teachforall
+- name: Saga Education
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: sagaeducation
+- name: Amira Learning
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: amiralearning
+- name: Ello
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: ello
+- name: BrainPOP
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: brainpop
+- name: Edpuzzle
+  segment: edtech_curriculum_assessment
+  ats: lever
+  slug: edpuzzle
+- name: Seesaw
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: seesaw
+- name: SchoolStatus
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: schoolstatus
+- name: LearnUpon
+  segment: edtech_partnerships_solutions
+  ats: greenhouse
+  slug: learnupon
+- name: Absorb LMS
+  segment: edtech_partnerships_solutions
+  ats: ashby
+  slug: absorblms
+- name: Litmos
+  segment: edtech_partnerships_solutions
+  ats: greenhouse
+  slug: litmos
+- name: WalkMe
+  segment: edtech_partnerships_solutions
+  ats: lever
+  slug: walkme
+- name: Mindtickle
+  segment: edtech_partnerships_solutions
+  ats: lever
+  slug: mindtickle
+- name: Allego
+  segment: edtech_partnerships_solutions
+  ats: greenhouse
+  slug: allego
+- name: Correlation One
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: correlationone
+- name: Pathstream
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: pathstream
+- name: Udacity
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: udacity
+- name: Nava PBC
+  segment: ky_public_and_adult_ed
+  ats: greenhouse
+  slug: navapbc
+- name: Code for America
+  segment: ky_public_and_adult_ed
+  ats: greenhouse
+  slug: codeforamerica
+- name: Merit America
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: meritamerica
+- name: Accela
+  segment: ky_public_and_adult_ed
+  ats: greenhouse
+  slug: accela
+- name: CivicPlus
+  segment: ky_public_and_adult_ed
+  ats: greenhouse
+  slug: civicplus
+- name: OpenGov
+  segment: ky_public_and_adult_ed
+  ats: ashby
+  slug: opengov
+- name: Mark43
+  segment: ky_public_and_adult_ed
+  ats: greenhouse
+  slug: mark43
+- name: American Institutes for Research
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: americaninstitutesforresearch
+- name: Brookings Institution
+  segment: civic_workforce_nonprofit
+  ats: lever
+  slug: brookings
+- name: GitLab
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: gitlab
+- name: Zapier
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: zapier
+- name: Buffer
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: buffer
+- name: Elastic
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: elastic
+- name: Canonical
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: canonical
+- name: Wikimedia Foundation
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: wikimedia
+- name: Mozilla
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: mozilla
+- name: Gainsight
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: gainsight
+- name: Pendo
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: pendo
+- name: Teaching Lab
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: teachinglab
+- name: Education Development Center
+  segment: edtech_curriculum_assessment
+  ats: smartrecruiters
+  slug: EducationDevelopmentCenter
+- name: NWEA
+  segment: edtech_curriculum_assessment
+  ats: smartrecruiters
+  slug: NWEA
+- name: Cambium Learning Group
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: cambium
+- name: Vector Solutions
+  segment: edtech_partnerships_solutions
+  ats: ashby
+  slug: vectorsolutions
+- name: OpenSesame
+  segment: edtech_partnerships_solutions
+  ats: greenhouse
+  slug: opensesame
+- name: A24
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: a24
+- name: Spotify
+  segment: sports_governance_and_tech_academy
+  ats: lever
+  slug: spotify
+- name: Hudl
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: hudl
+- name: Teamworks
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: teamworks
+- name: PlayOn! Sports
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: playonsports
+- name: EducationSuperHighway
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: educationsuperhighway
+- name: Pursuit
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: pursuit
+- name: CivicActions
+  segment: ky_public_and_adult_ed
+  ats: greenhouse
+  slug: civicactions
+- name: Renaissance Learning
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: renaissancelearning-nam
+- name: CommonLit
+  segment: edtech_curriculum_assessment
+  ats: pinpoint
+  slug: commonlit
+- name: NoRedInk
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: noredink
+- name: Age of Learning
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: ageoflearninginc
+- name: Branching Minds
+  segment: edtech_curriculum_assessment
+  ats: workable
+  slug: branchingminds
+- name: Code.org
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: codeorg
+- name: Ellevation Education
+  segment: edtech_curriculum_assessment
+  ats: lever
+  slug: ellevationeducation
+- name: Jack Miller Center
+  segment: edtech_curriculum_assessment
+  ats: lever
+  slug: uaustin
+- name: Junior Achievement USA
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: juniorachievementusa
+- name: Kiddom
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: kiddom
+- name: Learning for Justice (SPLC)
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: southernpovertylawcenter
+- name: NovoEd
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: novoed
+- name: Prodigy Education
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: prodigy-education
+- name: StraighterLine
+  segment: edtech_curriculum_assessment
+  ats: lever
+  slug: straighterline
+- name: Teachable
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: teachablecareers
+- name: Teaching Strategies
+  segment: edtech_curriculum_assessment
+  ats: pinpoint
+  slug: teaching-strategies
+- name: The Princeton Review
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: theprincetonreview
+- name: Top Hat
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: top-hat
+- name: UnboundEd
+  segment: edtech_curriculum_assessment
+  ats: workable
+  slug: unbounded
+- name: Wayground (Quizizz)
+  segment: edtech_curriculum_assessment
+  ats: lever
+  slug: Wayground
+- name: Learning Policy Institute
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: learningpolicyinstitute
+- name: National Alliance for Public Charter Schools
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: nationalallianceforpubliccharterschools
+- name: Opportunity Education
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: opportunityeducationnetwork
+- name: The Learning Accelerator
+  segment: civic_workforce_nonprofit
+  ats: workable
+  slug: j
+- name: Understood
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: understood
+- name: Relay Graduate School
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: relaygraduateschoolofeducation
+- name: NPHub
+  segment: civic_workforce_nonprofit
+  ats: lever
+  slug: nphub
+- name: Coforma
+  segment: civic_workforce_nonprofit
+  ats: pinpoint
+  slug: coforma
+- name: University of Notre Dame
+  segment: higher_ed_general
+  ats: smartrecruiters
+  slug: my-applications
+- name: American Marketing Association
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: americanmarketingassociation
+- name: Anthropic
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: anthropic
+- name: Archivists Round Table of Metropolitan New York, Inc.
+  segment: civic_workforce_nonprofit
+  ats: ashby
+  slug: robert-rauschenberg-foundation
+- name: BetterHelp
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: betterhelpcom
+- name: Buildkite
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: buildkite
+- name: California Nurses Association / National Nurses Organizing Committee / National
+    Nurses United
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: nationalnursesunited
+- name: Cloudbeds
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: cloudbeds
+- name: Geothermal Energy Association
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: quaise
+- name: Hillel International
+  segment: higher_ed_general
+  ats: greenhouse
+  slug: hillel
+- name: Grüns
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: gruns
+- name: OpenAI
+  segment: civic_workforce_nonprofit
+  ats: ashby
+  slug: openai
+- name: Procare Solutions
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: procaresolutions
+- name: Smartling
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: smartling
+- name: Society of Publication Designers
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: thenewyorktimes
+- name: Colorado State University Global
+  segment: higher_ed_general
+  ats: greenhouse
+  slug: csuglobalfaculty
+- name: Headspace
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: hs
+- name: Augsburg University
+  segment: higher_ed_general
+  ats: smartrecruiters
+  slug: AugsburgUniversity-MinneapolisMN
+- name: College of Mount Saint Vincent
+  segment: higher_ed_general
+  ats: workable
+  slug: university-of-mount-saint-vincent
+- name: North Park University
+  segment: higher_ed_general
+  ats: workable
+  slug: north-park-university
+- name: Vox Media
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: voxmedia
+- name: Expensify
+  segment: civic_workforce_nonprofit
+  ats: ashby
+  slug: expensify
+- name: Kotter
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: kotterinternational
+- name: Side
+  segment: civic_workforce_nonprofit
+  ats: lever
+  slug: sideinc
+- name: SchoolMint
+  segment: edtech_partnerships_solutions
+  ats: greenhouse
+  slug: schoolmint
+- name: Turnitin
+  segment: higher_ed_general
+  ats: smartrecruiters
+  slug: Turnitin
+- name: EAB
+  segment: higher_ed_general
+  ats: greenhouse
+  slug: eab
+- name: LeagueApps
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: leagueapps
+- name: TRM Labs
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: trm-labs
+- name: InStride
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: instride
+- name: Transcend Education
+  segment: edtech_curriculum_assessment
+  ats: greenhouse
+  slug: transcendeducation
+- name: DataCamp
+  segment: edtech_partnerships_solutions
+  ats: greenhouse
+  slug: datacamp
+- name: Hone
+  segment: edtech_partnerships_solutions
+  ats: ashby
+  slug: hone
+- name: Culture Amp
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: cultureamp
+- name: Lattice
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: lattice
+- name: Notion
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: notion
+- name: Linear
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: linear
+- name: Airtable
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: airtable
+- name: Asana
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: asana
+- name: Figma
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: figma
+- name: Intercom
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: intercom
+- name: Peloton
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: peloton
+- name: Zwift
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: zwift
+- name: ProPublica
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: propublica
+- name: Chan Zuckerberg Initiative
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: chanzuckerberginitiative
+- name: Otter.ai
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: otter
+- name: Dropbox
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: dropbox
+- name: ClearGov
+  segment: ky_public_and_adult_ed
+  ats: greenhouse
+  slug: cleargov
+- name: Muck Rack
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: muckrack
+- name: Calendly
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: calendly
+- name: Lucid Software
+  segment: edtech_partnerships_solutions
+  ats: greenhouse
+  slug: lucidsoftware
+- name: Substack
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: substack
+- name: Strava
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: strava
+- name: Discord
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: discord
+- name: Reddit
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: reddit
+- name: Pinterest
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: pinterest
+- name: Airbnb
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: airbnb
+- name: Vercel
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: vercel
+- name: Qualtrics
+  segment: higher_ed_general
+  ats: greenhouse
+  slug: qualtrics
+- name: Preply
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: preply
+- name: Smartsheet
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: smartsheet
+- name: Descript
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: descript
+- name: Sprout Social
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: sproutsocial
+- name: Typeform
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: typeform
+- name: Klaviyo
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: klaviyo
+- name: Braze
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: braze
+- name: Mixpanel
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: mixpanel
+- name: Vitally
+  segment: edtech_partnerships_solutions
+  ats: ashby
+  slug: vitally
+- name: Planhat
+  segment: edtech_partnerships_solutions
+  ats: ashby
+  slug: planhat
+- name: William & Mary (Workday Canary)
+  segment: higher_ed_general
+  ats: workday
+  slug: wm/WM
+  workday_host: wm.wd1.myworkdayjobs.com
+  workday_tenant: wm
+  workday_site: WM
+feeds:
+- name: HigherEdJobs Instructional Design RSS
+  segment: higher_ed_general
+  kind: rss
+  url: https://www.higheredjobs.com/rss/categoryFeed.cfm?catID=147
+- name: HigherEdJobs Online/Distance Ed RSS
+  segment: higher_ed_general
+  kind: rss
+  url: https://www.higheredjobs.com/rss/categoryFeed.cfm?catID=210
+- name: EdSurge Jobs Feed
+  segment: edtech_curriculum_assessment
+  kind: rss
+  url: https://www.edsurge.com/jobs.rss

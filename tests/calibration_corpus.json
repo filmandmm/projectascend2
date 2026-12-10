@@ -1,0 +1,596 @@
+[
+  {
+    "id": "pos_01_ndnu_id",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "higher_ed_id",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "higher_ed", "work_arrangement": "remote", "pay_min": 82000.0, "pay_max": 94000.0, "employment_type": "full_time"},
+    "posting": {
+      "raw_employer_name": "Notre Dame de Namur University",
+      "title": "Instructional Designer - Educational Developer",
+      "location_raw": "Remote - US (Kentucky eligible)",
+      "posted_at": "2026-12-08T14:00:00Z",
+      "clean_text": "Department: Center for Teaching and Learning\nNotre Dame de Namur University seeks a full-time permanent Instructional Designer - Educational Developer to collaborate with faculty across Humanities, Social Sciences, and Education on online course architecture, authentic assessment design, and accessible Canvas experiences. You will lead faculty development workshops, build interactive digital learning modules, and evaluate student learning outcomes using course analytics. Work arrangement: 100% remote across all 50 states including Kentucky. Salary Range: $82,000 - $94,000 annually with full university benefits. Required: Master's degree in Education, Instructional Design, or related field and 3+ years of curriculum or instructional design experience. Preferred: Canvas LMS, Articulate Storyline, WCAG 2.1 familiarity."
+    }
+  },
+  {
+    "id": "pos_02_broad_uni_ctl_retreat",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "higher_ed_id",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "higher_ed", "work_arrangement": "remote", "remote_explicitly_negated": false, "employment_type": "full_time"},
+    "posting": {
+      "raw_employer_name": "Midwest State University",
+      "title": "Instructional Designer, Center for Teaching and Learning",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T10:00:00Z",
+      "clean_text": "Department: Center for Teaching and Learning\nMidwest State University is hiring a full-time Instructional Designer to partner with faculty on online degree programs, syllabus alignment, multimedia assessments, and educational technology adoption. This is a 100% remote role open nationwide across all 50 states with an annual 3-day on-site retreat for team planning. Note: This role is not eligible for relocation assistance because it is fully remote. Base salary: $79,000 - $88,000/year. Required: Master's degree in Educational Leadership, Curriculum, or Instructional Design; experience mentoring educators and revising assessments using learner performance data."
+    }
+  },
+  {
+    "id": "pos_03_broad_uni_college_of_ed",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "higher_ed_id",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "higher_ed", "hiring_unit_category": "general_higher_ed_unit", "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "State Flagship University",
+      "title": "Instructional Designer - Online Graduate Programs",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-08T12:00:00Z",
+      "clean_text": "Department: College of Education\nThe College of Education at State Flagship University seeks a full-time permanent Instructional Designer to design and continuously improve asynchronous and hybrid graduate education courses. While State Flagship University operates a separate hospital and medical campus elsewhere, this role sits exclusively within the College of Education supporting teacher-leader and educational-leadership faculty. 100% remote (Kentucky eligible). Hiring Range: $78,000 up to $90,000 annually. Qualifications: Master's degree in Education or related field; strong curriculum development and digital prototyping background."
+    }
+  },
+  {
+    "id": "pos_04_broad_uni_partner_med_guard",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "higher_ed_id",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "higher_ed", "hiring_unit_category": "general_higher_ed_unit"},
+    "posting": {
+      "raw_employer_name": "Great Lakes Public University",
+      "title": "Senior Educational Developer - Online Learning",
+      "location_raw": "Fully Remote (US - All 50 States)",
+      "posted_at": "2026-12-07T15:00:00Z",
+      "clean_text": "Department: Office of Online Learning\nGreat Lakes Public University seeks a full-time Senior Educational Developer in the central Office of Online Learning. You will lead university-wide pedagogy initiatives, course quality rubrics, and faculty workshops across Arts, Sciences, and Education, and occasionally partner with the School of Medicine and College of Nursing on campus-wide LMS transitions. Fully remote across all 50 states. Compensation: $85,000 - $98,000 per year. Required: Master's degree and 4+ years designing original curricula and mentoring instructors."
+    }
+  },
+  {
+    "id": "pos_05_commonlit_curriculum_pm",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "edtech_curriculum_pl",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "edtech", "work_arrangement": "remote", "pay_min": 85000.0, "pay_max": 98000.0},
+    "posting": {
+      "raw_employer_name": "CommonLit",
+      "title": "Project Manager, Curriculum Adoption",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T09:00:00Z",
+      "clean_text": "CommonLit is an education technology nonprofit expanding access to high-quality instructional materials and standards-aligned curriculum. We are hiring a full-time Project Manager, Curriculum Adoption to manage state and district curriculum adoption timelines, align instructional rubrics, coordinate cross-functional content and educator enablement teams, and track deliverables across major school systems. Fully remote in the US (Kentucky eligible). Salary Range: $85,000 - $98,000/year. Required: 4+ years in curriculum development, project management, or educator leadership; experience scaling original instructional programs."
+    }
+  },
+  {
+    "id": "pos_06_commonlit_pd_specialist",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "edtech_curriculum_pl",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "edtech", "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "CommonLit",
+      "title": "Professional Development Specialist",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-08T18:00:00Z",
+      "clean_text": "CommonLit seeks a full-time Professional Development Specialist to design and facilitate adult professional learning workshops for school leaders and teachers adopting CommonLit 360 curriculum. You will analyze district implementation data, create scalable adult learning resources, and coach instructional leaders on standards-aligned assessment and feedback loops. 100% remote in the US (all 50 states). Compensation: $78,000 - $88,000 annually. Preferred: Experience mentoring fellow educators and building curriculum from scratch."
+    }
+  },
+  {
+    "id": "pos_07_curriculum_associates_pl",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "edtech_curriculum_pl",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "edtech", "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "Curriculum Associates",
+      "title": "Professional Learning Specialist - ELA/Reading",
+      "location_raw": "Remote - US (Midwest/Southeast)",
+      "posted_at": "2026-12-09T11:00:00Z",
+      "clean_text": "Curriculum Associates is a leading EdTech and assessment organization partnering with districts nationwide. As a full-time Professional Learning Specialist, you will design adult educator workshops, translate assessment insights into actionable instructional plans, and guide district leaders through curriculum implementation. Fully remote with Kentucky eligible. Salary Range: $80,000 - $92,000 per year. Required: Bachelor's or Master's in Education and 4+ years of curriculum, assessment, or educator mentoring experience."
+    }
+  },
+  {
+    "id": "pos_08_curriculum_assoc_nj_territory_nuance",
+    "category": "uncertainty_3state",
+    "expected_bucket": "stretch",
+    "expected_track": "edtech_curriculum_pl",
+    "expected_hard_excluded": false,
+    "expected_ask_contains": ["regional territory"],
+    "expected_extraction": {"domain_category": "edtech", "territory_ambiguous": true},
+    "posting": {
+      "raw_employer_name": "Curriculum Associates",
+      "title": "Professional Learning Specialist (ELA) - New Jersey",
+      "location_raw": "New Jersey",
+      "posted_at": "2026-12-08T16:00:00Z",
+      "clean_text": "Curriculum Associates partners with school districts nationwide to elevate adult educator professional learning and standards-aligned ELA curriculum adoption. As a full-time permanent Professional Learning Specialist supporting partner districts in the New Jersey territory, you will facilitate workshops for educators and school leaders, analyze assessment data, and support implementation milestones. Base pay: $82,000 - $94,000/year. Required: 4+ years of curriculum design, adult educator coaching, and standards-aligned assessment."
+    }
+  },
+  {
+    "id": "pos_09_air_reading_partnerships",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "edtech_partnerships",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "edtech", "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "Air Reading",
+      "title": "School District Partnership Lead",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T08:30:00Z",
+      "clean_text": "Air Reading is an EdTech organization expanding evidence-based literacy outcomes in partnership with public school districts. We seek a full-time School District Partnership Lead to build consultative relationships with district superintendents, curriculum directors, and instructional leaders, guiding program adoption and long-term partner success. This is a consultative mission-driven partnership leadership role, not cold commission sales. Fully remote in the US (Kentucky eligible). Base Salary: $88,000 - $105,000 annually."
+    }
+  },
+  {
+    "id": "pos_10_lena_partner_success",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "edtech_partnerships",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "edtech", "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "LENA Foundation",
+      "title": "Partner Success Manager",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-08T20:00:00Z",
+      "clean_text": "LENA Foundation is a national education nonprofit using conversational analytics and educator coaching to strengthen early learning outcomes. As a full-time Partner Success Manager, you will onboard school district and community partners, monitor program implementation milestones, train adult coordinators, and drive multi-year partner retention and impact. 100% remote (all 50 states). Compensation: $78,000 - $89,000/year. Preferred: Salesforce familiarity, experience in education program coordination and stakeholder communication."
+    }
+  },
+  {
+    "id": "pos_11_newsela_solution_architect",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "edtech_solutions",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "edtech", "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "Newsela",
+      "title": "Solution Architect, Schoolytics by EveryDay Labs",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T13:00:00Z",
+      "clean_text": "Newsela is hiring a full-time Solution Architect for Schoolytics by EveryDay Labs to bridge school district instructional workflows with modern learning analytics and technical implementation. You will partner with district technology and curriculum leaders to configure data dashboards, prototype lightweight HTML/web reporting workflows, and enable educators to act on attendance and performance analytics. Fully remote across the US including Kentucky. Salary Range: $95,000 - $115,000 annually. Required: Strong fluency in school systems, data-driven instructional iteration, and hands-on technical prototyping (CS degree not required)."
+    }
+  },
+  {
+    "id": "pos_12_equus_pmo_manager",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "workforce_pmo_ops",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "workforce_services", "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "Equus Workforce Solutions",
+      "title": "Program Management Office Manager",
+      "location_raw": "Remote - US (Kentucky eligible)",
+      "posted_at": "2026-12-09T12:00:00Z",
+      "clean_text": "Equus Workforce Solutions delivers public workforce development, career readiness, and community operations programs nationwide. We are seeking a full-time permanent Program Management Office Manager to standardize project plans, oversee operational readiness, manage cross-functional milestones, audit compliance checklists, and coach regional program coordinators. 100% remote (Kentucky welcome). Base Salary: $92,000 - $108,000/year. Required: 5+ years in program management, structured operations, stakeholder coordination, and process improvement."
+    }
+  },
+  {
+    "id": "pos_13_equus_people_culture",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "workforce_pmo_ops",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "workforce_services", "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "Equus Workforce Solutions",
+      "title": "SR People and Culture Business Partner",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-08T15:00:00Z",
+      "clean_text": "Equus Workforce Solutions seeks a full-time SR People and Culture Business Partner to advise regional leaders on organizational development, leadership mentoring, talent enablement, policy implementation, and confidential employee relations records across our workforce services teams. Fully remote (all 50 states including Kentucky). Compensation: $88,000 - $102,000 annually. Required: Proven track record mentoring professionals, managing sensitive personnel operations, and implementing organizational improvements."
+    }
+  },
+  {
+    "id": "pos_14_jump450_pm",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "workforce_pmo_ops",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "media_digital_ops", "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "Jump 450 Media",
+      "title": "Project Manager",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T07:00:00Z",
+      "clean_text": "Jump 450 Media is a remote-first digital media operations and creative studio building data-driven campaigns and web workflows. We are hiring a full-time Project Manager to coordinate cross-functional timelines, manage stakeholder communications, standardize sprint/project workflows, and ensure high-quality deliverable execution across creative and technical teams. 100% remote (all 50 states). Salary Range: $82,000 - $95,000 per year. Required: 3+ years owning end-to-end project schedules, operations coordination, and workflow automation."
+    }
+  },
+  {
+    "id": "pos_15_trm_labs_academy_id",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "gov_sports_compliance_academy",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "tech_compliance_academy", "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "TRM Labs",
+      "title": "Instructional Designer, TRM Academy - Compliance",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T14:00:00Z",
+      "clean_text": "Department: TRM Academy - Compliance\nTRM Labs builds blockchain intelligence software and operates TRM Academy, a global training academy educating public-sector investigators and compliance professionals. We seek a full-time Instructional Designer to architect interactive compliance training courses, design certification assessments, build engaging web-based learning modules, and revise academy curricula using learner performance metrics. 100% remote (all 50 states including Kentucky). Base Salary: $105,000 - $125,000/year. Required: 4+ years designing structured curricula, assessments, and digital learning resources; regulatory compliance familiarity a strong plus."
+    }
+  },
+  {
+    "id": "pos_16_ky_public_agency_coord",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "gov_sports_compliance_academy",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "ky_public_agency", "is_ky_public": true, "pay_min": 78000.0, "pay_max": 86000.0},
+    "posting": {
+      "raw_employer_name": "Commonwealth of Kentucky - Public Protection Cabinet",
+      "title": "Regulatory Program Coordinator",
+      "location_raw": "Frankfort, KY (Hybrid - 2 days/week in office)",
+      "posted_at": "2026-12-08T11:00:00Z",
+      "clean_text": "The Commonwealth of Kentucky Public Protection Cabinet seeks a full-time permanent Regulatory Program Coordinator based in Frankfort, KY (hybrid 2 days per week in office, 3 days remote). You will oversee statewide licensing compliance, maintain confidential regulatory records, supervise field inspectors and officials, resolve operational deficiencies with regulated entities, and improve agency procedures. Salary Range: $78,000 - $86,000 annually with Kentucky state benefits."
+    }
+  },
+  {
+    "id": "pos_17_principal_id_corporate_guard",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "edtech_curriculum_pl",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"domain_category": "edtech", "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "Instructure",
+      "title": "Principal Instructional Designer",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T10:30:00Z",
+      "clean_text": "Instructure (maker of Canvas LMS) seeks a full-time Principal Instructional Designer to lead enterprise curriculum architecture, adult educator enablement programs, and interactive learning experiences for higher education and district partners. Fully remote across all 50 states. Compensation: $105,000 - $122,000 per year. Required: 5+ years of instructional design, program creation, and adult learning leadership."
+    }
+  },
+  {
+    "id": "pos_18_uncertainty_unlisted_pay_and_us_remote",
+    "category": "uncertainty_3state",
+    "expected_bucket": "apply_now",
+    "expected_track": "edtech_curriculum_pl",
+    "expected_hard_excluded": false,
+    "expected_ask_contains": ["Pay unlisted", "Remote (US) without state list"],
+    "expected_extraction": {"pay_min": null, "pay_max": null, "us_remote_unenumerated": true, "work_arrangement": "remote"},
+    "posting": {
+      "raw_employer_name": "Amplify",
+      "title": "Curriculum Implementation Manager",
+      "location_raw": "Remote — US",
+      "posted_at": "2026-12-09T15:00:00Z",
+      "clean_text": "Amplify is an EdTech and curriculum pioneer partnering with school systems nationwide to transform instructional materials and adult professional learning. As a full-time permanent Curriculum Implementation Manager, you will lead district curriculum adoption rollouts, facilitate educator coaching sessions, align standards-based assessments, and analyze implementation outcomes with district stakeholders. Remote — US. Competitive salary and comprehensive benefits package commensurate with experience. Required: Master's or Bachelor's in Education, proven curriculum design leadership, and strong project planning skills."
+    }
+  },
+  {
+    "id": "pos_19_long_distance_salary_sentence",
+    "category": "positive",
+    "expected_bucket": "apply_now",
+    "expected_track": "workforce_pmo_ops",
+    "expected_hard_excluded": false,
+    "expected_extraction": {"pay_min": 110000.0, "pay_max": 110000.0, "pay_period": "annual"},
+    "posting": {
+      "raw_employer_name": "Jobs for the Future (JFF)",
+      "title": "Development Operations & Program Manager",
+      "location_raw": "Remote - US (All 50 States)",
+      "posted_at": "2026-12-09T09:15:00Z",
+      "clean_text": "Jobs for the Future (JFF) is a national workforce development nonprofit driving equitable economic advancement and adult learning pathways. We seek a full-time permanent Development Operations & Program Manager to coordinate cross-functional workforce programs, oversee stakeholder deliverables, and refine operational workflows. Fully remote across all 50 states including Kentucky. The base salary for the Development Operations Manager starts at $110K/year with comprehensive benefits. Required: 4+ years in program management, operational leadership, and stakeholder coordination."
+    }
+  },
+  {
+    "id": "pos_20_grant_and_stipend_not_salary",
+    "category": "uncertainty_3state",
+    "expected_bucket": "apply_now",
+    "expected_track": "higher_ed_id",
+    "expected_hard_excluded": false,
+    "expected_ask_contains": ["Pay unlisted"],
+    "expected_extraction": {"pay_min": null, "pay_max": null, "pay_period": "unknown"},
+    "posting": {
+      "raw_employer_name": "Civic Education University",
+      "title": "Instructional Designer - Digital Learning",
+      "location_raw": "Remote - US (Kentucky eligible)",
+      "posted_at": "2026-12-09T12:00:00Z",
+      "clean_text": "Department: Center for Teaching and Learning\nCivic Education University received a $5,000,000 grant to modernize online humanities and social studies courses. We are hiring a full-time permanent Instructional Designer to collaborate with faculty on course architecture, interactive web learning tools, and assessment design. Fully remote (Kentucky eligible). Every team member receives a $500 home office stipend annually and full university benefits. Required: Master's degree in Education or Instructional Design and experience building original curricula."
+    }
+  },
+  {
+    "id": "neg_01_wm_jr10223_onsite_and_low_pay",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["COMP_BELOW_FLOOR", "REMOTE_NEGATED_ONSITE"],
+    "expected_extraction": {"work_arrangement": "onsite", "remote_explicitly_negated": true, "pay_min": 43000.0, "pay_max": 54000.0},
+    "posting": {
+      "raw_employer_name": "William & Mary",
+      "title": "Associate Program Manager (JR10223)",
+      "location_raw": "Williamsburg, VA",
+      "posted_at": "2026-12-08T10:00:00Z",
+      "structured_meta": {"remoteType": "Not eligible", "reqId": "JR10223"},
+      "clean_text": "Job Requisition: JR10223 Associate Program Manager\nDepartment: Gates Initiative in American Statecraft\nRemote Type - Not eligible\nPrimary Job Posting Location: Williamsburg, VA\nThe Associate Program Manager provides operational, administrative, financial, and event support for the Robert M. Gates Initiative in American Statecraft at William & Mary. Coordinates logistics, meetings, calendars, records, and on-site event setup and teardown. Note that remote work is not available for this role despite flexible campus event hours. Hiring Range: $43,000 up to $54,000 commensurate with experience. Worker Sub-Type: Regular (benefited)."
+    }
+  },
+  {
+    "id": "neg_02_gohealth_missing_emp_healthcare",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["DOMAIN_EXCLUDED"],
+    "expected_extraction": {"domain_category": "healthcare_clinical"},
+    "posting": {
+      "raw_employer_name": "Project Manager III",
+      "title": "Project Manager III",
+      "location_raw": "Remote",
+      "posted_at": "2026-12-08T10:00:00Z",
+      "clean_text": "Project Manager III Project Manager III GoHealth Urgent Care seeks a Project Manager III to oversee clinical urgent care center launches and patient care delivery workflows across partner health systems. Full-time remote."
+    }
+  },
+  {
+    "id": "neg_03_upmc_nursing_school",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["DOMAIN_EXCLUDED"],
+    "posting": {
+      "raw_employer_name": "UPMC Shadyside School of Nursing",
+      "title": "Project Manager III",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-08T10:00:00Z",
+      "clean_text": "Department: UPMC Shadyside School of Nursing\nUPMC Shadyside School of Nursing seeks a full-time Project Manager III to coordinate clinical nursing rotation schedules, simulation lab accreditation, and hospital nursing education initiatives across UPMC facilities. Salary: $80,000 - $92,000/year. Fully remote across the US."
+    }
+  },
+  {
+    "id": "neg_04_unr_med_subunit",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["SUBUNIT_EXCLUDED"],
+    "expected_extraction": {"hiring_unit_category": "school_of_medicine"},
+    "posting": {
+      "raw_employer_name": "University of Nevada, Reno",
+      "title": "Instructional Designer - UNR Med",
+      "location_raw": "Remote - US (All 50 States)",
+      "posted_at": "2026-12-09T08:00:00Z",
+      "clean_text": "Department: UNR Med School of Medicine\nThe University of Nevada, Reno School of Medicine (UNR Med) seeks a full-time Instructional Designer to design preclinical and clinical clerkship modules for medical students, support LCME accreditation standards, and build GME residency assessments. Fully remote across all 50 states. Salary Range: $82,000 - $95,000 annually."
+    }
+  },
+  {
+    "id": "neg_05_same_broad_uni_med_school",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["SUBUNIT_EXCLUDED"],
+    "expected_extraction": {"hiring_unit_category": "school_of_medicine"},
+    "posting": {
+      "raw_employer_name": "State Flagship University",
+      "title": "Instructional Designer",
+      "location_raw": "Remote - US (Kentucky eligible)",
+      "posted_at": "2026-12-08T12:00:00Z",
+      "clean_text": "Department: School of Medicine\nThe School of Medicine at State Flagship University seeks a full-time permanent Instructional Designer to build clinical case simulations for MD students and support Graduate Medical Education (GME) residency clerkships. 100% remote (Kentucky eligible). Hiring Range: $84,000 up to $96,000 annually. Required: Master's degree in Instructional Design or related field."
+    }
+  },
+  {
+    "id": "neg_06_embry_riddle_aviation",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["DOMAIN_EXCLUDED"],
+    "expected_extraction": {"domain_category": "aviation_aerospace_defense"},
+    "posting": {
+      "raw_employer_name": "Embry-Riddle Aeronautical University",
+      "title": "Curriculum Manager",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-08T10:00:00Z",
+      "clean_text": "Embry-Riddle Aeronautical University, the world's premier aviation and aerospace university, seeks a full-time remote Curriculum Manager to oversee flight training, aeronautical science, and aviation maintenance course architecture. 100% remote across all 50 states. Compensation: $85,000 - $95,000 annually."
+    }
+  },
+  {
+    "id": "neg_07_american_bankers_assoc",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["DOMAIN_EXCLUDED"],
+    "expected_extraction": {"domain_category": "banking_lending"},
+    "posting": {
+      "raw_employer_name": "American Bankers Association",
+      "title": "Instructional Designer - Banking Education",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T09:00:00Z",
+      "clean_text": "American Bankers Association is the banking industry's champion representing banks of all sizes across the United States. We seek a full-time Instructional Designer to create commercial banking, mortgage lending, and bank regulatory training programs for member banks. Fully remote (all 50 states). Salary Range: $88,000 - $102,000 annually."
+    }
+  },
+  {
+    "id": "neg_08_farmers_insurance",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["DOMAIN_EXCLUDED"],
+    "expected_extraction": {"domain_category": "insurance"},
+    "posting": {
+      "raw_employer_name": "Farmers Insurance Group",
+      "title": "Learning & Operations Program Manager",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T09:00:00Z",
+      "clean_text": "Farmers Insurance Group is a leading property and casualty insurance carrier. We seek a full-time remote Learning & Operations Program Manager to develop claims adjuster training, underwriting compliance guides, and agency operations playbooks. 100% remote across all 50 states. Salary Range: $90,000 - $105,000/year."
+    }
+  },
+  {
+    "id": "neg_09_affirm_consumer_lending",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["DOMAIN_EXCLUDED"],
+    "expected_extraction": {"domain_category": "banking_lending"},
+    "posting": {
+      "raw_employer_name": "Affirm",
+      "title": "Licensing Lead",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T10:00:00Z",
+      "clean_text": "Affirm is a consumer lending and buy now pay later financial technology company. As a full-time Licensing Lead, you will manage state money-transmitter and consumer lending license renewals, NMLS filings, and bank-partner lending compliance audits. Fully remote (all 50 states). Base Salary: $125,000 - $150,000/year."
+    }
+  },
+  {
+    "id": "neg_10_smithrx_pbm",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["DOMAIN_EXCLUDED"],
+    "expected_extraction": {"domain_category": "health_plan_pbm"},
+    "posting": {
+      "raw_employer_name": "SmithRx",
+      "title": "Senior Implementation Manager",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T10:00:00Z",
+      "clean_text": "SmithRx is a modern pharmacy benefit manager (PBM) lowering prescription drug costs for health plans and employers. We seek a full-time Senior Implementation Manager to onboard self-funded health plans, configure pharmacy benefit formularies, and coordinate clinical PBM data feeds. 100% remote. Compensation: $105,000 - $125,000 annually."
+    }
+  },
+  {
+    "id": "neg_11_scan_health_plan",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["DOMAIN_EXCLUDED"],
+    "posting": {
+      "raw_employer_name": "SCAN Health Plan",
+      "title": "Instructional Design Manager",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-08T10:00:00Z",
+      "clean_text": "SCAN Health Plan is a Medicare Advantage nonprofit health plan dedicated to keeping seniors healthy and independent. We are hiring a full-time remote Instructional Design Manager to build clinical utilization management and member services training. Fully remote. Salary Range: $98,000 - $114,000/year."
+    }
+  },
+  {
+    "id": "neg_12_dana_farber_clinical",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["DOMAIN_EXCLUDED"],
+    "posting": {
+      "raw_employer_name": "Dana-Farber Cancer Institute",
+      "title": "Senior Program Manager",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-08T10:00:00Z",
+      "clean_text": "Dana-Farber Cancer Institute is a world-renowned clinical oncology hospital and cancer institute. We seek a full-time remote Senior Program Manager to manage clinical operations workflows and oncology patient care protocols across hospital departments. Fully remote. Base salary: $95,000 - $110,000 annually."
+    }
+  },
+  {
+    "id": "neg_13_k12_classroom_teacher",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["K12_CLASSROOM"],
+    "expected_extraction": {"domain_category": "k12_classroom_school"},
+    "posting": {
+      "raw_employer_name": "Virtual Academy Charter Network",
+      "title": "High School Social Studies Teacher",
+      "location_raw": "Remote - Kentucky",
+      "posted_at": "2026-12-09T10:00:00Z",
+      "clean_text": "Virtual Academy Charter Network is seeking a full-time High School Social Studies Teacher to deliver daily live K-12 classroom instruction to 9th-12th grade adolescents, grade homework, manage student behavior, and hold parent-teacher conferences. Fully remote in Kentucky. Salary Range: $76,000 - $82,000/year."
+    }
+  },
+  {
+    "id": "neg_14_cold_quota_ae",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["COLD_SALES"],
+    "expected_extraction": {"domain_category": "cold_commercial_sales"},
+    "posting": {
+      "raw_employer_name": "EdScale SaaS Inc.",
+      "title": "Account Executive - Commercial Sales",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T10:00:00Z",
+      "clean_text": "EdScale SaaS Inc. is hiring a full-time quota-carrying Account Executive to drive outbound cold calling, prospect net-new commercial pipeline, negotiate software contracts, and hit aggressive monthly commission sales quotas. 100% remote across all 50 states. Base Salary: $85,000 - $95,000 + uncapped commission."
+    }
+  },
+  {
+    "id": "neg_15_vp_phd_exec_10plus",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["HARD_CREDENTIAL_DISQUALIFIER"],
+    "posting": {
+      "raw_employer_name": "Pacific Liberal Arts University",
+      "title": "Vice President of Academic Affairs & Provost",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-08T10:00:00Z",
+      "clean_text": "Pacific Liberal Arts University seeks a full-time Vice President of Academic Affairs & Provost to lead all academic colleges and institutional strategy. Required Qualifications: Ph.D. required from an accredited institution and 12+ years of senior executive administration in higher education administration. Fully remote option available. Salary Range: $180,000 - $210,000/year."
+    }
+  },
+  {
+    "id": "neg_16_ky_explicit_exclusion",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["KY_EXCLUDED"],
+    "posting": {
+      "raw_employer_name": "BrightPath EdTech",
+      "title": "Instructional Designer",
+      "location_raw": "Remote - US",
+      "posted_at": "2026-12-09T10:00:00Z",
+      "clean_text": "BrightPath EdTech builds digital curriculum and adult professional learning tools for educators. We are hiring a full-time permanent Instructional Designer to design standards-aligned units and interactive modules. Fully remote, however this role excludes KY and WV due to state payroll registration limits. Base Salary: $88,000 - $98,000/year."
+    }
+  },
+  {
+    "id": "neg_17_part_time_adjunct",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["EMPLOYMENT_TERMS"],
+    "posting": {
+      "raw_employer_name": "Horizon Community College",
+      "title": "Adjunct Instructional Design Facilitator",
+      "location_raw": "Remote - US (All 50 States)",
+      "posted_at": "2026-12-09T10:00:00Z",
+      "clean_text": "Department: Online Learning\nHorizon Community College seeks a part-time adjunct faculty facilitator to assist with online course templates for 15 hours per week on a semester-by-semester contract. 100% remote (Kentucky eligible). Compensation: $38/hour - $42/hour. Required: Master's degree in Education or Instructional Design."
+    }
+  },
+  {
+    "id": "neg_18_ky_public_below_75k_floor",
+    "category": "hard_negative",
+    "expected_bucket": "excluded",
+    "expected_hard_excluded": true,
+    "expected_exclusions_include": ["COMP_BELOW_FLOOR"],
+    "posting": {
+      "raw_employer_name": "Commonwealth of Kentucky - Department of Education",
+      "title": "Education Program Consultant",
+      "location_raw": "Frankfort, KY",
+      "posted_at": "2026-12-09T10:00:00Z",
+      "clean_text": "The Commonwealth of Kentucky Department of Education seeks a full-time permanent Education Program Consultant based in Frankfort, KY (hybrid 1 day per week in office) to support adult-facing district assessment and curriculum implementation statewide. Hiring Range: $68,000 up to $73,500 annually with Kentucky public pension and benefits."
+    }
+  },
+  {
+    "id": "edge_01_corrupt_unverified_source",
+    "category": "source_integrity",
+    "expected_bucket": "unverified",
+    "expected_hard_excluded": false,
+    "posting": {
+      "raw_employer_name": "",
+      "title": "Instructional Designer",
+      "location_raw": "Remote",
+      "posted_at": "2026-12-09T10:00:00Z",
+      "clean_text": "Instructional Designer remote role. Apply now to learn more."
+    }
+  },
+  {
+    "id": "edge_02_stale_85_days_old_discovered_today",
+    "category": "freshness",
+    "expected_freshness_tier": "old",
+    "expected_hard_excluded": false,
+    "posting": {
+      "raw_employer_name": "Coursera",
+      "title": "Instructional Designer - Higher Ed Partnerships",
+      "location_raw": "Remote - US (All 50 States)",
+      "posted_at": "2026-09-15T10:00:00Z",
+      "discovered_at": "2026-12-09T21:00:00Z",
+      "clean_text": "Coursera partners with universities worldwide to deliver online degrees and professional certificates. We seek a full-time permanent Instructional Designer to collaborate with university faculty on course architecture, assessments, and interactive digital modules. Fully remote across all 50 states including Kentucky. Salary Range: $90,000 - $105,000 annually."
+    }
+  }
+]

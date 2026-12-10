@@ -1,0 +1,30 @@
+name: ASCEND 2 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Lint (Ruff)
+        run: ruff check .
+      - name: Test suite (calibration, mutations, property, fuzz, E2E, governance)
+        run: pytest -v --tb=short
+      - name: Verify zero skipped tests
+        run: |
+          python -c "import subprocess, sys; r = subprocess.run([sys.executable, '-m', 'pytest', '-q'], capture_output=True, text=True); print(r.stdout); sys.exit(1 if ('skipped' in r.stdout or r.returncode != 0) else 0)"

@@ -1,0 +1,145 @@
+"""Decoupled extraction-accuracy benchmark & verbatim quote verification proofs."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from ascend2.extract import (
+    build_source_corpus,
+    extract_facts_deterministic,
+    merge_llm_extraction_with_quote_verification,
+    verify_evidence_quotes,
+)
+from ascend2.measure import run_extraction_accuracy_benchmark
+
+CORPUS_PATH = Path(__file__).parent / "calibration_corpus.json"
+
+
+def test_decoupled_extraction_accuracy_benchmark():
+    report = run_extraction_accuracy_benchmark(CORPUS_PATH)
+    assert report["cases_evaluated"] >= 15
+    assert report["mismatches"] == [], f"Extraction mismatches: {report['mismatches']}"
+    assert report["overall_field_accuracy"] == 1.0
+    assert report["quote_verification_rate"] == 1.0
+
+
+def test_hallucinated_llm_quote_is_deterministically_rejected_and_nulled():
+    posting = {
+        "raw_employer_name": "Amplify",
+        "title": "Curriculum Specialist",
+        "location_raw": "Remote - US",
+        "posted_at": "2026-12-09T10:00:00Z",
+        "clean_text": (
+            "Amplify seeks a full-time permanent Curriculum Specialist to design adult professional "
+            "learning modules and standards-aligned instructional units. Remote - US. Competitive benefits."
+        ),
+    }
+    baseline = extract_facts_deterministic(posting)
+    assert baseline.pay_max is None
+
+    source_corpus = build_source_corpus(
+        posting["title"], posting["raw_employer_name"], posting["location_raw"], posting["clean_text"]
+    )
+    # Simulate an LLM hallucinating a salary and fabricated quote not present in source_corpus
+    hallucinated_llm = {
+        "pay_min": 120000,
+        "pay_max": 140000,
+        "pay_period": "annual",
+        "evidence_quotes": {
+            "compensation": "Base salary is $120,000 - $140,000 annually",
+        },
+    }
+    merged = merge_llm_extraction_with_quote_verification(baseline, hallucinated_llm, source_corpus)
+    assert merged.pay_min is None
+    assert merged.pay_max is None
+    assert "compensation" not in merged.evidence_quotes
+    assert "llm:compensation" in merged.rejected_quotes
+
+
+def test_verify_evidence_quotes_nulls_unverified_field():
+    posting = {
+        "raw_employer_name": "CommonLit",
+        "title": "Project Manager",
+        "location_raw": "Remote",
+        "clean_text": "CommonLit seeks a full-time Project Manager for curriculum adoption rollouts.",
+    }
+    facts = extract_facts_deterministic(posting)
+    facts.pay_min = 95000.0
+    facts.pay_max = 110000.0
+    facts.pay_period = "annual"
+    facts.evidence_quotes["compensation"] = "FAKE QUOTE $95,000 - $110,000"
+
+    verified = verify_evidence_quotes(facts, posting["clean_text"], strict_null_unverified=True)
+    assert verified.pay_min is None
+    assert verified.pay_max is None
+    assert "compensation" in verified.rejected_quotes
+
+
+def test_long_distance_salary_sentence_from_feedback():
+    """Directly prevents the v1 40-char lookback bug documented in mistakestoavoid.txt."""
+    posting = {
+        "raw_employer_name": "Civic Alliance",
+        "title": "Development Operations Manager",
+        "location_raw": "Remote - US",
+        "clean_text": (
+            "Civic Alliance is hiring a full-time permanent Development Operations Manager to coordinate "
+            "programs and workflows across partner organizations. Fully remote across all 50 states. "
+            "The base salary for the Development Operations Manager starts at $110K/year with full benefits."
+        ),
+    }
+    facts = extract_facts_deterministic(posting)
+    assert facts.pay_min == 110000.0
+    assert facts.pay_max == 110000.0
+    assert facts.pay_period == "annual"
+    assert "$110K/year" in facts.evidence_quotes["compensation"]
+
+
+def test_greenhouse_escaped_html_sales_department_and_non_us_guards():
+    """Regression proofs from live ATS smoke audit."""
+    from ascend2.extract import html_to_clean_text
+    from ascend2.policy import load_policy
+    from ascend2.rank import evaluate_and_rank_posting
+
+    # 1. Greenhouse HTML-entity-escaped content is cleanly unescaped & stripped
+    clean = html_to_clean_text("&lt;p&gt;Salary Range: $85,000 - $95,000/year&lt;/p&gt;")
+    assert "<p>" not in clean and "&lt;" not in clean
+    assert "$85,000 - $95,000/year" in clean
+
+    pol = load_policy()
+
+    # 2. Commercial Sales Consultant / Account Director rejected as COLD_SALES
+    sales_posting = {
+        "raw_employer_name": "IXL Learning",
+        "title": "Curriculum Sales Consultant, Chicago",
+        "location_raw": "Chicago, IL",
+        "posted_at": "2026-12-08T10:00:00Z",
+        "structured_meta": {"department": "Sales & Account Management"},
+        "clean_text": "IXL Learning is seeking a Curriculum Sales Consultant to join our sales team and drive regional sales growth across Illinois districts. Base salary: $85,000 - $105,000." * 4,
+    }
+    dec_sales = evaluate_and_rank_posting("live_reg_sales", extract_facts_deterministic(sales_posting), pol)
+    assert dec_sales.hard_excluded is True
+    assert "COLD_SALES" in dec_sales.exclusion_codes
+
+    # 3. Non-US country location (e.g. India / Canada / UK) rejected as KY_EXCLUDED
+    intl_posting = {
+        "raw_employer_name": "Handshake",
+        "title": "Strategic Projects Lead",
+        "location_raw": "India",
+        "posted_at": "2026-12-08T10:00:00Z",
+        "clean_text": "Handshake seeks a full-time Strategic Projects Lead working with distributed remote teams globally. Competitive compensation." * 6,
+    }
+    dec_intl = evaluate_and_rank_posting("live_reg_intl", extract_facts_deterministic(intl_posting), pol)
+    assert dec_intl.hard_excluded is True
+    assert "KY_EXCLUDED" in dec_intl.exclusion_codes
+
+    # 4. Distant US city without 'Remote' in location_raw not fooled by bare 'remote' word in body
+    sf_posting = {
+        "raw_employer_name": "Stellic",
+        "title": "Implementation Manager",
+        "location_raw": "San Mateo, CA",
+        "posted_at": "2026-12-08T10:00:00Z",
+        "clean_text": "Stellic partners with universities. You will collaborate with remote clients across higher education from our headquarters. Salary Range: $100,000 - $120,000/year." * 5,
+    }
+    dec_sf = evaluate_and_rank_posting("live_reg_sf", extract_facts_deterministic(sf_posting), pol)
+    assert dec_sf.hard_excluded is True
+    assert "REMOTE_NEGATED_ONSITE" in dec_sf.exclusion_codes

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project ASCEND 2 — Career Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="app" class="layout-shell">
+    <!-- LEFT SIDEBAR: Exactly 4 items (Dashboard, Jobs, Applications, Settings) -->
+    <aside class="sidebar" aria-label="Main Sidebar Navigation">
+      <div class="sb-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <path d="M4 22L14 4L24 22H18.5L14 13.5L9.5 22H4Z" fill="url(#ascGrad)"/>
+            <defs>
+              <linearGradient id="ascGrad" x1="4" y1="4" x2="24" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F59E0B"/>
+                <stop offset="1" stop-color="#38BDF8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="sb-brand-text">
+          <div class="brand-title">ASCEND <span class="brand-v2">2</span></div>
+          <div class="brand-sub">EV Career Engine</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav" role="tablist">
+        <button class="sb-item active" data-view="dashboard" role="tab" aria-selected="true">
+          <span class="sb-icon">&#9672;</span>
+          <span class="sb-label">Dashboard</span>
+          <span class="sb-badge amber" id="sb-ready-count">0</span>
+        </button>
+        <button class="sb-item" data-view="jobs" role="tab" aria-selected="false">
+          <span class="sb-icon">&#9776;</span>
+          <span class="sb-label">Jobs</span>
+          <span class="sb-badge" id="sb-all-jobs-count">0</span>
+        </button>
+        <button class="sb-item" data-view="applications" role="tab" aria-selected="false">
+          <span class="sb-icon">&#10003;</span>
+          <span class="sb-label">Applications</span>
+          <span class="sb-badge emerald" id="sb-apps-count">0</span>
+        </button>
+        <button class="sb-item" data-view="settings" role="tab" aria-selected="false">
+          <span class="sb-icon">&#9881;</span>
+          <span class="sb-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <div class="hourly-card">
+          <div class="hourly-top">
+            <span class="live-dot"></span>
+            <span>Hourly Research Sync</span>
+          </div>
+          <div class="hourly-sub" id="sb-sync-status">Next refresh in 60m</div>
+          <button class="btn btn-primary btn-sm" id="btn-sync-now" style="width:100%;margin-top:8px">
+            <span class="sync-dot"></span> Sync Research Now
+          </button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btn-shortcuts" style="width:100%;margin-top:8px">
+          Keyboard Shortcuts (?)
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT STAGE -->
+    <div class="stage">
+      <!-- ==================== VIEW 1: DASHBOARD (ALL INTERACTIVITY LIVES HERE) ==================== -->
+      <main id="view-dashboard" class="view active">
+        <header class="dash-header">
+          <div class="dash-headline">
+            <div>
+              <h1 class="page-title">Interactive Career Dashboard</h1>
+              <p class="muted small">3-State Expected Value Command Center &bull; What-If Simulator &bull; ATS-Safe Prep Studio &bull; Shadow Policy Sandbox</p>
+            </div>
+            <div class="dash-tools-bar">
+              <div class="segmented" id="dash-mode-tabs">
+                <button class="seg-btn active" data-dmode="command">Action Queue</button>
+                <button class="seg-btn" data-dmode="calibrate">2-Click Calibrate</button>
+                <button class="seg-btn" data-dmode="sandbox">Policy Shadow Sandbox</button>
+              </div>
+              <button class="btn btn-glacier btn-sm" id="btn-log-ext">+ Log External App</button>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="mini-kpi clickable" data-jump-bucket="apply_now">
+              <span class="mini-lbl">Apply Now</span>
+              <span class="mini-val accent-amber" id="kpi-apply-now">0</span>
+            </div>
+            <div class="mini-kpi clickable" data-jump-bucket="stretch">
+              <span class="mini-lbl">Stretch Roles</span>
+              <span class="mini-val accent-glacier" id="kpi-stretch">0</span>
+            </div>
+            <div class="mini-kpi">
+              <span class="mini-lbl">Fresh &le;7d</span>
+              <span class="mini-val accent-emerald" id="kpi-fresh7">0</span>
+            </div>
+            <div class="mini-kpi clickable" data-jump-view="applications">
+              <span class="mini-lbl">Apps / Week</span>
+              <span class="mini-val" id="kpi-apps-wk">0 <span class="small muted">/ 5-10</span></span>
+            </div>
+            <div class="mini-kpi clickable" data-jump-view="applications">
+              <span class="mini-lbl">Interviews / Mo</span>
+              <span class="mini-val accent-emerald" id="kpi-interviews">0</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- DASHBOARD SUB-MODE A: ACTION QUEUE (MASTER-DETAIL INTERACTIVE WORKSPACE) -->
+        <section id="dmode-command" class="dmode active">
+          <div class="filter-bar">
+            <div class="filter-row">
+              <div class="segmented" id="bucket-tabs">
+                <button class="seg-btn active" data-bucket="apply_now">Apply Now <span class="cnt" id="cnt-apply_now">0</span></button>
+                <button class="seg-btn" data-bucket="stretch">Stretch <span class="cnt" id="cnt-stretch">0</span></button>
+                <button class="seg-btn" data-bucket="unverified">Needs Verification <span class="cnt" id="cnt-unverified">0</span></button>
+              </div>
+              <div class="search-wrap">
+                <input type="search" id="search-input" placeholder="Instant search employer, title, unit... (press /)" autocomplete="off" />
+              </div>
+              <div class="filter-controls">
+                <select id="pay-filter" aria-label="Minimum Pay">
+                  <option value="0">Pay: Any (incl. Unlisted)</option>
+                  <option value="72000">Verified &ge; $72k</option>
+                  <option value="85000">Verified &ge; $85k</option>
+                  <option value="100000">Verified &ge; $100k</option>
+                </select>
+                <select id="sort-select" aria-label="Sort Order">
+                  <option value="ev">Sort: Highest EV</option>
+                  <option value="newest">Sort: Newest Post</option>
+                  <option value="pay">Sort: Highest Pay</option>
+                </select>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="toggle-stale" />
+                  <span>Show Stale <span id="stale-hidden-badge">(0)</span></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-row secondary-row">
+              <div class="pill-group" id="freshness-pills">
+                <span class="group-lbl">Age:</span>
+                <button class="pill" data-fresh="24h">24h</button>
+                <button class="pill" data-fresh="3d">3d</button>
+                <button class="pill" data-fresh="7d">7d</button>
+                <button class="pill" data-fresh="14d">14d</button>
+                <button class="pill active" data-fresh="30d">30d</button>
+                <button class="pill" data-fresh="all">All</button>
+              </div>
+              <div class="pill-group" id="track-pills">
+                <span class="group-lbl">Track:</span>
+                <button class="pill active" data-track="all">All 6 Tracks</button>
+                <button class="pill" data-track="higher_ed_id">Higher Ed ID</button>
+                <button class="pill" data-track="edtech_curriculum_pl">EdTech Curric/PL</button>
+                <button class="pill" data-track="edtech_partnerships">District Partners</button>
+                <button class="pill" data-track="edtech_solutions">EdTech Solutions</button>
+                <button class="pill" data-track="workforce_pmo_ops">Workforce/PMO</button>
+                <button class="pill" data-track="gov_sports_compliance_academy">Gov/Academy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-workspace">
+            <aside class="job-rail">
+              <div class="rail-header">
+                <span id="results-summary">Loading...</span>
+                <span class="kbd-hint">j / k navigate</span>
+              </div>
+              <div id="job-list" class="job-list"></div>
+            </aside>
+
+            <article class="inspector" id="job-inspector">
+              <div class="empty-inspector" id="inspector-empty">
+                <div class="empty-icon">&#9672;</div>
+                <h3>Click any opportunity to dive in</h3>
+                <p>Simulate unknown pay &amp; KY eligibility live, inspect verbatim employer quotes, compare up to 3 roles side-by-side, and build an ATS-safe single-column application package in one click.</p>
+              </div>
+              <div id="inspector-content" class="inspector-content hidden"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- DASHBOARD SUB-MODE B: 2-CLICK WEEKLY CALIBRATION STUDIO -->
+        <section id="dmode-calibrate" class="dmode panel-pad">
+          <div class="kpi-grid" id="measure-kpis"></div>
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3>Weekly Stratified Sample <span class="badge-soft" id="sample-progress">0 left</span></h3>
+                <div class="btn-row">
+                  <span class="kbd-hint">1 Apply &bull; 2 Skip</span>
+                  <button class="btn btn-ghost btn-sm" id="btn-reload-sample">Refresh</button>
+                </div>
+              </div>
+              <div id="labeling-stage"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3>False-Negative Hide Breakdown (By Rule)</h3>
+                <span class="badge-soft amber">Ground Truth</span>
+              </div>
+              <div id="hidden-by-rule-chart" class="bar-chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD SUB-MODE C: LIVE POLICY SHADOW DIFF SANDBOX -->
+        <section id="dmode-sandbox" class="dmode panel-pad">
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3>Interactive Policy Shadow Diff</h3>
+                <span class="badge-soft amber">Zero-Risk Preview</span>
+              </div>
+              <p class="muted small">Drag any policy threshold and preview exact verdict flips across every stored job before editing <code>config/policy.yaml</code>.</p>
+              <div class="sandbox-controls">
+                <div class="slider-row">
+                  <label>Private / Remote Floor: <strong id="val-priv-floor">$72,000</strong></label>
+                  <input type="range" id="sl-priv-floor" min="60000" max="95000" step="1000" value="72000" />
+                </div>
+                <div class="slider-row">
+                  <label>KY Public Floor: <strong id="val-ky-floor">$75,000</strong></label>
+                  <input type="range" id="sl-ky-floor" min="65000" max="95000" step="1000" value="75000" />
+                </div>
+                <div class="slider-row">
+                  <label>Apply Now EV Threshold: <strong id="val-ev-thresh">52</strong></label>
+                  <input type="range" id="sl-ev-thresh" min="35" max="75" step="1" value="52" />
+                </div>
+                <div class="slider-row">
+                  <label>Unlisted Pay Prior: <strong id="val-pay-prior">0.72</strong></label>
+                  <input type="range" id="sl-pay-prior" min="0.40" max="0.95" step="0.02" value="0.72" />
+                </div>
+                <button class="btn btn-primary" id="btn-run-shadow">Preview Verdict Flips</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Verdict Flip Preview</h3></div>
+              <div id="shadow-diff-output" class="shadow-output muted small">Adjust any slider and click <strong>Preview Verdict Flips</strong>.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ==================== VIEW 2: JOBS (COMPREHENSIVE CHRONOLOGICAL FEED) ==================== -->
+      <main id="view-jobs" class="view panel-pad">
+        <div class="section-head">
+          <div>
+            <h1 class="page-title">All Discovered Jobs (Newest Post First)</h1>
+            <p class="muted small">Complete chronological inventory sorted by employer posting date (most recent &rarr; oldest). Refreshes hourly: removes closed postings and adds newly discovered ones.</p>
+          </div>
+          <div class="btn-row">
+            <input type="search" id="all-jobs-search" class="input" style="width:240px" placeholder="Filter all jobs..." />
+            <select id="all-jobs-bucket-filter" style="width:auto">
+              <option value="all">All Statuses</option>
+              <option value="apply_now">Apply Now Only</option>
+              <option value="stretch">Stretch Only</option>
+              <option value="unverified">Needs Verification</option>
+              <option value="excluded">Excluded (Hard Fail)</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="btn-jobs-refresh">Run Hourly Sync Now</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table" id="all-jobs-table">
+              <thead>
+                <tr>
+                  <th>Posted Date</th>
+                  <th>Status</th>
+                  <th>EV</th>
+                  <th>Employer &amp; Unit</th>
+                  <th>Role Title</th>
+                  <th>Location &amp; Mode</th>
+                  <th>Pay</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- ==================== VIEW 3: APPLICATIONS (FULL OUTCOME & RATIONALE TRACKER) ==================== -->
+      <main id="view-applications" class="view panel-pad">
+        <div class="section-head">
+          <div>
+            <h1 class="page-title">Applications &amp; Response Tracker</h1>
+            <p class="muted small">Tracks when you applied, posting-to-application speed, days until employer response, and your verified rationale for applying.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-apps-add-ext">+ Log External Application</button>
+        </div>
+
+        <div class="kpi-grid" id="tracker-kpis"></div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3>Submitted &amp; Draft Applications</h3>
+              <span class="muted small">Click any stage to log responses &amp; auto-calculate response time</span>
+            </div>
+            <div id="applications-list" class="apps-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Empirical 3-State Base Rates</h3>
+              <span class="muted small">Learned transparently from confirmed outcomes</span>
+            </div>
+            <div id="base-rates-list" class="rates-list"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ==================== VIEW 4: SETTINGS (SYSTEM, COVERAGE & HEALTH) ==================== -->
+      <main id="view-settings" class="view panel-pad">
+        <div class="section-head">
+          <div>
+            <h1 class="page-title">Settings &amp; System Health</h1>
+            <p class="muted small">Runtime policy summary, hourly automation status, 6-track employer coverage, verified backups, and sanitized <code>status_snapshot.json</code>.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="btn-reeval">Re-Evaluate All</button>
+            <button class="btn btn-ghost" id="btn-backup">Verified SQLite Backup</button>
+            <button class="btn btn-primary" id="btn-health-refresh">Refresh Snapshot</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="settings-kpis"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>6-Track Employer Universe Coverage</h3>
+            <span class="muted small" id="snapshot-timestamp"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="coverage-table">
+              <thead>
+                <tr>
+                  <th>Segment</th>
+                  <th>Employers Known</th>
+                  <th>Readable</th>
+                  <th>Blocked (Fail-Closed)</th>
+                  <th>Seen Last 24h</th>
+                  <th>Total Yield</th>
+                  <th>Health</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card mt-16">
+          <div class="card-head">
+            <h3>Sanitized <code>logs/status_snapshot.json</code> (Zero PII / Zero Keys)</h3>
+            <button class="btn btn-ghost btn-sm" id="btn-copy-snapshot">Copy JSON</button>
+          </div>
+          <pre id="snapshot-json" class="code-box"></pre>
+        </div>
+      </main>
+    </div>
+
+    <!-- Floating Compare Tray -->
+    <div id="compare-tray" class="compare-tray hidden">
+      <div class="compare-tray-inner">
+        <span id="compare-tray-label">0 roles selected</span>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-sm" id="btn-compare-clear">Clear</button>
+          <button class="btn btn-primary btn-sm" id="btn-compare-open">Compare Side-by-Side</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="modal-title">Modal</h3>
+          <button class="btn btn-icon" id="modal-close" aria-label="Close">&times;</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
