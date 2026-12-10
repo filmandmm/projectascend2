@@ -11,6 +11,7 @@ Core invariants (ADR-002 & ADR-004):
 
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from typing import Any
@@ -299,8 +300,10 @@ def rank_posting(
     # Hybrid secondary penalty (remote preferred; hybrid viable if compatible)
     arrangement_mult = 0.90 if facts.work_arrangement == "hybrid" else 1.00
 
-    # Experience gap / stretch detection (non-disqualifying gap like 10+ yrs or ambiguous territory)
+    # Realism & "Easily Applicable" calibration (routes executive/DevOps/SaaS-stretch roles cleanly to Stretch
+    # so Apply Now stays 100% genuinely, realistically applicable to Cedric's verified background!)
     max_req_years = max(facts.required_years_by_function.values(), default=0)
+    title_low = facts.title.lower()
     stretch_reasons: list[str] = []
     if max_req_years >= 10:
         stretch_reasons.append(f"Requests {max_req_years}+ years experience (credible stretch)")
@@ -310,6 +313,35 @@ def rank_posting(
         comp_floor_hyb = float(policy["compensation"].get("hybrid_attractive_floor_usd", 85000))
         if facts.pay_max is not None and facts.pay_period == "annual" and facts.pay_max < comp_floor_hyb:
             stretch_reasons.append(f"Hybrid role below ${comp_floor_hyb:,.0f} hybrid target")
+    if (
+        re.search(r"\b(?:staff\s+technical\s+program|technical\s+program\s+manager\s+(?:ii|iii|iv|sr|senior)|lead,\s*technical\s+services)\b", title_low)
+        and facts.domain_category not in {"edtech", "higher_ed"}
+    ):
+        stretch_reasons.append("Engineering/technical-services TPM pedigree (high-upside stretch)")
+    if (
+        re.search(r"\bsolutions?\s+architect\b", title_low)
+        and facts.domain_category not in {"edtech", "higher_ed"}
+    ):
+        stretch_reasons.append("Non-EdTech enterprise Solutions Architect (technical stretch)")
+    if re.search(r"\b(?:senior\s+product\s+manager|principal\s+customer\s+success|global\s+director|director\s+of\s+marketing|customer\s+marketing\s+manager)\b", title_low):
+        stretch_reasons.append("Senior/specialized SaaS leadership title (credible stretch)")
+    if (
+        facts.pay_min is not None
+        and facts.pay_period == "annual"
+        and facts.pay_min >= 160000
+        and facts.domain_category not in {"edtech"}
+    ):
+        stretch_reasons.append("Executive-band compensation tier ($160k+ base — ambitious stretch)")
+    if (
+        re.search(r"\b(?:buildkite|ci/cd|devops|kubernetes|devsecops)\b", f"{facts.employer_name} {facts.title}".lower())
+        and facts.domain_category not in {"edtech", "higher_ed"}
+    ):
+        stretch_reasons.append("Developer-tooling/DevOps domain (adjacent stretch)")
+    if re.search(
+        r"\bap\s+(?:calculus|physics|chemistry|biology|science|computer\s+science|statistics)\b",
+        title_low,
+    ):
+        stretch_reasons.append("Subject-specific STEM AP specialization (credible stretch)")
 
     # Compensation upside bonus (verified strong pay boosts EV)
     comp_bonus = 1.0

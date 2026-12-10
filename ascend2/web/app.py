@@ -560,10 +560,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return snap
 
     @app.post("/api/ops/sync")
-    def api_ops_sync(max_employers: int = Query(default=200, ge=1, le=250)) -> dict[str, Any]:
+    def api_ops_sync(max_employers: int = Query(default=300, ge=1, le=400)) -> dict[str, Any]:
         with db_session(cfg.db_path) as conn:
             res = run_collection_session(
-                conn, settings=cfg, max_employers=max_employers, include_feeds=True, budget_seconds=180
+                conn,
+                settings=cfg,
+                max_employers=max_employers,
+                include_feeds=True,
+                include_workday=True,
+                budget_seconds=420,
             )
             export_status_snapshot(conn, cfg)
         return res

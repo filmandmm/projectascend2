@@ -483,12 +483,116 @@ def fetch_workable(
     return out, "readable", resp.status_code
 
 
+def fetch_bamboohr(
+    client: httpx.Client, emp: dict[str, Any]
+) -> tuple[list[dict[str, Any]], str, int | None]:
+    """Polite BambooHR public careers JSON API."""
+    slug = emp["slug"]
+    url = f"https://{slug}.bamboohr.com/careers/list"
+    resp, status, code = _polite_get(client, url, headers={"Accept": "application/json"})
+    if resp is None:
+        return [], status, code
+    items = (resp.json() or {}).get("result") or []
+    out: list[dict[str, Any]] = []
+    for j in items[:40]:
+        title = str(j.get("jobOpeningName") or "").strip()
+        if not title or not passes_positive_intake_filter(title, emp["segment"]):
+            continue
+        jid = str(j.get("id") or "")
+        detail_url = f"https://{slug}.bamboohr.com/careers/{jid}/detail"
+        d_resp, _, _ = _polite_get(client, detail_url, headers={"Accept": "application/json"})
+        clean_text = ""
+        if d_resp is not None:
+            dj = (d_resp.json() or {}).get("result", {}).get("jobOpening") or {}
+            clean_text = html_to_clean_text(str(dj.get("description") or ""))
+        loc_obj = j.get("location") or {}
+        loc_raw = ", ".join(p for p in [loc_obj.get("city"), loc_obj.get("state")] if p)
+        if j.get("isRemote"):
+            loc_raw = f"Remote - {loc_raw}" if loc_raw else "Remote - US"
+        job_url = f"https://{slug}.bamboohr.com/careers/{jid}"
+        out.append(
+            {
+                "posting_id": _make_id(f"bamboohr:{slug}:{jid}"),
+                "source_key": f"bamboohr:{slug}:{jid}",
+                "raw_employer_name": emp["name"],
+                "title": title,
+                "location_raw": loc_raw,
+                "url": job_url,
+                "apply_url": job_url,
+                "source_type": "bamboohr",
+                "is_lead_only": False,
+                "posted_at": None,
+                "posted_at_source": "unknown",
+                "updated_at": None,
+                "clean_text": clean_text,
+                "structured_meta": {
+                    "department": str(j.get("departmentLabel") or ""),
+                    "employmentType": str(j.get("employmentStatusLabel") or ""),
+                    "remoteType": "Remote" if j.get("isRemote") else "",
+                },
+            }
+        )
+    return out, "readable", code
+
+
+def fetch_breezy(
+    client: httpx.Client, emp: dict[str, Any]
+) -> tuple[list[dict[str, Any]], str, int | None]:
+    """Polite BreezyHR public careers JSON API."""
+    slug = emp["slug"]
+    url = f"https://{slug}.breezy.hr/json"
+    resp, status, code = _polite_get(client, url, headers={"Accept": "application/json"})
+    if resp is None:
+        return [], status, code
+    items = resp.json() if isinstance(resp.json(), list) else []
+    out: list[dict[str, Any]] = []
+    for j in items[:40]:
+        title = str(j.get("name") or "").strip()
+        if not title or not passes_positive_intake_filter(title, emp["segment"]):
+            continue
+        loc_obj = j.get("location") or {}
+        loc_raw = str(loc_obj.get("name") or "")
+        if loc_obj.get("is_remote"):
+            loc_raw = f"Remote - {loc_raw}" if loc_raw else "Remote - US"
+        job_url = str(j.get("url") or "")
+        # Fetch full posting page cleanly
+        clean_text = ""
+        if job_url:
+            p_resp, _, _ = _polite_get(client, job_url)
+            if p_resp is not None:
+                clean_text = html_to_clean_text(p_resp.text)
+        out.append(
+            {
+                "posting_id": _make_id(f"breezy:{slug}:{j.get('id')}"),
+                "source_key": f"breezy:{slug}:{j.get('id')}",
+                "raw_employer_name": emp["name"],
+                "title": title,
+                "location_raw": loc_raw,
+                "url": job_url,
+                "apply_url": job_url,
+                "source_type": "breezy",
+                "is_lead_only": False,
+                "posted_at": _parse_iso_or_rfc2822(j.get("published_date")),
+                "posted_at_source": "breezy.published_date" if j.get("published_date") else "unknown",
+                "updated_at": None,
+                "clean_text": clean_text,
+                "structured_meta": {
+                    "department": str(j.get("department") or ""),
+                    "employmentType": str((j.get("type") or {}).get("name") or ""),
+                    "remoteType": "Remote" if loc_obj.get("is_remote") else "",
+                },
+            }
+        )
+    return out, "readable", code
+
+
 def fetch_workday_cxs(
     client: httpx.Client,
     emp: dict[str, Any],
     search_text: str = "",
     limit: int = 20,
-    max_details: int = 6,
+    max_details: int = 8,
+    search_queries: tuple[str, ...] | None = None,
 ) -> tuple[list[dict[str, Any]], str, int | None]:
     """Polite Workday CXS JSON reader: limit <= 20, concurrency=1, jittered pacing, fail-closed on 403/429."""
     host = emp.get("workday_host") or ""
@@ -504,36 +608,52 @@ def fetch_workday_cxs(
         "Content-Type": "application/json",
         "Referer": f"https://{host}/en-US/{site}",
     }
-    try:
-        resp = client.post(
-            list_url,
-            headers=headers,
-            json={"appliedFacets": {}, "limit": safe_limit, "offset": 0, "searchText": search_text},
-        )
-        if resp.status_code in {403, 429}:
-            return [], "blocked", resp.status_code
-        if resp.status_code >= 400:
-            return [], "error", resp.status_code
-    except httpx.HTTPError:
-        return [], "error", None
+    queries = search_queries if search_queries is not None else (search_text,)
+    candidate_items: list[dict[str, Any]] = []
+    seen_paths: set[str] = set()
+    last_code: int | None = None
+    any_readable = False
 
-    data = resp.json() or {}
-    postings = data.get("jobPostings") or []
+    for q in queries:
+        try:
+            resp = client.post(
+                list_url,
+                headers=headers,
+                json={"appliedFacets": {}, "limit": safe_limit, "offset": 0, "searchText": q},
+            )
+            last_code = resp.status_code
+            if resp.status_code in {403, 429}:
+                return [], "blocked", resp.status_code
+            if resp.status_code >= 400:
+                continue
+        except httpx.HTTPError:
+            continue
+        any_readable = True
+        data = resp.json() or {}
+        for item in data.get("jobPostings") or []:
+            ext_path = str(item.get("externalPath") or "").strip()
+            title = str(item.get("title") or "").strip()
+            if not title or not ext_path or ext_path in seen_paths:
+                continue
+            if not passes_positive_intake_filter(title, emp["segment"]):
+                continue
+            seen_paths.add(ext_path)
+            candidate_items.append(item)
+
+    if not any_readable:
+        return [], "error", last_code
+
     out: list[dict[str, Any]] = []
     details_fetched = 0
 
-    for item in postings:
-        title = str(item.get("title") or "").strip()
-        ext_path = str(item.get("externalPath") or "").strip()
-        if not title or not ext_path:
-            continue
-        if not search_text and not passes_positive_intake_filter(title, emp["segment"]):
-            continue
+    for item in candidate_items:
         if details_fetched >= max_details:
             break
+        title = str(item.get("title") or "").strip()
+        ext_path = str(item.get("externalPath") or "").strip()
 
         # Polite jitter between per-tenant detail requests (concurrency = 1)
-        time.sleep(random.uniform(0.25, 0.55))
+        time.sleep(random.uniform(0.15, 0.30))
         detail_url = f"https://{host}/wday/cxs/{tenant}/{site}{ext_path}"
         d_resp, d_status, d_code = _polite_get(client, detail_url, headers={"Accept": "application/json"})
         details_fetched += 1
@@ -573,7 +693,7 @@ def fetch_workday_cxs(
                 },
             }
         )
-    return out, "readable", resp.status_code
+    return out, "readable", last_code
 
 
 def fetch_rss_feed(
@@ -623,6 +743,73 @@ def fetch_rss_feed(
             }
         )
     return out, "readable", code
+
+
+def fetch_jobicy(client: httpx.Client) -> tuple[list[dict[str, Any]], str, int | None]:
+    """Polite free public Jobicy USA remote JSON API (zero API key required)."""
+    out: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    tags = (
+        "education",
+        "project-management",
+        "hr",
+        "training",
+        "learning",
+        "operations",
+        "nonprofit",
+        "management",
+        "support",
+        "program",
+    )
+    last_code: int | None = None
+    for tag in tags:
+        url = f"https://jobicy.com/api/v2/remote-jobs?count=50&geo=usa&tag={tag}"
+        resp, st, code = _polite_get(client, url)
+        last_code = code
+        if st == "blocked":
+            return out, "blocked", code
+        if resp is None:
+            continue
+        for j in (resp.json() or {}).get("jobs") or []:
+            jid = str(j.get("id") or j.get("url") or "")
+            if not jid or jid in seen_ids:
+                continue
+            seen_ids.add(jid)
+            title = html_to_clean_text(str(j.get("jobTitle") or "")).strip()
+            employer = html_to_clean_text(str(j.get("companyName") or "")).strip()
+            if not title or not passes_positive_intake_filter(title, "edtech_curriculum_assessment"):
+                continue
+            desc = html_to_clean_text(str(j.get("jobDescription") or j.get("jobExcerpt") or ""))
+            sal_min = j.get("salaryMin") or j.get("annualSalaryMin")
+            sal_max = j.get("salaryMax") or j.get("annualSalaryMax")
+            if sal_min and sal_max:
+                desc = f"{desc}\nSalary Range: ${sal_min} - ${sal_max}/year"
+            loc = str(j.get("jobGeo") or "Remote - USA")
+            if "remote" not in loc.lower():
+                loc = f"Remote - {loc}"
+            j_url = str(j.get("url") or "")
+            out.append(
+                {
+                    "posting_id": _make_id(f"jobicy:{jid}"),
+                    "source_key": f"jobicy:{jid}",
+                    "raw_employer_name": employer,
+                    "title": title,
+                    "location_raw": loc,
+                    "url": j_url,
+                    "apply_url": j_url,
+                    "source_type": "jobicy",
+                    "is_lead_only": False,
+                    "posted_at": _parse_iso_or_rfc2822(j.get("pubDate")),
+                    "posted_at_source": "jobicy.pubDate",
+                    "updated_at": None,
+                    "clean_text": desc,
+                    "structured_meta": {
+                        "remoteType": "Remote",
+                        "employmentType": ", ".join(j.get("jobType") or []) if isinstance(j.get("jobType"), list) else str(j.get("jobType") or ""),
+                    },
+                }
+            )
+    return out, "readable", last_code
 
 
 def fetch_usajobs(
@@ -887,10 +1074,10 @@ def evaluate_all_postings(
 def run_collection_session(
     conn: sqlite3.Connection,
     settings: Settings,
-    max_employers: int = 200,
+    max_employers: int = 300,
     include_feeds: bool = True,
-    include_workday: bool = False,
-    budget_seconds: int = 240,
+    include_workday: bool = True,
+    budget_seconds: int = 420,
 ) -> dict[str, Any]:
     """Run a bounded 4-stage polite research session with single-instance DB lock."""
     owner_tag = f"session_{int(time.time())}"
@@ -906,7 +1093,7 @@ def run_collection_session(
     conn.commit()
 
     t_start = time.perf_counter()
-    discovery_budget = budget_seconds * 0.65
+    discovery_budget = budget_seconds * 0.78
     errors: list[str] = []
     discovered = 0
     removed_closed = 0
@@ -923,7 +1110,29 @@ def run_collection_session(
 
         headers = {"User-Agent": settings.user_agent, "Accept": "application/json, text/html, */*"}
         with httpx.Client(headers=headers, timeout=15.0) as client:
-            # Stage 1: Fresh Discovery (bounded by discovery_budget)
+            # Stage 1a: Free public remote APIs & optional feeds (fast, always runs)
+            if include_feeds:
+                for feed in universe.get("feeds", []):
+                    f_jobs, f_st, _ = fetch_rss_feed(client, feed)
+                    if f_st == "readable":
+                        for j in f_jobs:
+                            upsert_posting(conn, j)
+                            discovered += 1
+                jc_jobs, _, _ = fetch_jobicy(client)
+                for j in jc_jobs:
+                    upsert_posting(conn, j)
+                    discovered += 1
+                u_jobs, _, _ = fetch_usajobs(client, settings)
+                for j in u_jobs:
+                    upsert_posting(conn, j)
+                    discovered += 1
+                j_jobs, _, _ = fetch_jooble(client, settings)
+                for j in j_jobs:
+                    upsert_posting(conn, j)
+                    discovered += 1
+                conn.commit()
+
+            # Stage 1b: Fresh Discovery across direct ATS + Workday boards (bounded by discovery_budget)
             cutoff_24h = (datetime.now(UTC) - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
             for emp in employers:
                 if (time.perf_counter() - t_start) > discovery_budget:
@@ -942,8 +1151,29 @@ def run_collection_session(
                     jobs, st, code = fetch_pinpoint(client, emp)
                 elif ats == "workable":
                     jobs, st, code = fetch_workable(client, emp)
+                elif ats == "bamboohr":
+                    jobs, st, code = fetch_bamboohr(client, emp)
+                elif ats == "breezy":
+                    jobs, st, code = fetch_breezy(client, emp)
                 elif ats == "workday":
-                    jobs, st, code = fetch_workday_cxs(client, emp, search_text=emp.get("search_text", ""))
+                    seg = emp.get("segment", "")
+                    if seg in {
+                        "edtech_curriculum_assessment",
+                        "edtech_partnerships_solutions",
+                        "civic_workforce_nonprofit",
+                        "sports_governance_and_tech_academy",
+                    }:
+                        wd_queries = ("", "learning", "program")
+                        wd_max = 10
+                    elif seg == "ky_public_and_adult_ed":
+                        wd_queries = ("instructional", "program", "curriculum", "coordinator")
+                        wd_max = 10
+                    else:
+                        wd_queries = ("instructional", "remote", "curriculum")
+                        wd_max = 7
+                    jobs, st, code = fetch_workday_cxs(
+                        client, emp, limit=20, max_details=wd_max, search_queries=wd_queries
+                    )
                 else:
                     jobs, st, code = [], "error", None
 
@@ -966,6 +1196,8 @@ def run_collection_session(
                     "smartrecruiters",
                     "pinpoint",
                     "workable",
+                    "bamboohr",
+                    "breezy",
                 }:
                     existing_active = conn.execute(
                         "SELECT posting_id, source_key FROM postings WHERE employer_id = ? AND status = 'active'",
@@ -999,23 +1231,6 @@ def run_collection_session(
                 conn.commit()
                 if st != "readable":
                     errors.append(f"{emp['name']} ({ats}): {st} HTTP {code}")
-
-            if include_feeds and (time.perf_counter() - t_start) <= discovery_budget:
-                for feed in universe.get("feeds", []):
-                    f_jobs, f_st, _ = fetch_rss_feed(client, feed)
-                    if f_st == "readable":
-                        for j in f_jobs:
-                            upsert_posting(conn, j)
-                            discovered += 1
-                u_jobs, _, _ = fetch_usajobs(client, settings)
-                for j in u_jobs:
-                    upsert_posting(conn, j)
-                    discovered += 1
-                j_jobs, _, _ = fetch_jooble(client, settings)
-                for j in j_jobs:
-                    upsert_posting(conn, j)
-                    discovered += 1
-                conn.commit()
 
             # Stage 2: Extract & initial evaluation so unverified leads are identified
             eval_pass1 = evaluate_all_postings(conn, policy=load_policy(settings.policy_path))

@@ -1,5 +1,5 @@
-# Project ASCEND 2 — Curated 6-Track Employer Universe (184 Live-Verified Clean Boards)
-universe_version: 2.5.0
+# Project ASCEND 2 — Curated 6-Track Employer Universe (248 Live-Verified Clean ATS + Workday + Jobicy)
+universe_version: 2.8.0
 segments:
   higher_ed_general:
     label: General Higher Education (CTL, ID, Online Learning, Academic Ops)
@@ -761,6 +761,58 @@ employers:
   segment: edtech_partnerships_solutions
   ats: ashby
   slug: planhat
+- name: Flint K12
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: flint
+- name: Swing Education
+  segment: edtech_partnerships_solutions
+  ats: greenhouse
+  slug: swingeducation
+- name: Speak
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: speak
+- name: Mainstay
+  segment: higher_ed_general
+  ats: ashby
+  slug: mainstay
+- name: Vanta
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: vanta
+- name: Secureframe
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: secureframe
+- name: Submittable
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: submittable
+- name: Bloomerang
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: bloomerang
+- name: Givebutter
+  segment: civic_workforce_nonprofit
+  ats: ashby
+  slug: givebutter
+- name: Help Scout (Ashby)
+  segment: edtech_partnerships_solutions
+  ats: ashby
+  slug: helpscout
+- name: Oyster HR
+  segment: civic_workforce_nonprofit
+  ats: ashby
+  slug: oyster
+- name: Gusto
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: gusto
+- name: Box
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: boxinc
 - name: William & Mary (Workday Canary)
   segment: higher_ed_general
   ats: workday
@@ -768,16 +820,343 @@ employers:
   workday_host: wm.wd1.myworkdayjobs.com
   workday_tenant: wm
   workday_site: WM
-feeds:
-- name: HigherEdJobs Instructional Design RSS
-  segment: higher_ed_general
-  kind: rss
-  url: https://www.higheredjobs.com/rss/categoryFeed.cfm?catID=147
-- name: HigherEdJobs Online/Distance Ed RSS
-  segment: higher_ed_general
-  kind: rss
-  url: https://www.higheredjobs.com/rss/categoryFeed.cfm?catID=210
-- name: EdSurge Jobs Feed
+- name: Moodle
   segment: edtech_curriculum_assessment
-  kind: rss
-  url: https://www.edsurge.com/jobs.rss
+  ats: bamboohr
+  slug: moodle
+- name: Thentia
+  segment: ky_public_and_adult_ed
+  ats: bamboohr
+  slug: thentia
+- name: Committee for Children
+  segment: edtech_curriculum_assessment
+  ats: breezy
+  slug: committee-for-children
+- name: U.S. Digital Response
+  segment: civic_workforce_nonprofit
+  ats: breezy
+  slug: us-digital-response
+- name: Minerva Project
+  segment: higher_ed_general
+  ats: breezy
+  slug: minerva-project
+- name: Reed College
+  segment: higher_ed_general
+  ats: breezy
+  slug: reed-college
+- name: Curriculum Associates
+  segment: edtech_curriculum_assessment
+  ats: workday
+  slug: curriculumassociates/External
+  workday_host: curriculumassociates.wd5.myworkdayjobs.com
+  workday_tenant: curriculumassociates
+  workday_site: External
+- name: Cambium Learning (Lexia)
+  segment: edtech_curriculum_assessment
+  ats: workday
+  slug: cambiumlearning/Opportunities
+  workday_host: cambiumlearning.wd1.myworkdayjobs.com
+  workday_tenant: cambiumlearning
+  workday_site: Opportunities
+- name: Cambium Learning (Voyager Sopris)
+  segment: edtech_curriculum_assessment
+  ats: workday
+  slug: cambiumlearning/camb
+  workday_host: cambiumlearning.wd1.myworkdayjobs.com
+  workday_tenant: cambiumlearning
+  workday_site: camb
+- name: College Board
+  segment: edtech_curriculum_assessment
+  ats: workday
+  slug: collegeboard/Careers
+  workday_host: collegeboard.wd1.myworkdayjobs.com
+  workday_tenant: collegeboard
+  workday_site: Careers
+- name: Cengage Group
+  segment: edtech_curriculum_assessment
+  ats: workday
+  slug: cengage/CengageNorthAmericaCareers
+  workday_host: cengage.wd5.myworkdayjobs.com
+  workday_tenant: cengage
+  workday_site: CengageNorthAmericaCareers
+- name: Scholastic
+  segment: edtech_curriculum_assessment
+  ats: workday
+  slug: scholastic/External
+  workday_host: scholastic.wd5.myworkdayjobs.com
+  workday_tenant: scholastic
+  workday_site: External
+- name: Benchmark Education
+  segment: edtech_curriculum_assessment
+  ats: workday
+  slug: benchmarkeducation/EXT
+  workday_host: benchmarkeducation.wd501.myworkdayjobs.com
+  workday_tenant: benchmarkeducation
+  workday_site: EXT
+- name: Stride (K12)
+  segment: edtech_curriculum_assessment
+  ats: workday
+  slug: strideinc/SK
+  workday_host: strideinc.wd1.myworkdayjobs.com
+  workday_tenant: strideinc
+  workday_site: SK
+- name: Wiley University Services (Risepoint)
+  segment: higher_ed_general
+  ats: workday
+  slug: risepoint/Risepoint
+  workday_host: risepoint.wd503.myworkdayjobs.com
+  workday_tenant: risepoint
+  workday_site: Risepoint
+- name: Pluralsight
+  segment: edtech_partnerships_solutions
+  ats: workday
+  slug: pluralsight/Careers
+  workday_host: pluralsight.wd1.myworkdayjobs.com
+  workday_tenant: pluralsight
+  workday_site: Careers
+- name: Florida Virtual School
+  segment: edtech_curriculum_assessment
+  ats: workday
+  slug: flvs/FLVS_Jobs
+  workday_host: flvs.wd1.myworkdayjobs.com
+  workday_tenant: flvs
+  workday_site: FLVS_Jobs
+- name: Strategic Education (SEI)
+  segment: higher_ed_general
+  ats: workday
+  slug: strayer/SEI
+  workday_host: strayer.wd1.myworkdayjobs.com
+  workday_tenant: strayer
+  workday_site: SEI
+- name: Capella University
+  segment: higher_ed_general
+  ats: workday
+  slug: strayer/CU_Careers
+  workday_host: strayer.wd1.myworkdayjobs.com
+  workday_tenant: strayer
+  workday_site: CU_Careers
+- name: Grand Canyon Education
+  segment: higher_ed_general
+  ats: workday
+  slug: gcu/GCE
+  workday_host: gcu.wd1.myworkdayjobs.com
+  workday_tenant: gcu
+  workday_site: GCE
+- name: University of Louisville
+  segment: ky_public_and_adult_ed
+  ats: workday
+  slug: uofl/UofLCareerSite
+  workday_host: uofl.wd1.myworkdayjobs.com
+  workday_tenant: uofl
+  workday_site: UofLCareerSite
+- name: Northern Kentucky University
+  segment: higher_ed_general
+  ats: workday
+  slug: nku/NKU_External
+  workday_host: nku.wd108.myworkdayjobs.com
+  workday_tenant: nku
+  workday_site: NKU_External
+- name: University of the Cumberlands
+  segment: higher_ed_general
+  ats: workday
+  slug: ucumberlands/careers
+  workday_host: ucumberlands.wd1.myworkdayjobs.com
+  workday_tenant: ucumberlands
+  workday_site: careers
+- name: Campbellsville University
+  segment: higher_ed_general
+  ats: workday
+  slug: campbellsville/CU
+  workday_host: campbellsville.wd1.myworkdayjobs.com
+  workday_tenant: campbellsville
+  workday_site: CU
+- name: Western Governors University
+  segment: higher_ed_general
+  ats: workday
+  slug: wgu/External
+  workday_host: wgu.wd5.myworkdayjobs.com
+  workday_tenant: wgu
+  workday_site: External
+- name: University of Maryland Global Campus
+  segment: higher_ed_general
+  ats: workday
+  slug: umgc/UMGC_Careers
+  workday_host: umgc.wd1.myworkdayjobs.com
+  workday_tenant: umgc
+  workday_site: UMGC_Careers
+- name: National University
+  segment: higher_ed_general
+  ats: workday
+  slug: nus/Careers
+  workday_host: nus.wd1.myworkdayjobs.com
+  workday_tenant: nus
+  workday_site: Careers
+- name: Arizona State University
+  segment: higher_ed_general
+  ats: workday
+  slug: asu/ASUStaffCareers
+  workday_host: asu.wd1.myworkdayjobs.com
+  workday_tenant: asu
+  workday_site: ASUStaffCareers
+- name: Oregon State Ecampus
+  segment: higher_ed_general
+  ats: workday
+  slug: oregonstate/OSU_Careers_Site
+  workday_host: oregonstate.wd501.myworkdayjobs.com
+  workday_tenant: oregonstate
+  workday_site: OSU_Careers_Site
+- name: Northeastern University
+  segment: higher_ed_general
+  ats: workday
+  slug: northeastern/careers
+  workday_host: northeastern.wd1.myworkdayjobs.com
+  workday_tenant: northeastern
+  workday_site: careers
+- name: Ohio State University
+  segment: higher_ed_general
+  ats: workday
+  slug: osu/OSUCareers
+  workday_host: osu.wd1.myworkdayjobs.com
+  workday_tenant: osu
+  workday_site: OSUCareers
+- name: Georgetown University
+  segment: higher_ed_general
+  ats: workday
+  slug: georgetown/Georgetown_Admin_Careers
+  workday_host: georgetown.wd1.myworkdayjobs.com
+  workday_tenant: georgetown
+  workday_site: Georgetown_Admin_Careers
+- name: University of Chicago
+  segment: higher_ed_general
+  ats: workday
+  slug: uchicago/External
+  workday_host: uchicago.wd5.myworkdayjobs.com
+  workday_tenant: uchicago
+  workday_site: External
+- name: Wake Forest University
+  segment: higher_ed_general
+  ats: workday
+  slug: wfu/Staff_Career_Website_live
+  workday_host: wfu.wd1.myworkdayjobs.com
+  workday_tenant: wfu
+  workday_site: Staff_Career_Website_live
+- name: Washington University in St. Louis
+  segment: higher_ed_general
+  ats: workday
+  slug: wustl/External
+  workday_host: wustl.wd1.myworkdayjobs.com
+  workday_tenant: wustl
+  workday_site: External
+- name: Carnegie Mellon University
+  segment: higher_ed_general
+  ats: workday
+  slug: cmu/CMU
+  workday_host: cmu.wd115.myworkdayjobs.com
+  workday_tenant: cmu
+  workday_site: CMU
+- name: Brown University
+  segment: higher_ed_general
+  ats: workday
+  slug: brown/staff-careers-brown
+  workday_host: brown.wd5.myworkdayjobs.com
+  workday_tenant: brown
+  workday_site: staff-careers-brown
+- name: Xavier University
+  segment: higher_ed_general
+  ats: workday
+  slug: xavier/XavierCareers
+  workday_host: xavier.wd108.myworkdayjobs.com
+  workday_tenant: xavier
+  workday_site: XavierCareers
+- name: Berklee College of Music
+  segment: higher_ed_general
+  ats: workday
+  slug: berklee/BerkleeCareers
+  workday_host: berklee.wd1.myworkdayjobs.com
+  workday_tenant: berklee
+  workday_site: BerkleeCareers
+- name: Saint Leo University
+  segment: higher_ed_general
+  ats: workday
+  slug: saintleo/SLU
+  workday_host: saintleo.wd503.myworkdayjobs.com
+  workday_tenant: saintleo
+  workday_site: SLU
+- name: Marymount University
+  segment: higher_ed_general
+  ats: workday
+  slug: marymount/Careers
+  workday_host: marymount.wd5.myworkdayjobs.com
+  workday_tenant: marymount
+  workday_site: Careers
+- name: Regis University
+  segment: higher_ed_general
+  ats: workday
+  slug: regis/RegisUniversity
+  workday_host: regis.wd501.myworkdayjobs.com
+  workday_tenant: regis
+  workday_site: RegisUniversity
+- name: ICF
+  segment: civic_workforce_nonprofit
+  ats: workday
+  slug: icf/ICFExternal_Career_Site
+  workday_host: icf.wd5.myworkdayjobs.com
+  workday_tenant: icf
+  workday_site: ICFExternal_Career_Site
+- name: FHI 360
+  segment: civic_workforce_nonprofit
+  ats: workday
+  slug: fhi/FHI_360_External_Career_Portal
+  workday_host: fhi.wd1.myworkdayjobs.com
+  workday_tenant: fhi
+  workday_site: FHI_360_External_Career_Portal
+- name: City Year
+  segment: civic_workforce_nonprofit
+  ats: workday
+  slug: cityyear/CityYear
+  workday_host: cityyear.wd5.myworkdayjobs.com
+  workday_tenant: cityyear
+  workday_site: CityYear
+- name: TNTP
+  segment: edtech_curriculum_assessment
+  ats: workday
+  slug: tntp/TNTP
+  workday_host: tntp.wd5.myworkdayjobs.com
+  workday_tenant: tntp
+  workday_site: TNTP
+- name: Teach For America
+  segment: civic_workforce_nonprofit
+  ats: workday
+  slug: teachforamerica/TFA_Careers
+  workday_host: teachforamerica.wd1.myworkdayjobs.com
+  workday_tenant: teachforamerica
+  workday_site: TFA_Careers
+- name: Gates Foundation
+  segment: civic_workforce_nonprofit
+  ats: workday
+  slug: gatesfoundation/Gates
+  workday_host: gatesfoundation.wd1.myworkdayjobs.com
+  workday_tenant: gatesfoundation
+  workday_site: Gates
+- name: National Geographic Society
+  segment: civic_workforce_nonprofit
+  ats: workday
+  slug: ngs/ngs_external_career_site
+  workday_host: ngs.wd1.myworkdayjobs.com
+  workday_tenant: ngs
+  workday_site: ngs_external_career_site
+- name: National Education Association
+  segment: civic_workforce_nonprofit
+  ats: workday
+  slug: nea/ExternalCareers
+  workday_host: nea.wd1.myworkdayjobs.com
+  workday_tenant: nea
+  workday_site: ExternalCareers
+- name: A+E Networks
+  segment: sports_governance_and_tech_academy
+  ats: workday
+  slug: aenetworks/AE-Careers
+  workday_host: aenetworks.wd1.myworkdayjobs.com
+  workday_tenant: aenetworks
+  workday_site: AE-Careers
+feeds: []

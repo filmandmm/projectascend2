@@ -227,13 +227,13 @@ _RETREAT_OR_RELO_GUARD_RX = re.compile(
 )
 
 _REMOTE_NEGATION_RX = re.compile(
-    r"(?:remote\s*type\s*[-:]\s*not\s+eligible|"
+    r"(?:remote\s*type\s*[-:]\s*(?:not\s+eligible|on-?campus(?:\s+work)?|on-?site|in-?person)|"
     r"remote\s*[-:]\s*not\s+eligible|"
     r"remote\s*(?:eligible|eligibility|work|option)?\s*[:\-]\s*(?:no|none|not\s+eligible|not\s+available)|"
     r"not\s+eligible\s+for\s+remote|"
     r"remote\s+work\s+is\s+not\s+(?:available|permitted|allowed|eligible)|"
     r"no\s+remote\s+(?:work|options?)|"
-    r"this\s+(?:is\s+an?\s+|position\s+is\s+|role\s+is\s+)?(?:100%\s+)?(?:on-?site|in-?person)\s+(?:position|role|only|required)?|"
+    r"this\s+(?:is\s+an?\s+|position\s+is\s+|role\s+is\s+)?(?:100%\s+)?(?:on-?site|in-?person|on-?campus)\s+(?:position|role|only|required)?|"
     r"100%\s*(?:on-?site|onsite|in-?person)|"
     r"fully\s+(?:on-?site|onsite|in-?person)|"
     r"(?:on-?site|in-?person)\s+(?:attendance\s+|presence\s+|work\s+)?(?:is\s+)?required|"
@@ -264,7 +264,7 @@ _NON_US_LOCATION_RX = re.compile(
     r"united\s+kingdom|\buk\b|\bgbr\b|great\s+britain|london|manchester|edinburgh|"
     r"canada|toronto|vancouver|montreal|ottawa|calgary|ontario|british\s+columbia|"
     r"germany|berlin|munich|france|paris|ireland|dublin|netherlands|amsterdam|"
-    r"spain|madrid|barcelona|italy|poland|warsaw|australia|sydney|melbourne|"
+    r"spain|madrid|barcelona|valencia|italy|poland|warsaw|australia|sydney|melbourne|"
     r"singapore|japan|tokyo|mexico|brazil|sao\s+paulo|argentina|colombia|honduras|"
     r"philippines|manila|israel|tel\s+aviv|sweden|norway|denmark|switzerland|"
     r"austria|belgium|portugal|lisbon|czech|hungary|romania|ukraine|south\s+africa|"
@@ -298,10 +298,10 @@ _NON_SALARY_CONTEXT_RX = re.compile(
 
 _SALARY_RANGE_RX = re.compile(
     r"(?P<quote>(?:hiring\s+range|salary\s+range|base\s+salary|compensation\s+range|pay\s+range|salary|compensation|pay)?\s*[:\-]?\s*"
-    r"\$\s*(?P<min>\d{2,3}(?:,\d{3})+|\d{2,3}(?:\.\d+)?\s*[kK]|\d{2,3}(?:\.\d{1,2})?)\s*"
+    r"\$\s*(?P<min>\d{2,3}(?:,\d{3})+|\d{5,6}|\d{2,3}(?:\.\d+)?\s*[kK]|\d{2,3}(?:\.\d{1,2})?)\s*"
     r"(?:/\s*(?P<p1>hr|hour|hourly|yr|year|annually|mo|month))?\s*"
     r"(?:up\s+to|to|-|–|—)\s*"
-    r"\$\s*(?P<max>\d{2,3}(?:,\d{3})+|\d{2,3}(?:\.\d+)?\s*[kK]|\d{2,3}(?:\.\d{1,2})?)\s*"
+    r"\$\s*(?P<max>\d{2,3}(?:,\d{3})+|\d{5,6}|\d{2,3}(?:\.\d+)?\s*[kK]|\d{2,3}(?:\.\d{1,2})?)\s*"
     r"(?:/\s*(?P<p2>hr|hour|hourly|yr|year|annually|mo|month)|"
     r"\s*(?:per\s+(?P<p3>hour|year|annum|month)|annually|hourly))?)",
     re.I,
@@ -310,7 +310,7 @@ _SALARY_RANGE_RX = re.compile(
 _SALARY_CEILING_RX = re.compile(
     r"(?P<quote>(?:hiring\s+range|salary|compensation|pay)?\s*[:\-]?\s*"
     r"(?:up\s+to|maximum(?:\s+of)?|not\s+to\s+exceed)\s*"
-    r"\$\s*(?P<max>\d{2,3}(?:,\d{3})+|\d{2,3}(?:\.\d+)?\s*[kK]|\d{2,3}(?:\.\d{1,2})?)\s*"
+    r"\$\s*(?P<max>\d{2,3}(?:,\d{3})+|\d{5,6}|\d{2,3}(?:\.\d+)?\s*[kK]|\d{2,3}(?:\.\d{1,2})?)\s*"
     r"(?:/\s*(?P<p1>hr|hour|hourly|yr|year|annually|mo|month)|"
     r"\s*(?:per\s+(?P<p2>hour|year|annum|month)|annually|hourly))?)",
     re.I,
@@ -318,7 +318,7 @@ _SALARY_CEILING_RX = re.compile(
 
 _SALARY_SINGLE_RX = re.compile(
     r"(?P<quote>(?:base\s+salary|annual\s+salary|starting\s+salary|expected\s+salary|salary|base\s+pay|compensation|pay\s+rate|starts?\s+at|starting\s+at)\s*[:\-]?\s*"
-    r"\$\s*(?P<val>\d{2,3}(?:,\d{3})+|\d{2,3}(?:\.\d+)?\s*[kK]|\d{2,3}(?:\.\d{1,2})?)\s*"
+    r"\$\s*(?P<val>\d{2,3}(?:,\d{3})+|\d{5,6}|\d{2,3}(?:\.\d+)?\s*[kK]|\d{2,3}(?:\.\d{1,2})?)\s*"
     r"(?:/\s*(?P<p1>hr|hour|hourly|yr|year|annually|mo|month)|"
     r"\s*(?:per\s+(?P<p2>hour|year|annum|month)|annually|hourly))?)",
     re.I,
@@ -332,7 +332,7 @@ _SALARY_ANCHOR_SENTENCE_RX = re.compile(
 
 _SALARY_DOLLAR_TOKEN_RX = re.compile(
     r"(?P<quote>(?:starts?\s+at|starting\s+at|from|between|around|approximately|up\s+to|maximum\s+of)?\s*"
-    r"\$\s*(?P<val>\d{2,3}(?:,\d{3})+|\d{2,3}(?:\.\d+)?\s*[kK]|\d{2,3}(?:\.\d{1,2})?)\s*"
+    r"\$\s*(?P<val>\d{2,3}(?:,\d{3})+|\d{5,6}|\d{2,3}(?:\.\d+)?\s*[kK]|\d{2,3}(?:\.\d{1,2})?)\s*"
     r"(?:/\s*(?P<p1>hr|hour|hourly|yr|year|annually|mo|month)|"
     r"\s*(?:per\s+(?P<p2>hour|year|annum|month)|annually|hourly))?)",
     re.I,
@@ -467,7 +467,7 @@ def _extract_work_arrangement_and_geo(
     ).strip()
     if remote_type:
         rt_low = remote_type.lower()
-        if any(k in rt_low for k in ("not eligible", "on-site", "onsite", "in-person", "in person")):
+        if any(k in rt_low for k in ("not eligible", "on-site", "onsite", "in-person", "in person", "on-campus", "on campus")):
             out["work_arrangement"] = "onsite"
             out["remote_explicitly_negated"] = True
             out["work_quote"] = remote_type
@@ -508,11 +508,14 @@ def _extract_work_arrangement_and_geo(
                     out["office_days_per_week"] = max(nums)
                 break
 
-    # 4. Check Remote positive if still unknown (require explicit location_raw 'remote' OR explicit role-remote phrase)
+    # 4. Check Remote positive if still unknown (require explicit location_raw 'remote', title '(Remote)', OR explicit role-remote phrase)
     if out["work_arrangement"] == "unknown":
         if re.search(r"\bremote\b", location_raw, re.I):
             out["work_arrangement"] = "remote"
             out["work_quote"] = location_raw.strip()
+        elif re.search(r"\(\s*remote\s*\)|\bremote\s*[-—–]\s*(?:u\.?s\.?a?|united\s+states)", title, re.I):
+            out["work_arrangement"] = "remote"
+            out["work_quote"] = title.strip()
         else:
             for line in combined_lines:
                 if not line:
@@ -532,7 +535,7 @@ def _extract_work_arrangement_and_geo(
         out["states_excluded"] = sorted(set(out["states_excluded"] + ["KY"]))
         out["geo_quote"] = (m_nonus.group(0) if m_nonus else location_raw).strip()
 
-    # 4c. Distant non-KY city/state location without 'Remote' in location_raw
+    # 4c. Distant non-KY city/state or non-KY campus location without 'Remote' in location_raw or title
     # Subtle Nuance 1 (Field Territory vs. Residency Ban):
     # In EdTech Professional Learning / District Partnerships, a state/region in the title or location
     # without an explicit residency ban ("must reside in") is an ambiguous territory (UNKNOWN), NOT a hard reject!
@@ -544,12 +547,21 @@ def _extract_work_arrangement_and_geo(
             re.I,
         )
     )
+    is_non_ky_campus = bool(
+        location_raw
+        and re.search(r"\bcampus\b", location_raw, re.I)
+        and not re.search(
+            r"\b(?:belknap|lexington|louisville|frankfort|kentucky|highland\s+heights|campbellsville|williamsburg)\b|,\s*KY\b",
+            location_raw,
+            re.I,
+        )
+    )
     if (
         location_raw
-        and not re.search(r"\b(?:remote|nationwide|kentucky)\b|,\s*KY\b", location_raw, re.I)
-        and _DISTANT_US_METRO_RX.search(location_raw)
+        and not re.search(r"\b(?:remote|nationwide|kentucky)\b|,\s*KY\b", f"{location_raw} {title}", re.I)
+        and (_DISTANT_US_METRO_RX.search(location_raw) or is_non_ky_campus)
     ):
-        if is_edtech_field_role and not out["remote_explicitly_negated"] and not out["states_allowed"]:
+        if is_edtech_field_role and not is_non_ky_campus and not out["remote_explicitly_negated"] and not out["states_allowed"]:
             out["work_arrangement"] = "remote"
             out["territory_ambiguous"] = True
             if not out["work_quote"]:
@@ -715,11 +727,13 @@ def _extract_hiring_unit(title: str, employer: str, text: str, structured_meta: 
         if m_lead:
             unit_candidates.append(m_lead.group(1).strip())
 
-    # Check employer & title for explicit medical/nursing school naming
-    combined_header = f"{employer} | {title}"
+    # Check employer & title & location for explicit medical/nursing school or medical center sub-unit naming
+    loc_str = str(structured_meta.get("location_raw") or "")
+    combined_header = f"{employer} | {title} | {loc_str}"
     for rx in (
         r"(?:school|college)\s+of\s+(?:medicine|nursing|pharmacy|dentistry|veterinary\s+medicine|law|engineering|aviation)",
         r"\b[A-Z]{2,6}\s+Med\b",
+        r"\b(?:medical\s+center|health\s+sciences\s+center|disease\s+group|clinic\s+care)\b",
         r"center\s+for\s+teaching(?:\s+(?:and|&)\s+learning)?",
         r"TRM\s+Academy",
     ):
@@ -731,12 +745,12 @@ def _extract_hiring_unit(title: str, employer: str, text: str, structured_meta: 
     unit_blob = " | ".join(unit_candidates)
 
     sub_rules: tuple[tuple[str, str], ...] = (
-        ("school_of_medicine", r"\b(?:school\s+of\s+medicine|college\s+of\s+medicine|medical\s+school|[A-Z]{2,6}\s+Med)\b"),
+        ("school_of_medicine", r"\b(?:school\s+of\s+medicine|college\s+of\s+medicine|medical\s+school|[A-Z]{2,6}\s+Med|disease\s+group)\b"),
         ("college_of_nursing", r"\b(?:school\s+of\s+nursing|college\s+of\s+nursing|nursing\s+school)\b"),
         ("pharmacy_dentistry_vet", r"\b(?:school|college)\s+of\s+(?:pharmacy|dentistry|dental|veterinary)\b"),
         ("gme_ume_lcme", r"\b(?:graduate\s+medical\s+education|undergraduate\s+medical\s+education|\bgme\b|\bume\b|\blcme\b|medical\s+clerkships?)\b"),
-        ("clinical_allied_health", r"\b(?:school|college)\s+of\s+(?:allied\s+health|health\s+sciences|clinical\s+sciences)\b"),
-        ("academic_medical_center", r"\b(?:academic\s+medical\s+center|university\s+hospital|health\s+system)\b"),
+        ("clinical_allied_health", r"\b(?:school|college)\s+of\s+(?:allied\s+health|health\s+sciences|clinical\s+sciences)|health\s+sciences\s+center|clinic\s+care\b"),
+        ("academic_medical_center", r"\b(?:academic\s+medical\s+center|medical\s+center|university\s+hospital|health\s+system)\b"),
         ("college_of_engineering_aviation", r"\b(?:college|school)\s+of\s+(?:engineering|aviation|aeronautics)\b"),
         ("law_school", r"\b(?:school\s+of\s+law|college\s+of\s+law|law\s+school)\b"),
     )
@@ -851,7 +865,8 @@ def _classify_domain(
             r"sales\s+development\s+representative|\bsdr\b|\bbdr\b|pre-?sales|"
             r"business\s+development\s+representative|inside\s+sales\s+rep|regional\s+sales|"
             r"territory\s+sales|enterprise\s+sales|quota[\s-]*carrying\s+sales|"
-            r"outbound\s+cold\s+calling|commission[\s-]*based\s+sales)\b",
+            r"outbound\s+cold\s+calling|commission[\s-]*based\s+sales|"
+            r"annual\s+giving|major\s+gifts|planned\s+giving|donor\s+relations)\b",
             f"{title}\n{intro}",
             re.I,
         )
@@ -873,11 +888,14 @@ def _classify_domain(
             r"\b(?:gohealth|urgent\s+care|dana-?farber|hone\s+health|commonspirit|upmc|stepful|"
             r"hospital\s+system|health\s+system|medical\s+center|clinical\s+operations|"
             r"patient\s+care\s+delivery|behavioral\s+health\s+clinic|telehealth\s+clinic|cancer\s+institute|"
+            r"health\s+technology\s+company|healthtech|clinical\s+and\s+diagnostics|"
+            r"disease\s+group|sterile\s+processing|surgical\s+technologist|patient\s+experience|"
             r"medical\s+assistant\s+(?:training|certification)|pharmacy\s+technician\s+training)\b",
         ),
         (
             "pharma_biotech",
-            r"\b(?:pharmaceuticals?|biotech(?:nology)?|biopharma|life\s+sciences|clinical\s+trials\s+sponsor|"
+            r"\b(?:pharmaceuticals?|biotech(?:nology)?|biopharma|life\s+sciences|drug\s+discovery|"
+            r"lab\s+informatics|clinical\s+trials\s+sponsor|"
             r"medical\s+device\s+manufacturer|fda\s+regulatory\s+affairs|ectd\s+submissions)\b",
         ),
         (
@@ -914,7 +932,7 @@ def _classify_domain(
         (
             "heavy_engineering_oil_construction",
             r"\b(?:oil\s+(?:and|&)\s+gas|petroleum\s+refin|heavy\s+construction|civil\s+engineering\s+firm|"
-            r"chemical\s+manufacturing|mining\s+operations|fedramp|ping\s+identity|"
+            r"chemical\s+manufacturing|mining\s+operations|fedramp|ping\s+identity|power\s+systems\s+manager|"
             r"identity\s+(?:and|&)\s+access\s+management|threat\s+hunting|professor\s+of\s+(?:mechanical|electrical|civil)\s+engineering)\b",
         ),
         (
@@ -1041,13 +1059,33 @@ def _extract_qualifications(title: str, text: str) -> tuple[list[str], list[str]
         if not cred_quote:
             cred_quote = title.strip()
 
-    # Check executive VP / Dean with 10+ years senior executive admin
-    if re.search(r"\b(?:vice\s+president|\bvp\b|dean\s+of|provost|chief\s+academic\s+officer)\b", title, re.I):
+    # Check executive VP / Dean / Provost / Graduate Faculty titles
+    if re.search(
+        r"\b(?:dean\s+of\s+(?:academic\s+affairs|faculty|students|college|school|arts|sciences)|"
+        r"academic\s+dean|associate\s+dean|vice\s+provost|provost|chief\s+academic\s+officer)\b",
+        title,
+        re.I,
+    ):
+        if "executive_vp_dean_10plus_years" not in required_creds:
+            required_creds.append("executive_vp_dean_10plus_years")
+            if not cred_quote:
+                cred_quote = title.strip()
+    elif re.search(r"\b(?:vice\s+president|\bvp\b|dean\s+of)\b", title, re.I):
         m_exec = re.search(r"\b(?:1[0-9]|20)\+?\s*years?\b[^.\n]{0,60}\b(?:executive|senior\s+leadership|senior\s+administrative|higher\s+education\s+administration)\b", text, re.I)
         if m_exec:
             required_creds.append("executive_vp_dean_10plus_years")
             if not cred_quote:
                 cred_quote = m_exec.group(0).strip()
+
+    if re.search(
+        r"\b(?:faculty\s+for\s+(?:m\.?s\.?|ph\.?d\.?)|core\s+faculty|tenure-?track\s+faculty|"
+        r"assistant\s+professor|associate\s+professor)\b",
+        title,
+        re.I,
+    ) and "mandatory_phd" not in required_creds:
+        required_creds.append("mandatory_phd")
+        if not cred_quote:
+            cred_quote = title.strip()
 
     return required_creds, preferred, years_by_fn, cred_quote
 
@@ -1125,7 +1163,7 @@ def extract_facts_deterministic(
     geo = _extract_work_arrangement_and_geo(title, location_raw, safe_text, structured_meta)
     emp_type, emp_type_quote = _extract_employment_type(title, safe_text, structured_meta)
     hiring_unit, hiring_unit_cat, unit_quote = _extract_hiring_unit(
-        title, raw_employer, safe_text, structured_meta
+        title, raw_employer, safe_text, {**structured_meta, "location_raw": location_raw}
     )
     domain_cat, is_ky_public, domain_quote = _classify_domain(
         raw_employer, title, hiring_unit, safe_text, segment_hint=segment_hint

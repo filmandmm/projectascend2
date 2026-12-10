@@ -143,3 +143,80 @@ def test_greenhouse_escaped_html_sales_department_and_non_us_guards():
     dec_sf = evaluate_and_rank_posting("live_reg_sf", extract_facts_deterministic(sf_posting), pol)
     assert dec_sf.hard_excluded is True
     assert "REMOTE_NEGATED_ONSITE" in dec_sf.exclusion_codes
+
+    # 5. Uncomma'd 6-digit annual salary ($145000 - $185000/year) parses as annual, never $145/hr
+    uncomma_facts = extract_facts_deterministic(
+        {
+            "raw_employer_name": "CivicWorks",
+            "title": "Program Manager",
+            "location_raw": "Remote - US",
+            "clean_text": "CivicWorks seeks a full-time remote Program Manager. Salary Range: $115000 - $135000/year." * 5,
+        }
+    )
+    assert uncomma_facts.pay_min == 115000.0
+    assert uncomma_facts.pay_max == 135000.0
+    assert uncomma_facts.pay_period == "annual"
+
+
+def test_workday_on_campus_medical_center_dean_and_title_remote_guards():
+    """Regression proofs from live Workday CXS board audit."""
+    from ascend2.policy import load_policy
+    from ascend2.rank import evaluate_and_rank_posting
+
+    pol = load_policy()
+
+    # 1. Workday On-Campus Work outside KY is hard-excluded
+    on_campus = {
+        "raw_employer_name": "Oregon State Ecampus",
+        "title": "Power Systems Manager",
+        "location_raw": "Newport (Campus)",
+        "structured_meta": {"remoteType": "On-Campus Work", "employmentType": "Full time"},
+        "clean_text": "Remote Type - On-Campus Work. Lead university facilities power systems operations on campus." * 6,
+    }
+    dec_oc = evaluate_and_rank_posting("wd_on_campus", extract_facts_deterministic(on_campus), pol)
+    assert dec_oc.hard_excluded is True
+    assert "REMOTE_NEGATED_ONSITE" in dec_oc.exclusion_codes
+
+    # 2. University Medical Center / Disease Group sub-unit is hard-excluded
+    med_center = {
+        "raw_employer_name": "Georgetown University",
+        "title": "Disease Group Project Coordinator 1",
+        "location_raw": "Medical Center",
+        "structured_meta": {"remoteType": "Remote", "employmentType": "Full time"},
+        "clean_text": "Remote Type - Remote. Coordinate clinical oncology disease group studies across the medical center." * 6,
+    }
+    dec_mc = evaluate_and_rank_posting("wd_med_center", extract_facts_deterministic(med_center), pol)
+    assert dec_mc.hard_excluded is True
+    assert "SUBUNIT_EXCLUDED" in dec_mc.exclusion_codes or "DOMAIN_EXCLUDED" in dec_mc.exclusion_codes
+
+    # 3. Executive Dean in Valencia (Spain) is hard-excluded on both geo and executive dean credential
+    dean = {
+        "raw_employer_name": "Berklee College of Music",
+        "title": "Dean of Academic Affairs",
+        "location_raw": "Berklee Valencia",
+        "structured_meta": {"employmentType": "Full time"},
+        "clean_text": "Serve as Dean of Academic Affairs overseeing graduate programs at the Valencia campus." * 6,
+    }
+    dec_dean = evaluate_and_rank_posting("wd_dean", extract_facts_deterministic(dean), pol)
+    assert dec_dean.hard_excluded is True
+    assert "KY_EXCLUDED" in dec_dean.exclusion_codes
+
+    # 4. Workday posting with '(Remote) US' in title stays remote even when Workday HQ city is in location_raw
+    cengage = {
+        "raw_employer_name": "Cengage Group",
+        "title": "Inside Client Success Manager (Remote) US",
+        "location_raw": "Cleveland, OH, USA",
+        "posted_at": "2026-12-08T00:00:00Z",
+        "structured_meta": {"employmentType": "Full time"},
+        "clean_text": (
+            "At Cengage Group we empower educators and learners across higher education institutions nationwide. "
+            "As an Inside Client Success Manager working remotely across the United States, you will partner directly "
+            "with academic departments, instructional designers, and faculty leaders to drive curriculum adoption, "
+            "digital courseware onboarding, renewal readiness, and ongoing institutional success. "
+            "This is a full-time permanent remote role with competitive benefits, salary range $82,000 - $96,000/year, "
+            "and cross-functional collaboration across product, implementation, and customer education teams."
+        ),
+    }
+    dec_cg = evaluate_and_rank_posting("wd_cengage_remote", extract_facts_deterministic(cengage, segment_hint="edtech_curriculum_assessment"), pol)
+    assert dec_cg.hard_excluded is False
+    assert dec_cg.bucket == "apply_now"
