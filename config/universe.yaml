@@ -1,5 +1,5 @@
-# Project ASCEND 2 — Curated 6-Track Employer Universe (248 Live-Verified Clean ATS + Workday + Jobicy)
-universe_version: 2.8.0
+# Project ASCEND 2 — Curated 6-Track Employer Universe (291 Live-Verified Clean Boards + Remotive + Himalayas + Jobicy)
+universe_version: 2.10.0
 segments:
   higher_ed_general:
     label: General Higher Education (CTL, ID, Online Learning, Academic Ops)
@@ -308,10 +308,6 @@ employers:
   segment: sports_governance_and_tech_academy
   ats: greenhouse
   slug: mozilla
-- name: Gainsight
-  segment: sports_governance_and_tech_academy
-  ats: ashby
-  slug: gainsight
 - name: Pendo
   segment: sports_governance_and_tech_academy
   ats: greenhouse
@@ -504,19 +500,11 @@ employers:
   segment: civic_workforce_nonprofit
   ats: greenhouse
   slug: betterhelpcom
-- name: Buildkite
-  segment: civic_workforce_nonprofit
-  ats: greenhouse
-  slug: buildkite
 - name: California Nurses Association / National Nurses Organizing Committee / National
     Nurses United
   segment: edtech_curriculum_assessment
   ats: greenhouse
   slug: nationalnursesunited
-- name: Cloudbeds
-  segment: civic_workforce_nonprofit
-  ats: greenhouse
-  slug: cloudbeds
 - name: Geothermal Energy Association
   segment: civic_workforce_nonprofit
   ats: greenhouse
@@ -633,10 +621,6 @@ employers:
   segment: sports_governance_and_tech_academy
   ats: ashby
   slug: linear
-- name: Airtable
-  segment: sports_governance_and_tech_academy
-  ats: greenhouse
-  slug: airtable
 - name: Asana
   segment: sports_governance_and_tech_academy
   ats: greenhouse
@@ -725,10 +709,6 @@ employers:
   segment: edtech_curriculum_assessment
   ats: ashby
   slug: preply
-- name: Smartsheet
-  segment: sports_governance_and_tech_academy
-  ats: greenhouse
-  slug: smartsheet
 - name: Descript
   segment: sports_governance_and_tech_academy
   ats: greenhouse
@@ -749,18 +729,6 @@ employers:
   segment: sports_governance_and_tech_academy
   ats: greenhouse
   slug: braze
-- name: Mixpanel
-  segment: sports_governance_and_tech_academy
-  ats: greenhouse
-  slug: mixpanel
-- name: Vitally
-  segment: edtech_partnerships_solutions
-  ats: ashby
-  slug: vitally
-- name: Planhat
-  segment: edtech_partnerships_solutions
-  ats: ashby
-  slug: planhat
 - name: Flint K12
   segment: edtech_curriculum_assessment
   ats: ashby
@@ -1159,4 +1127,218 @@ employers:
   workday_host: aenetworks.wd1.myworkdayjobs.com
   workday_tenant: aenetworks
   workday_site: AE-Careers
+- name: Riot Games
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: riotgames
+- name: Epic Games
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: epicgames
+- name: Roblox
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: roblox
+- name: Twitch
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: twitch
+- name: GameChanger
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: gamechanger
+- name: The Athletic
+  segment: sports_governance_and_tech_academy
+  ats: lever
+  slug: theathletic
+- name: Wistia
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: wistia
+- name: Brilliant.org
+  segment: edtech_curriculum_assessment
+  ats: lever
+  slug: brilliant
+- name: Patreon
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: patreon
+- name: ElevenLabs
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: elevenlabs
+- name: Synthesia
+  segment: edtech_partnerships_solutions
+  ats: ashby
+  slug: synthesia
+- name: HeyGen
+  segment: sports_governance_and_tech_academy
+  ats: greenhouse
+  slug: heygen
+- name: MUBI
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: mubi
+- name: NEON
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: neon
+- name: Wpromote
+  segment: civic_workforce_nonprofit
+  ats: lever
+  slug: wpromote
+- name: Power Digital
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: powerdigitalmarketing
+- name: VaynerMedia
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: vaynermedia
+- name: Instrument
+  segment: civic_workforce_nonprofit
+  ats: lever
+  slug: instrument
+- name: Brainlabs
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: brainlabs
+- name: Jellyfish
+  segment: civic_workforce_nonprofit
+  ats: ashby
+  slug: jellyfish
+- name: R/GA
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: rga
+- name: Bounteous
+  segment: civic_workforce_nonprofit
+  ats: lever
+  slug: bounteous
+- name: Maven
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: maven
+- name: PeopleGrove
+  segment: higher_ed_general
+  ats: lever
+  slug: peoplegrove
+- name: Symplicity
+  segment: higher_ed_general
+  ats: lever
+  slug: symplicity
+- name: 12twenty
+  segment: higher_ed_general
+  ats: greenhouse
+  slug: 12twenty
+- name: 360Learning
+  segment: edtech_partnerships_solutions
+  ats: lever
+  slug: 360learning
+- name: Mighty Networks
+  segment: edtech_partnerships_solutions
+  ats: greenhouse
+  slug: mighty
+- name: Circle.so
+  segment: edtech_partnerships_solutions
+  ats: ashby
+  slug: circle
+- name: DonorsChoose
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: donorschoose
+- name: Candid
+  segment: civic_workforce_nonprofit
+  ats: greenhouse
+  slug: candid
+- name: Benevity
+  segment: civic_workforce_nonprofit
+  ats: ashby
+  slug: benevity
+- name: Change.org
+  segment: civic_workforce_nonprofit
+  ats: ashby
+  slug: change
+- name: Bellwether Education
+  segment: civic_workforce_nonprofit
+  ats: bamboohr
+  slug: bellwether
+- name: Carnegie Learning
+  segment: edtech_curriculum_assessment
+  ats: pinpoint
+  slug: carnegielearning
+- name: Per Scholas
+  segment: civic_workforce_nonprofit
+  ats: bamboohr
+  slug: perscholas
+- name: Generation
+  segment: civic_workforce_nonprofit
+  ats: bamboohr
+  slug: generation
+- name: KIPP Foundation
+  segment: civic_workforce_nonprofit
+  ats: smartrecruiters
+  slug: kipp
+- name: PBS
+  segment: civic_workforce_nonprofit
+  ats: bamboohr
+  slug: pbs
+- name: Babbel
+  segment: edtech_curriculum_assessment
+  ats: ashby
+  slug: babbel
+- name: D2L
+  segment: higher_ed_general
+  ats: lever
+  slug: d2l
+- name: Panopto
+  segment: higher_ed_general
+  ats: lever
+  slug: panopto
+- name: Rev
+  segment: sports_governance_and_tech_academy
+  ats: ashby
+  slug: rev
+- name: Blackbaud
+  segment: civic_workforce_nonprofit
+  ats: workday
+  slug: blackbaud/ExternalCareers
+  workday_host: blackbaud.wd1.myworkdayjobs.com
+  workday_tenant: blackbaud
+  workday_site: ExternalCareers
+- name: Penn State World Campus
+  segment: higher_ed_general
+  ats: workday
+  slug: psu/PSU_Staff
+  workday_host: psu.wd1.myworkdayjobs.com
+  workday_tenant: psu
+  workday_site: PSU_Staff
+- name: University of Texas
+  segment: higher_ed_general
+  ats: workday
+  slug: utaustin/UTstaff
+  workday_host: utaustin.wd1.myworkdayjobs.com
+  workday_tenant: utaustin
+  workday_site: UTstaff
+- name: Cornell University
+  segment: higher_ed_general
+  ats: workday
+  slug: cornell/CornellCareerPage
+  workday_host: cornell.wd1.myworkdayjobs.com
+  workday_tenant: cornell
+  workday_site: CornellCareerPage
+- name: University of Pennsylvania
+  segment: higher_ed_general
+  ats: workday
+  slug: upenn/careers-at-penn
+  workday_host: wd1.myworkdaysite.com
+  workday_tenant: upenn
+  workday_site: careers-at-penn
+- name: Huron Consulting (Higher Ed)
+  segment: higher_ed_general
+  ats: workday
+  slug: huron/huroncareers
+  workday_host: huron.wd1.myworkdayjobs.com
+  workday_tenant: huron
+  workday_site: huroncareers
 feeds: []

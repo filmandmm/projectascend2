@@ -37,7 +37,7 @@ Confirmed `FAIL` rejects deterministically (`excluded`). No EV score or learned 
 5. **Two-Tier Excluded Industries & Sub-Units (`DOMAIN_EXCLUDED`, `SUBUNIT_EXCLUDED`, `K12_CLASSROOM`, `COLD_SALES`):**
    - Healthcare/clinical/hospitals/urgent care/PBMs/pharma/biotech/life sciences/medical staffing & university medical/nursing/pharmacy/health-sciences hiring units (`UNR Med`, `UPMC School of Nursing`).
    - Insurance, commercial banking/consumer lending/financial institutions, accounting/FP&A/investment, aviation/aerospace/defense/heavy engineering (`Embry-Riddle`), IAM/cybersecurity, law firms/law schools.
-   - K-12 classroom teaching & campus-bound school roles; cold quota commercial sales (AE/SDR/BDR/Presales/Demand Gen).
+   - K-12 classroom teaching & campus-bound school roles; cold quota commercial sales (AE/SDR/BDR/Presales/Demand Gen); corporate B2B SaaS "business/revenue" ops (**Revenue Operations / RevOps**, **Commercial Operations**, **Business Operations / BizOps**, **GTM / Sales Enablement**, **Deal Desk**); consumer finance/fintech (`Rocket Money`, `Deposit Products`); ML/AI Research Scientist (`Applied Researcher`); and **generic B2B SaaS Enterprise Customer Success (CSM)** outside education/higher-ed/civic/nonprofit (`CoderPad`, `Airtable`, `Smartsheet`, `Cloudbeds`).
 6. **Hard Qualification Disqualifiers (`HARD_CREDENTIAL_DISQUALIFIER`):** Mandatory PhD, JD, RN/MD, CPA, CS/SE degree, or VP/Dean requiring 10+ years senior executive administration.
 
 ## 5. Five Subtle Nuances (Generalization Boundaries — Tested on Unseen Held-Out Employers)
@@ -45,7 +45,7 @@ Confirmed `FAIL` rejects deterministically (`excluded`). No EV score or learned 
 2. **Academy / Training Design vs. Operational Regulated Practice** (*TRM Academy* vs. *Affirm Licensing Lead*): Instructional Design inside a non-banking tech/compliance training academy is evaluated on its learning-design duties; operational banking/lending/legal/clinical compliance is hard-rejected.
 3. **Higher-Ed Ed Dev vs. K-12 Classroom vs. Med Schools:** University CTL/College of Education PASS; K-12 classroom FAIL; university School of Medicine/Nursing hiring unit FAIL (partnering with med school does NOT disqualify).
 4. **Structured General PM / Ops Outside Education** (*Jump 450 Media* vs. *GoHealth*): Never require an education employer for Project Manager, PMO, Operations, or People/Culture roles in healthy non-excluded organizations.
-5. **Consultative Partner Success & EdTech Solutions vs. Cold Sales & Pure CS:** Cleanly separate consultative partner/customer success and school-analytics solutions from quota sales and pure software engineering.
+5. **Consultative Education/Civic Partner Success & EdTech Solutions vs. B2B SaaS Business/Sales/CSM & Pure CS:** Cleanly separate consultative partner/customer success **serving educators, schools, universities, nonprofits, and civic agencies** (*Air Reading*, *LENA Foundation*, *Curriculum Associates*, *Newsela*, *GoGuardian*, *Committee for Children*, *Cengage*, *ClearGov*) from generic B2B SaaS Enterprise CSM, Revenue/Commercial/Business Operations, GTM Enablement, quota sales, and pure software/ML research engineering.
 
 ## 6. Hard Walls on Hate, Open Learnable Gradients on Taste (Owners: `ascend2/rank.py`, `ascend2/storage.py`, `ascend2/outcomes.py`)
 - Zero hardcoded employer whitelists in ranking.

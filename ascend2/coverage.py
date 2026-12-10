@@ -812,6 +812,221 @@ def fetch_jobicy(client: httpx.Client) -> tuple[list[dict[str, Any]], str, int |
     return out, "readable", last_code
 
 
+def fetch_remotive(client: httpx.Client) -> tuple[list[dict[str, Any]], str, int | None]:
+    """Polite free public Remotive remote-jobs JSON API (zero API key required)."""
+    out: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    queries = (
+        {"search": "instructional"},
+        {"search": "curriculum"},
+        {"search": "education"},
+        {"search": "learning"},
+        {"search": "program manager"},
+        {"search": "project manager"},
+        {"search": "people partner"},
+        {"search": "partner success"},
+    )
+    last_code: int | None = None
+    for q in queries:
+        resp, st, code = _polite_get(client, "https://remotive.com/api/remote-jobs", params=q)
+        last_code = code
+        if st == "blocked":
+            return out, "blocked", code
+        if resp is None:
+            continue
+        for j in (resp.json() or {}).get("jobs") or []:
+            jid = str(j.get("id") or j.get("url") or "")
+            if not jid or jid in seen_ids:
+                continue
+            seen_ids.add(jid)
+            title = html_to_clean_text(str(j.get("title") or "")).strip()
+            employer = html_to_clean_text(str(j.get("company_name") or "")).strip()
+            if not title or not passes_positive_intake_filter(title, "edtech_curriculum_assessment"):
+                continue
+            loc = str(j.get("candidate_required_location") or "Remote - USA").strip()
+            if loc and not re.search(r"\b(?:usa|u\.s\.|united\s+states|worldwide|americas|north\s+america|anywhere)\b", loc, re.I):
+                continue
+            if "remote" not in loc.lower():
+                loc = f"Remote - {loc}"
+            desc = html_to_clean_text(str(j.get("description") or ""))
+            sal = str(j.get("salary") or "").strip()
+            if sal:
+                desc = f"{desc}\nSalary Range: {sal}"
+            j_url = str(j.get("url") or "")
+            out.append(
+                {
+                    "posting_id": _make_id(f"remotive:{jid}"),
+                    "source_key": f"remotive:{jid}",
+                    "raw_employer_name": employer,
+                    "title": title,
+                    "location_raw": loc,
+                    "url": j_url,
+                    "apply_url": j_url,
+                    "source_type": "remotive",
+                    "is_lead_only": False,
+                    "posted_at": _parse_iso_or_rfc2822(j.get("publication_date")),
+                    "posted_at_source": "remotive.publication_date",
+                    "updated_at": None,
+                    "clean_text": desc,
+                    "structured_meta": {
+                        "remoteType": "Remote",
+                        "employmentType": str(j.get("job_type") or ""),
+                        "department": str(j.get("category") or ""),
+                    },
+                }
+            )
+    return out, "readable", last_code
+
+
+def fetch_himalayas(
+    client: httpx.Client, max_pages: int = 6
+) -> tuple[list[dict[str, Any]], str, int | None]:
+    """Polite free public Himalayas remote-jobs cursor JSON API (skips expired & non-US-only)."""
+    out: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    cursor: str | None = None
+    last_code: int | None = None
+    now_ts = time.time()
+
+    for _ in range(max_pages):
+        params: dict[str, Any] = {"limit": 50}
+        if cursor:
+            params["cursor"] = cursor
+        resp, st, code = _polite_get(client, "https://himalayas.app/jobs/api", params=params)
+        last_code = code
+        if st == "blocked":
+            return out, "blocked", code
+        if resp is None:
+            break
+        payload = resp.json() or {}
+        jobs = payload.get("jobs") or []
+        if not jobs:
+            break
+        for j in jobs:
+            exp = j.get("expiryDate")
+            if isinstance(exp, (int, float)) and exp > 0 and exp < now_ts:
+                continue
+            guid = str(j.get("guid") or j.get("applicationLink") or "")
+            if not guid or guid in seen_ids:
+                continue
+            seen_ids.add(guid)
+            title = html_to_clean_text(str(j.get("title") or "")).strip()
+            employer = html_to_clean_text(str(j.get("companyName") or "")).strip()
+            if not title or not passes_positive_intake_filter(title, "edtech_curriculum_assessment"):
+                continue
+            loc_list = j.get("locationRestrictions") or []
+            if isinstance(loc_list, list) and loc_list:
+                loc_joined = ", ".join(str(x) for x in loc_list)
+                if not re.search(r"\b(?:united\s+states|\bus\b|\busa\b|north\s+america|worldwide|remote)\b", loc_joined, re.I):
+                    continue
+                loc = f"Remote - {loc_joined}"
+            else:
+                loc = "Remote - Worldwide"
+            desc = html_to_clean_text(str(j.get("description") or j.get("excerpt") or ""))
+            s_min, s_max = j.get("minSalary"), j.get("maxSalary")
+            curr = str(j.get("currency") or "USD").upper()
+            if curr == "USD" and s_min and s_max:
+                period = str(j.get("salaryPeriod") or "year")
+                desc = f"{desc}\nSalary Range: ${s_min} - ${s_max}/{period}"
+            pub = j.get("pubDate")
+            posted_at = (
+                datetime.fromtimestamp(float(pub), tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+                if isinstance(pub, (int, float)) and pub > 0
+                else None
+            )
+            app_url = str(j.get("applicationLink") or guid)
+            out.append(
+                {
+                    "posting_id": _make_id(f"himalayas:{guid}"),
+                    "source_key": f"himalayas:{guid}",
+                    "raw_employer_name": employer,
+                    "title": title,
+                    "location_raw": loc,
+                    "url": app_url,
+                    "apply_url": app_url,
+                    "source_type": "himalayas",
+                    "is_lead_only": False,
+                    "posted_at": posted_at,
+                    "posted_at_source": "himalayas.pubDate" if posted_at else "unknown",
+                    "updated_at": None,
+                    "clean_text": desc,
+                    "structured_meta": {
+                        "remoteType": "Remote",
+                        "employmentType": str(j.get("employmentType") or ""),
+                    },
+                }
+            )
+        cursor = payload.get("nextCursor")
+        if not cursor:
+            break
+    return out, "readable", last_code
+
+
+_CLOSED_POSTING_RX = re.compile(
+    r"(?:this\s+job\s+is\s+no\s+longer\s+available|"
+    r"no\s+longer\s+accepting\s+applications|"
+    r"this\s+position\s+has\s+been\s+filled|"
+    r"position\s+is\s+(?:now\s+)?closed|"
+    r"job\s+posting\s+(?:has\s+)?expired|"
+    r"the\s+job\s+you\s+are\s+looking\s+for\s+(?:is\s+no\s+longer\s+open|does\s+not\s+exist)|"
+    r"sorry,\s*this\s+job\s+(?:has\s+closed|is\s+closed))",
+    re.I,
+)
+
+
+def verify_active_urls(
+    conn: sqlite3.Connection,
+    client: httpx.Client,
+    max_checks: int = 60,
+) -> dict[str, int]:
+    """Politely verify live HTTP liveness of Apply Now postings and close 404/410/filled jobs."""
+    rows = conn.execute(
+        """
+        SELECT p.posting_id, p.url, p.source_type
+        FROM postings p
+        JOIN evaluations e ON e.posting_id = p.posting_id
+        WHERE p.status = 'active' AND e.bucket = 'apply_now'
+        ORDER BY e.ev_score DESC
+        LIMIT ?
+        """,
+        (max_checks,),
+    ).fetchall()
+    stats = {"checked": 0, "alive": 0, "closed": 0, "blocked_or_skipped": 0}
+    for r in rows:
+        url = str(r["url"] or "").strip()
+        if not url.startswith("http"):
+            continue
+        stats["checked"] += 1
+        try:
+            resp = client.get(url, follow_redirects=True, timeout=10.0)
+        except httpx.HTTPError:
+            stats["blocked_or_skipped"] += 1
+            continue
+        if resp.status_code in {404, 410}:
+            conn.execute(
+                "UPDATE postings SET status = 'closed', updated_at = ? WHERE posting_id = ?",
+                (utc_now_iso(), r["posting_id"]),
+            )
+            stats["closed"] += 1
+        elif resp.status_code in {403, 429}:
+            # Fail safe: never close a job purely due to anti-bot 403/429
+            stats["blocked_or_skipped"] += 1
+        elif resp.status_code < 400:
+            body_sample = resp.text[:16000]
+            if _CLOSED_POSTING_RX.search(body_sample):
+                conn.execute(
+                    "UPDATE postings SET status = 'closed', updated_at = ? WHERE posting_id = ?",
+                    (utc_now_iso(), r["posting_id"]),
+                )
+                stats["closed"] += 1
+            else:
+                stats["alive"] += 1
+        else:
+            stats["blocked_or_skipped"] += 1
+    conn.commit()
+    return stats
+
+
 def fetch_usajobs(
     client: httpx.Client, settings: Settings, days_posted: int = 7
 ) -> tuple[list[dict[str, Any]], str, int | None]:
@@ -1074,10 +1289,10 @@ def evaluate_all_postings(
 def run_collection_session(
     conn: sqlite3.Connection,
     settings: Settings,
-    max_employers: int = 300,
+    max_employers: int = 350,
     include_feeds: bool = True,
     include_workday: bool = True,
-    budget_seconds: int = 420,
+    budget_seconds: int = 480,
 ) -> dict[str, Any]:
     """Run a bounded 4-stage polite research session with single-instance DB lock."""
     owner_tag = f"session_{int(time.time())}"
@@ -1120,6 +1335,14 @@ def run_collection_session(
                             discovered += 1
                 jc_jobs, _, _ = fetch_jobicy(client)
                 for j in jc_jobs:
+                    upsert_posting(conn, j)
+                    discovered += 1
+                rem_jobs, _, _ = fetch_remotive(client)
+                for j in rem_jobs:
+                    upsert_posting(conn, j)
+                    discovered += 1
+                him_jobs, _, _ = fetch_himalayas(client, max_pages=6)
+                for j in him_jobs:
                     upsert_posting(conn, j)
                     discovered += 1
                 u_jobs, _, _ = fetch_usajobs(client, settings)
@@ -1238,10 +1461,14 @@ def run_collection_session(
             # Stage 3: Bounded Primary-Source Lead Resolution
             res_stats = resolve_unverified_leads(client=client, conn=conn, max_leads=6)
 
-            # Stage 4: Final Policy + EV Evaluation after lead resolution
+            # Stage 3.5: Active-URL Liveness Check on Apply Now roles (auto-close 404/filled postings)
+            liveness_stats = verify_active_urls(conn, client, max_checks=60)
+            removed_closed += liveness_stats["closed"]
+
+            # Stage 4: Final Policy + EV Evaluation after lead resolution & liveness check
             eval_final = (
                 evaluate_all_postings(conn, policy=load_policy(settings.policy_path), reextract=True)
-                if res_stats["resolved"] > 0
+                if (res_stats["resolved"] > 0 or liveness_stats["closed"] > 0)
                 else eval_pass1
             )
 
@@ -1249,6 +1476,7 @@ def run_collection_session(
             "employers_checked": employers_checked,
             "discovered": discovered,
             "removed_closed": removed_closed,
+            "liveness": liveness_stats,
             "resolution": res_stats,
             "evaluation": eval_final,
             "elapsed_seconds": round(time.perf_counter() - t_start, 2),

@@ -154,7 +154,7 @@ def classify_career_track(facts: PostingFacts) -> tuple[str, float, list[str]]:
         "tech_compliance_academy": {"gov_sports_compliance_academy": 26.0, "higher_ed_id": 12.0},
         "media_digital_ops": {"workforce_pmo_ops": 18.0},
         "civic_nonprofit": {"workforce_pmo_ops": 16.0, "edtech_partnerships": 12.0, "edtech_curriculum_pl": 10.0},
-        "general_business": {"workforce_pmo_ops": 14.0, "edtech_partnerships": 10.0, "edtech_solutions": 10.0},
+        "general_business": {"workforce_pmo_ops": 14.0},
     }
 
     fn_track_bonus: dict[str, dict[str, float]] = {
@@ -314,9 +314,9 @@ def rank_posting(
         if facts.pay_max is not None and facts.pay_period == "annual" and facts.pay_max < comp_floor_hyb:
             stretch_reasons.append(f"Hybrid role below ${comp_floor_hyb:,.0f} hybrid target")
     if (
-        re.search(r"\b(?:staff\s+technical\s+program|technical\s+program\s+manager\s+(?:ii|iii|iv|sr|senior)|lead,\s*technical\s+services)\b", title_low)
+        re.search(r"\b(?:staff\s+technical\s+program|technical\s+program\s+manager\s+(?:ii|iii|iv|sr|senior))\b", title_low)
         and facts.domain_category not in {"edtech", "higher_ed"}
-    ):
+    ) or re.search(r"\blead,\s*technical\s+services\b", title_low):
         stretch_reasons.append("Engineering/technical-services TPM pedigree (high-upside stretch)")
     if (
         re.search(r"\bsolutions?\s+architect\b", title_low)

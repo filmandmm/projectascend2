@@ -76,7 +76,7 @@ try {
     & $Vpy -m pytest -q
     if ($LASTEXITCODE -ne 0) { Fail "Automated tests failed during install." }
     $env:ASCEND_ENV_FILE = $EnvFile
-    & $Vpy -m ascend2 collect --max-employers 300 --include-workday --budget-seconds 420
+    & $Vpy -m ascend2 collect --max-employers 350 --include-workday --budget-seconds 480
     & $Vpy -m ascend2 snapshot | Out-Null
     & $Vpy -m ascend2 backup --verify | Out-Null
     if ($LASTEXITCODE -ne 0) { Fail "SQLite backup verification failed." }

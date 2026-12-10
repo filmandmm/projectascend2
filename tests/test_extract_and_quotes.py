@@ -220,3 +220,57 @@ def test_workday_on_campus_medical_center_dean_and_title_remote_guards():
     dec_cg = evaluate_and_rank_posting("wd_cengage_remote", extract_facts_deterministic(cengage, segment_hint="edtech_curriculum_assessment"), pol)
     assert dec_cg.hard_excluded is False
     assert dec_cg.bucket == "apply_now"
+
+
+def test_business_saas_fintech_and_ml_research_exclusions():
+    """Cedric taste calibration: exclude B2B SaaS BizOps/RevOps/Enterprise CSM, consumer fintech, and ML research."""
+    from ascend2.policy import load_policy
+    from ascend2.rank import evaluate_and_rank_posting
+
+    pol = load_policy()
+    prose = (
+        "This full-time remote US role collaborates across distributed teams with competitive compensation "
+        "of $110,000 - $135,000/year, comprehensive benefits, and clear ownership of deliverables across stakeholders."
+    )
+    negatives = [
+        ("Rocket Money", "Business Operations Manager - Deposit Products", "BANKING_OR_SALES"),
+        ("CoderPad", "Enterprise Customer Success Manager", "COLD_SALES"),
+        ("1mind", "GTM Enablement Program Manager", "COLD_SALES"),
+        ("Skillsoft", "Commercial Operations Manager", "COLD_SALES"),
+        ("Committee for Children", "Senior Revenue Operations Manager", "COLD_SALES"),
+        ("Prime Intellect", "Applied Researcher - Continual Learning", "HARD_CREDENTIAL_DISQUALIFIER"),
+    ]
+    for emp, title, _ in negatives:
+        facts = extract_facts_deterministic(
+            {
+                "raw_employer_name": emp,
+                "title": title,
+                "location_raw": "Remote - USA",
+                "posted_at": "2026-12-09T00:00:00Z",
+                "clean_text": f"{emp} is hiring a {title}. {prose}",
+            }
+        )
+        dec = evaluate_and_rank_posting(f"neg_{emp}", facts, pol)
+        assert dec.hard_excluded is True, f"Expected hard exclusion for {emp} — {title}, got {dec.bucket}"
+
+    # Contrast: Consultative EdTech / Education Nonprofit Partner Success stays Apply Now
+    edu_csm = extract_facts_deterministic(
+        {
+            "raw_employer_name": "Committee for Children",
+            "title": "Senior Client Success Manager",
+            "location_raw": "Remote - US",
+            "posted_at": "2026-12-08T00:00:00Z",
+            "clean_text": (
+                "Committee for Children is a national education nonprofit supporting K-12 school districts, principals, "
+                "and educators across the United States with evidence-based social-emotional learning curricula. "
+                "As a full-time permanent remote Senior Client Success Manager, you will guide school district partners "
+                "through curriculum adoption, professional learning planning, multi-year implementation success, "
+                "and renewal readiness while collaborating closely with instructional designers and educator coaches. "
+                "Salary Range: $85,000 - $105,000/year with comprehensive benefits and flexible remote work."
+            ),
+        },
+        segment_hint="edtech_curriculum_assessment",
+    )
+    dec_edu = evaluate_and_rank_posting("pos_edu_csm", edu_csm, pol)
+    assert dec_edu.hard_excluded is False
+    assert dec_edu.bucket == "apply_now"

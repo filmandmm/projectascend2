@@ -270,7 +270,9 @@ _NON_US_LOCATION_RX = re.compile(
     r"austria|belgium|portugal|lisbon|czech|hungary|romania|ukraine|south\s+africa|"
     r"nigeria|kenya|rwanda|kigali|ghana|uae|dubai|\bksa\b|saudi\s+arabia|"
     r"korea|taiwan|hong\s+kong|vietnam|indonesia|malaysia|thailand|new\s+zealand|"
-    r"chile|peru|costa\s+rica|bulgaria|croatia|serbia|greece|turkey|"
+    r"chile|peru|costa\s+rica|nicaragua|guatemala|el\s+salvador|panama|ecuador|uruguay|paraguay|venezuela|bolivia|"
+    r"china|shanghai|beijing|shenzhen|taipei|seoul|egypt|morocco|pakistan|bangladesh|sri\s+lanka|"
+    r"bulgaria|croatia|serbia|greece|turkey|"
     r"emea|apac|latam|\bmea\b|europe\s+only|\b(?:isr|anz|dach)\b)\b",
     re.I,
 )
@@ -513,7 +515,7 @@ def _extract_work_arrangement_and_geo(
         if re.search(r"\bremote\b", location_raw, re.I):
             out["work_arrangement"] = "remote"
             out["work_quote"] = location_raw.strip()
-        elif re.search(r"\(\s*remote\s*\)|\bremote\s*[-—–]\s*(?:u\.?s\.?a?|united\s+states)", title, re.I):
+        elif re.search(r"\(\s*(?:full[\s-]*time\s*/\s*)?remote\s*\)|/\s*remote\b|\bremote\s*[-—–]\s*(?:u\.?s\.?a?|united\s+states)", title, re.I):
             out["work_arrangement"] = "remote"
             out["work_quote"] = title.strip()
         else:
@@ -549,7 +551,7 @@ def _extract_work_arrangement_and_geo(
     )
     is_non_ky_campus = bool(
         location_raw
-        and re.search(r"\bcampus\b", location_raw, re.I)
+        and re.search(r"\b(?:campus|hall|building)\b", location_raw, re.I)
         and not re.search(
             r"\b(?:belknap|lexington|louisville|frankfort|kentucky|highland\s+heights|campbellsville|williamsburg)\b|,\s*KY\b",
             location_raw,
@@ -850,14 +852,52 @@ def _classify_domain(
         if m_k12 and not re.search(r"\b(?:university|college)\b", emp_low):
             return "k12_classroom_school", is_ky_public, m_k12.group(0).strip()
 
-    # 3. Cold Quota Commercial Sales (distinct from consultative EdTech District Partnerships / Partner & Customer Success!)
+    # 3. Cold Quota Commercial Sales, Corporate SaaS BizOps/RevOps/GTM, & Generic Non-EdTech B2B Enterprise CSM
+    # Consultative Partner/Customer Success is a bullseye ONLY in Education, EdTech, Higher Ed, Nonprofit, Civic, or Workforce!
+    is_edu_or_civic_context = bool(
+        segment_hint in {
+            "higher_ed_general",
+            "edtech_curriculum_assessment",
+            "civic_workforce_nonprofit",
+            "ky_public_and_adult_ed",
+        }
+        or re.search(
+            r"\b(?:school\s+district|k-?12|higher\s+ed(?:ucation)?|university|college|educator|teachers?|"
+            r"curriculum|classroom|students?|nonprofit|501\(c\)\(3\)|civic|municipality|local\s+government|"
+            r"public\s+sector|workforce\s+development|edtech|commonlit|newsela|goguardian|cengage|"
+            r"curriculum\s+associates|cambium|air\s+reading|lena\s+foundation|committee\s+for\s+children|"
+            r"cleargov|college\s+board|leading\s+educators|edreports|instructure|amplify|coursera|"
+            r"khan\s+academy|peoplegrove|12twenty|symplicity|donorschoose|360learning|brilliant|maven)\b",
+            f"{employer}\n{title}\n{intro[:1400]}",
+            re.I,
+        )
+    )
+    m_bizops = re.search(
+        r"\b(?:revenue\s+operations|\brevops\b|commercial\s+operations|business\s+operations|\bbizops\b|"
+        r"gtm\s+enablement|go-?to-?market\s+(?:enablement|operations|strategy)|sales\s+operations|"
+        r"sales\s+(?:enablement|learning|training|performance)|deal\s+desk|revenue\s+enablement|deposit\s+products)\b",
+        f"{employer}\n{title}",
+        re.I,
+    )
+    if m_bizops:
+        return "cold_commercial_sales", is_ky_public, m_bizops.group(0).strip()
+
     is_edtech_consultative = bool(
-        re.search(
+        is_edu_or_civic_context
+        and re.search(
             r"\b(?:district\s+partnership|partner\s+success|customer\s+success|client\s+success|"
             r"school\s+partnership|education\s+partnership|curriculum\s+adoption|implementation\s+success)\b",
             title_low,
         )
+        and not re.search(r"\benterprise\s+(?:customer|client)\s+success\b", title_low)
     )
+    # Generic B2B SaaS Enterprise CSM / Non-Education Customer Success / Hospitality Enablement -> reject
+    if not is_edu_or_civic_context and re.search(
+        r"\b(?:(?:enterprise\s+)?customer\s+success|client\s+success|manager,\s*training\s+and\s+enablement)\b",
+        title_low,
+    ):
+        return "cold_commercial_sales", is_ky_public, title.strip()
+
     dept_is_sales = bool(re.search(r"\b(?:sales|account\s+management|revenue\s+sales)\b", hiring_unit or "", re.I))
     if not is_edtech_consultative:
         m_sales = re.search(
@@ -904,7 +944,8 @@ def _classify_domain(
         ),
         (
             "banking_lending",
-            r"\b(?:american\s+bankers\s+association|bankers\s+association|\baffirm\b|"
+            r"\b(?:american\s+bankers\s+association|bankers\s+association|\baffirm\b|rocket\s+money|"
+            r"deposit\s+products|personal\s+finance\s+app|consumer\s+finance|neobank|fintech\s+lending|"
             r"consumer\s+lending|buy\s+now\s+pay\s+later|commercial\s+bank(?:ing)?|retail\s+bank(?:ing)?|"
             r"credit\s+union|mortgage\s+lender|loan\s+origination|banking\s+industry|bsa/aml|"
             r"financial\s+institutions|midwest\s+bank|national\s+bank|"
@@ -927,7 +968,9 @@ def _classify_domain(
             "aviation_aerospace_defense",
             r"\b(?:embry-?riddle|aeronautical\s+university|aerospace\s+(?:corporation|systems|defense)|"
             r"defense\s+contractor|weapons\s+systems|lockheed\s+martin|raytheon|northrop\s+grumman|"
-            r"boeing|security\s+clearance\s+required|airline\s+operations|aviation\s+maintenance)\b",
+            r"boeing|security\s+clearance\s+required|clearance\s*:\s*(?:dod|secret|top\s+secret|ts/sci)|"
+            r"dod\s+secret|active\s+(?:secret|top\s+secret)\s+clearance|"
+            r"airline\s+operations|aviation\s+maintenance)\b",
         ),
         (
             "heavy_engineering_oil_construction",
@@ -970,6 +1013,8 @@ def _classify_domain(
         r"schoolstatus|teachstone|classdojo|outschool|amira|magicschool|brightwheel|edpuzzle|"
         r"skillsoft|udemy|degreed|docebo|betterup|learneo|thinkific|360learning|learnupon|"
         r"absorb\s+lms|litmos|walkme|mindtickle|allego|opensesame|vector\s+solutions|"
+        r"college\s+board|cengage|scholastic|committee\s+for\s+children|brilliant\.org|maven|"
+        r"peoplegrove|12twenty|symplicity|donorschoose|cleargov|circle\.so|mighty\s+networks|"
         r"education\s+development\s+center|american\s+institutes\s+for\s+research|edtech|schoolytics)\b",
         emp_and_intro,
         re.I,
@@ -984,13 +1029,16 @@ def _classify_domain(
     ):
         return "workforce_services", is_ky_public, employer
     if re.search(
-        r"\b(?:boxing|wrestling|athletic\s+commission|sports\s+governance|ncaa|hudl|teamworks|playon)\b",
+        r"\b(?:boxing|wrestling|athletic\s+commission|sports\s+governance|ncaa|hudl|teamworks|playon|"
+        r"riot\s+games|epic\s+games|roblox|twitch|gamechanger|the\s+athletic|esports|e-?sports)\b",
         emp_and_intro,
         re.I,
     ):
         return "sports_governance", is_ky_public, employer
     if re.search(
-        r"\b(?:jump\s+450|digital\s+media|creative\s+agency|media\s+operations|wikimedia|mozilla|gitlab|zapier)\b",
+        r"\b(?:jump\s+450|digital\s+media|creative\s+agency|media\s+operations|wikimedia|mozilla|gitlab|zapier|"
+        r"power\s+digital|vaynermedia|bounteous|wpromote|brainlabs|r/ga|jellyfish|instrument|"
+        r"mubi|neon|wistia|patreon|vimeo|descript|heygen|synthesia|elevenlabs)\b",
         emp_and_intro,
         re.I,
     ):
@@ -1048,10 +1096,14 @@ def _extract_qualifications(title: str, text: str) -> tuple[list[str], list[str]
                 if not cred_quote:
                     cred_quote = m.group(0).strip()
 
-    # Pure cloud/backend infrastructure TPM or software-engineering curriculum requiring CS/SWE background
+    # Pure cloud/backend infrastructure TPM, ML/AI Research Scientist, QA/Cloud/SWE Engineer, or IT Helpdesk Support
     if re.search(
         r"\b(?:technical\s+program\s+manager[,\s\-]+(?:infrastructure|core\s+infra|platform\s+infra|ml\s+infra)|"
-        r"curriculum\s+manager\s*[-–—]\s*software\s+engineering)\b",
+        r"curriculum\s+manager\s*[-–—]\s*software\s+engineering|"
+        r"applied\s+researcher|research\s+scientist|machine\s+learning\s+researcher|continual\s+learning|"
+        r"qa\s+lead|quality\s+assurance\s+(?:lead|engineer)|software\s+test\s+engineer|\bsdet\b|"
+        r"cloud\s+engineer|software\s+engineer|data\s+engineer|devops\s+engineer|site\s+reliability\s+engineer|"
+        r"ml\s+engineer|platform\s+engineer|information\s+technology\s+support\s+specialist|it\s+support\s+specialist)\b",
         title,
         re.I,
     ) and "mandatory_cs_se_degree" not in required_creds:

@@ -1,4 +1,4 @@
-param([string]$InstallDir = "C:\ProjectAscend2", [int]$MaxEmployers = 300, [int]$BudgetSeconds = 420)
+param([string]$InstallDir = "C:\ProjectAscend2", [int]$MaxEmployers = 350, [int]$BudgetSeconds = 480)
 $AppDir = Join-Path $InstallDir "app"
 $Vpy = Join-Path $InstallDir "venv\Scripts\python.exe"
 $LogFile = Join-Path $InstallDir "logs\research.log"
