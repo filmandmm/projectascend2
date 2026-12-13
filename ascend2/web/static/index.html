@@ -1,461 +1,359 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="carbon">
+<html lang="en" data-theme="dusk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project ASCEND 2 — Expected-Value Career Decision Studio</title>
+  <title>Project ASCEND 2</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <div id="app" class="studio-shell">
-    <!-- PRECISION 4-ITEM LEFT RAIL: Dashboard, Jobs, Applications, Settings -->
+  <div id="app" class="app-shell">
+    <!-- CALM, FOCUSED LEFT RAIL -->
     <aside class="rail" aria-label="Primary Navigation">
       <div class="rail-top">
         <div class="brand">
-          <div class="brand-emblem" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
-              <rect x="2" y="2" width="28" height="28" rx="8" stroke="url(#gBrand)" stroke-width="2"/>
-              <path d="M9 22L16 9L23 22" stroke="url(#gBrand)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="16" cy="18.5" r="2.2" fill="#2DD4BF"/>
-              <defs>
-                <linearGradient id="gBrand" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#2DD4BF"/>
-                  <stop offset="1" stop-color="#818CF8"/>
-                </linearGradient>
-              </defs>
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="20" height="20" fill="none">
+              <path d="M6 21L14 6L22 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="14" cy="17.5" r="2.3" fill="var(--accent)"/>
             </svg>
           </div>
-          <div class="brand-copy">
-            <div class="brand-name">ASCEND <span class="brand-ver">2.0</span></div>
-            <div class="brand-tag">Decision Studio</div>
+          <div class="brand-text">
+            <span class="brand-name">ASCEND</span>
+            <span class="brand-sub">Career Feed</span>
           </div>
         </div>
 
         <nav class="rail-nav" role="tablist">
           <button class="rail-link active" data-view="dashboard" role="tab" aria-selected="true">
-            <span class="rl-icon">
-              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="2.5" y="11.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="11.5" width="6" height="6" rx="1.5"/></svg>
-            </span>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>
             <span class="rl-text">Dashboard</span>
-            <span class="rl-pill teal" id="sb-ready-count">0</span>
+            <span class="rl-badge accent" id="sb-ready-count">0</span>
           </button>
 
           <button class="rail-link" data-view="jobs" role="tab" aria-selected="false">
-            <span class="rl-icon">
-              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h14M3 10h14M3 15h9" stroke-linecap="round"/></svg>
-            </span>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5.5h14M3 10h14M3 14.5h9" stroke-linecap="round"/></svg>
             <span class="rl-text">Jobs</span>
-            <span class="rl-pill" id="sb-all-jobs-count">0</span>
+            <span class="rl-badge" id="sb-all-jobs-count">0</span>
           </button>
 
           <button class="rail-link" data-view="applications" role="tab" aria-selected="false">
-            <span class="rl-icon">
-              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="rl-text">Applications</span>
-            <span class="rl-pill indigo" id="sb-apps-count">0</span>
+            <span class="rl-badge" id="sb-apps-count">0</span>
           </button>
 
           <button class="rail-link" data-view="settings" role="tab" aria-selected="false">
-            <span class="rl-icon">
-              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="3"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="round"/></svg>
-            </span>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="2.8"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="round"/></svg>
             <span class="rl-text">Settings</span>
           </button>
         </nav>
       </div>
 
       <div class="rail-bottom">
-        <div class="sync-widget">
-          <div class="sync-row">
-            <div class="sync-ring" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 26 26">
-                <circle cx="13" cy="13" r="10" stroke="var(--border-strong)" stroke-width="2.5" fill="none"/>
-                <circle id="sync-arc" cx="13" cy="13" r="10" stroke="var(--teal)" stroke-width="2.5" fill="none"
-                  stroke-dasharray="62.8" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 13 13)"/>
-              </svg>
-            </div>
-            <div>
-              <div class="sync-title">Hourly Research</div>
-              <div class="sync-sub" id="sb-sync-status">Next run in 60m</div>
-            </div>
-          </div>
-          <button class="btn btn-teal btn-sm btn-block" id="btn-sync-now">
-            <span class="pulse-dot"></span> Run Live Sync
-          </button>
-        </div>
-
-        <div class="rail-utility-row">
-          <button class="btn btn-ghost btn-sm" id="btn-theme-toggle" title="Switch Carbon Dark / Editorial Light">
-            &#9681; Theme
-          </button>
-          <button class="btn btn-ghost btn-sm" id="btn-shortcuts" title="Keyboard shortcuts (?)">
-            ? Keys
-          </button>
+        <button class="btn btn-primary btn-block" id="btn-sync-now">
+          <span class="sync-dot"></span>
+          <span id="sync-btn-label">Refresh Jobs</span>
+        </button>
+        <div class="rail-meta" id="sb-sync-status">Auto-refreshes hourly</div>
+        <div class="rail-actions">
+          <button class="btn btn-ghost btn-sm" id="btn-theme-toggle" title="Switch light / dark theme">Light Mode</button>
+          <button class="btn btn-ghost btn-sm" id="btn-log-ext" title="Log an application found elsewhere">+ Log App</button>
         </div>
       </div>
     </aside>
 
-    <!-- MAIN STAGE -->
-    <div class="canvas-stage">
-      <!-- ==================== 1. DASHBOARD (ALL INTERACTIVITY LIVES HERE) ==================== -->
+    <!-- MAIN CONTENT STAGE -->
+    <div class="stage">
+      <!-- ==================== 1. DASHBOARD (PURE, UNCLUTTERED JOB WORKSPACE) ==================== -->
       <main id="view-dashboard" class="view active">
-        <header class="studio-header">
-          <div class="sh-left">
-            <div class="eyebrow">EXPECTED-VALUE DECISION ENGINE &bull; GLASS-BOX VERBATIM EVIDENCE</div>
-            <h1 class="studio-title">Career Decision Studio</h1>
-          </div>
-          <div class="sh-right">
-            <div class="mode-dock" id="dash-mode-tabs" role="tablist">
-              <button class="dock-btn active" data-dmode="command">Opportunity Canvas</button>
-              <button class="dock-btn" data-dmode="calibrate">2-Click Calibrate</button>
-              <button class="dock-btn" data-dmode="sandbox">Policy Shadow Diff</button>
-              <button class="dock-btn" data-dmode="taste">Taste Brain</button>
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="seg-group" id="bucket-tabs" role="tablist">
+              <button class="seg active" data-bucket="apply_now">Ready <span class="cnt" id="cnt-apply_now">0</span></button>
+              <button class="seg" data-bucket="stretch">Stretch <span class="cnt" id="cnt-stretch">0</span></button>
+              <button class="seg" data-bucket="unverified">Needs Check <span class="cnt" id="cnt-unverified">0</span></button>
             </div>
-            <button class="btn btn-indigo btn-sm" id="btn-log-ext">+ External App</button>
+
+            <div class="search-wrap">
+              <svg class="search-ico" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
+              <input type="search" id="search-input" placeholder="Search role or company..." autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <span class="week-chip" id="week-cadence-chip" title="Applications this week (goal: 5–10)">
+              <strong id="kpi-apps-wk">0</strong> / 5–10 this week
+            </span>
+
+            <div class="filter-menu-wrap">
+              <button class="btn btn-ghost btn-sm" id="btn-filters-toggle" aria-expanded="false">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h14M6 10h8M8.5 15h3" stroke-linecap="round"/></svg>
+                <span>Filters</span>
+                <span class="filter-dot hidden" id="active-filter-dot"></span>
+              </button>
+
+              <div class="filter-popover hidden" id="filter-popover">
+                <div class="fp-group">
+                  <label class="fp-label">Posted within</label>
+                  <div class="chip-row" id="freshness-pills">
+                    <button class="chip" data-fresh="24h">24h</button>
+                    <button class="chip" data-fresh="3d">3d</button>
+                    <button class="chip" data-fresh="7d">7d</button>
+                    <button class="chip" data-fresh="14d">14d</button>
+                    <button class="chip active" data-fresh="30d">30d</button>
+                    <button class="chip" data-fresh="all">All</button>
+                  </div>
+                </div>
+
+                <div class="fp-group">
+                  <label class="fp-label">Career track</label>
+                  <div class="chip-row" id="track-pills">
+                    <button class="chip active" data-track="all">All</button>
+                    <button class="chip" data-track="higher_ed_id">Higher Ed</button>
+                    <button class="chip" data-track="edtech_curriculum_pl">Curriculum / PL</button>
+                    <button class="chip" data-track="edtech_partnerships">Partnerships</button>
+                    <button class="chip" data-track="edtech_solutions">EdTech Solutions</button>
+                    <button class="chip" data-track="workforce_pmo_ops">PMO / Ops</button>
+                    <button class="chip" data-track="gov_sports_compliance_academy">Gov / Academy</button>
+                  </div>
+                </div>
+
+                <div class="fp-row-2">
+                  <div class="fp-group">
+                    <label class="fp-label" for="pay-filter">Min listed pay</label>
+                    <select id="pay-filter">
+                      <option value="0">Any (incl. unlisted)</option>
+                      <option value="72000">$72k+</option>
+                      <option value="85000">$85k+</option>
+                      <option value="100000">$100k+</option>
+                    </select>
+                  </div>
+                  <div class="fp-group">
+                    <label class="fp-label" for="sort-select">Sort by</label>
+                    <select id="sort-select">
+                      <option value="ev">Best match</option>
+                      <option value="newest">Newest</option>
+                      <option value="pay">Highest pay</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="fp-footer">
+                  <label class="check-inline">
+                    <input type="checkbox" id="toggle-stale" />
+                    <span>Show older than 30d <span class="muted" id="stale-hidden-badge">(0)</span></span>
+                  </label>
+                  <button class="btn-link" id="btn-reset-filters" type="button">Reset</button>
+                </div>
+              </div>
+            </div>
           </div>
         </header>
 
-        <!-- LIVE TELEMETRY STRIP -->
-        <section class="metric-ribbon">
-          <div class="m-tile interactive" data-jump-bucket="apply_now">
-            <span class="m-lbl">Easily Applicable</span>
-            <span class="m-val c-teal" id="kpi-apply-now">0</span>
-            <span class="m-sub">Apply Now queue</span>
+        <!-- FULL-HEIGHT CLEAN SPLIT WORKSPACE -->
+        <div class="workspace">
+          <section class="feed-col" aria-label="Job Feed">
+            <div class="feed-bar">
+              <span id="results-summary">Loading...</span>
+              <span class="feed-hint" title="Use j and k to step through roles">j / k to browse</span>
+            </div>
+            <div id="job-list" class="feed-list"></div>
+          </section>
+
+          <article class="detail-col" id="job-inspector" aria-label="Selected Role">
+            <div class="empty-state" id="inspector-empty">
+              <div class="empty-glow"></div>
+              <h3>Pick a role on the left</h3>
+              <p>Review pay, location, and fit in seconds—then open the application, prep a tailored resume, or hide it with one click.</p>
+            </div>
+            <div id="inspector-content" class="detail-inner hidden"></div>
+          </article>
+        </div>
+      </main>
+
+      <!-- ==================== 2. ALL JOBS (CLEAN SEARCHABLE TABLE) ==================== -->
+      <main id="view-jobs" class="view page-pad">
+        <div class="page-head">
+          <div>
+            <h1>All Jobs</h1>
+            <p class="muted">Every active role discovered across boards, newest first.</p>
           </div>
-          <div class="m-tile interactive" data-jump-bucket="stretch">
-            <span class="m-lbl">High-Upside Stretch</span>
-            <span class="m-val c-indigo" id="kpi-stretch">0</span>
-            <span class="m-sub">Ambitious / territory</span>
+          <div class="btn-row">
+            <input type="search" id="all-jobs-search" class="input" style="width:240px" placeholder="Search all jobs..." />
+            <select id="all-jobs-bucket-filter" class="select-auto">
+              <option value="all">All statuses</option>
+              <option value="apply_now">Ready</option>
+              <option value="stretch">Stretch</option>
+              <option value="unverified">Needs Check</option>
+              <option value="excluded">Excluded</option>
+            </select>
           </div>
-          <div class="m-tile">
-            <span class="m-lbl">Fresh &le; 7 Days</span>
-            <span class="m-val c-coral" id="kpi-fresh7">0</span>
-            <span class="m-sub">Verified posted date</span>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="clean-table" id="all-jobs-table">
+              <thead>
+                <tr>
+                  <th>Posted</th>
+                  <th>Status</th>
+                  <th>Match</th>
+                  <th>Company</th>
+                  <th>Role</th>
+                  <th>Location</th>
+                  <th>Pay</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
           </div>
-          <div class="m-tile interactive" data-jump-view="applications">
-            <span class="m-lbl">Apps / Week</span>
-            <span class="m-val" id="kpi-apps-wk">0 <span class="m-target">/ 5–10</span></span>
-            <span class="m-sub">North-star cadence</span>
+        </div>
+      </main>
+
+      <!-- ==================== 3. APPLICATIONS TRACKER ==================== -->
+      <main id="view-applications" class="view page-pad">
+        <div class="page-head">
+          <div>
+            <h1>Applications</h1>
+            <p class="muted">Track where you applied, response speed, and interview stages.</p>
           </div>
-          <div class="m-tile interactive" data-jump-view="applications">
-            <span class="m-lbl">Interviews / Mo</span>
-            <span class="m-val c-teal" id="kpi-interviews">0</span>
-            <span class="m-sub">Closed-loop yield</span>
+          <button class="btn btn-primary" id="btn-apps-add-ext">+ Log External Application</button>
+        </div>
+
+        <div class="stat-row" id="tracker-kpis"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>History</h3>
+            <span class="muted small">Click a stage to update progress</span>
           </div>
+          <div id="applications-list" class="apps-stack"></div>
+        </div>
+      </main>
+
+      <!-- ==================== 4. SETTINGS & TUNING TOOLS ==================== -->
+      <main id="view-settings" class="view page-pad">
+        <div class="page-head">
+          <div>
+            <h1>Settings &amp; Tuning</h1>
+            <p class="muted">System status, quick calibration, and policy tools.</p>
+          </div>
+          <div class="seg-group" id="settings-subtabs">
+            <button class="seg active" data-stab="system">System</button>
+            <button class="seg" data-stab="calibrate">Quick Calibrate</button>
+            <button class="seg" data-stab="taste">Learned Taste</button>
+            <button class="seg" data-stab="sandbox">Policy Sandbox</button>
+          </div>
+        </div>
+
+        <!-- Settings Sub-tab: System -->
+        <section id="stab-system" class="stab-panel active">
+          <div class="stat-row" id="settings-kpis"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Source Coverage</h3>
+              <div class="btn-row">
+                <button class="btn btn-ghost btn-sm" id="btn-reeval">Re-Score All</button>
+                <button class="btn btn-ghost btn-sm" id="btn-backup">Verify Backup</button>
+                <button class="btn btn-ghost btn-sm" id="btn-health-refresh">Refresh</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="clean-table" id="coverage-table">
+                <thead>
+                  <tr>
+                    <th>Track Segment</th>
+                    <th>Employers</th>
+                    <th>Readable</th>
+                    <th>Blocked</th>
+                    <th>Last 24h</th>
+                    <th>Total</th>
+                    <th>Health</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <details class="card mt-16">
+            <summary class="details-summary">Raw Status Snapshot (JSON)</summary>
+            <div class="mt-12">
+              <button class="btn btn-ghost btn-sm" id="btn-copy-snapshot">Copy JSON</button>
+              <pre id="snapshot-json" class="json-box mt-8"></pre>
+            </div>
+          </details>
         </section>
 
-        <!-- SUB-MODE A: OPPORTUNITY CANVAS (FRONTIER PLOT + MASTER-DETAIL DOSSIER) -->
-        <section id="dmode-command" class="dmode active">
-          <!-- INTERACTIVE FILTER RIBBON -->
-          <div class="filter-dock">
-            <div class="fd-row">
-              <div class="seg-group" id="bucket-tabs">
-                <button class="seg active" data-bucket="apply_now">Apply Now <span class="cnt" id="cnt-apply_now">0</span></button>
-                <button class="seg" data-bucket="stretch">Stretch <span class="cnt" id="cnt-stretch">0</span></button>
-                <button class="seg" data-bucket="unverified">Unverified <span class="cnt" id="cnt-unverified">0</span></button>
-              </div>
-              <div class="search-box">
-                <input type="search" id="search-input" placeholder="Search employer, title, skill, track... ( / )" autocomplete="off" />
-              </div>
-              <div class="fd-selects">
-                <select id="pay-filter" aria-label="Pay Filter">
-                  <option value="0">Pay: Any (3-State)</option>
-                  <option value="72000">Verified &ge; $72k</option>
-                  <option value="85000">Verified &ge; $85k</option>
-                  <option value="100000">Verified &ge; $100k</option>
-                </select>
-                <select id="sort-select" aria-label="Sort Order">
-                  <option value="ev">Sort: Highest EV</option>
-                  <option value="newest">Sort: Newest Post</option>
-                  <option value="pay">Sort: Highest Pay</option>
-                </select>
-                <label class="chip-toggle">
-                  <input type="checkbox" id="toggle-stale" />
-                  <span>Stale &gt;30d <span id="stale-hidden-badge">(0)</span></span>
-                </label>
-                <button class="btn btn-ghost btn-sm" id="btn-toggle-frontier" title="Toggle 2D Opportunity Frontier Plot">
-                  &#9678; Frontier Plot
-                </button>
-              </div>
-            </div>
-
-            <div class="fd-row fd-pills-row">
-              <div class="pill-strip" id="freshness-pills">
-                <span class="strip-lbl">Age</span>
-                <button class="fpill" data-fresh="24h">24h</button>
-                <button class="fpill" data-fresh="3d">3d</button>
-                <button class="fpill" data-fresh="7d">7d</button>
-                <button class="fpill" data-fresh="14d">14d</button>
-                <button class="fpill active" data-fresh="30d">30d</button>
-                <button class="fpill" data-fresh="all">All</button>
-              </div>
-              <div class="pill-strip" id="track-pills">
-                <span class="strip-lbl">Track</span>
-                <button class="fpill active" data-track="all">All 6</button>
-                <button class="fpill" data-track="higher_ed_id">Higher Ed ID</button>
-                <button class="fpill" data-track="edtech_curriculum_pl">EdTech Curric/PL</button>
-                <button class="fpill" data-track="edtech_partnerships">Partner Success</button>
-                <button class="fpill" data-track="edtech_solutions">EdTech Solutions</button>
-                <button class="fpill" data-track="workforce_pmo_ops">Workforce/PMO</button>
-                <button class="fpill" data-track="gov_sports_compliance_academy">Gov/Academy</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- INTERACTIVE 2D SVG OPPORTUNITY FRONTIER PLOT -->
-          <div id="frontier-panel" class="frontier-panel">
-            <div class="fp-head">
-              <div>
-                <span class="fp-title">Opportunity Frontier</span>
-                <span class="muted small">Click any bubble to inspect &bull; X = Freshness &bull; Y = Expected Value &bull; Dashed halo = Ask at first contact</span>
-              </div>
-              <div class="fp-legend">
-                <span><i class="dot" style="background:#2dd4bf"></i>EdTech/Curric</span>
-                <span><i class="dot" style="background:#818cf8"></i>Higher Ed</span>
-                <span><i class="dot" style="background:#fb923c"></i>Partners</span>
-                <span><i class="dot" style="background:#38bdf8"></i>Solutions</span>
-                <span><i class="dot" style="background:#f472b6"></i>PMO/People</span>
-                <span><i class="dot" style="background:#a3e635"></i>Gov/Academy</span>
-              </div>
-            </div>
-            <div class="frontier-svg-wrap" id="frontier-svg-wrap"></div>
-            <div id="frontier-tooltip" class="frontier-tooltip hidden"></div>
-          </div>
-
-          <!-- SPLIT WORKSPACE: RANKED STREAM + DECISION DOSSIER -->
-          <div class="workspace-split">
-            <aside class="stream-col">
-              <div class="stream-head">
-                <span id="results-summary">Loading...</span>
-                <span class="mono-hint">j / k &bull; p prep &bull; c compare</span>
-              </div>
-              <div id="job-list" class="stream-list"></div>
-            </aside>
-
-            <article class="dossier-col" id="job-inspector">
-              <div class="empty-dossier" id="inspector-empty">
-                <div class="empty-orb"></div>
-                <h3>Select a bubble or card to open its Decision Dossier</h3>
-                <p>Explore the 5-Pillar Taste Radar, run real-time What-If uncertainty simulations, verify exact verbatim employer quotes, and generate a single-column ATS-safe application package.</p>
-              </div>
-              <div id="inspector-content" class="dossier-content hidden"></div>
-            </article>
-          </div>
-        </section>
-
-        <!-- SUB-MODE B: 2-CLICK WEEKLY CALIBRATION -->
-        <section id="dmode-calibrate" class="dmode pad-stage">
-          <div class="kpi-grid" id="measure-kpis"></div>
+        <!-- Settings Sub-tab: Calibrate -->
+        <section id="stab-calibrate" class="stab-panel">
+          <div class="stat-row" id="measure-kpis"></div>
           <div class="two-col">
-            <div class="surface">
-              <div class="s-head">
-                <h3>Weekly Stratified Sample <span class="badge-chip" id="sample-progress">0 left</span></h3>
-                <div class="btn-row">
-                  <span class="mono-hint">Keys: 1 Apply &bull; 2 Skip</span>
-                  <button class="btn btn-ghost btn-sm" id="btn-reload-sample">Refresh</button>
-                </div>
+            <div class="card">
+              <div class="card-head">
+                <h3>Quick Review <span class="pill" id="sample-progress">0 left</span></h3>
+                <button class="btn btn-ghost btn-sm" id="btn-reload-sample">Reload</button>
               </div>
               <div id="labeling-stage"></div>
             </div>
-            <div class="surface">
-              <div class="s-head">
-                <h3>False-Negative Hide Breakdown</h3>
-                <span class="badge-chip coral">By Rule Code</span>
-              </div>
+            <div class="card">
+              <div class="card-head"><h3>Missed Roles by Rule</h3></div>
               <div id="hidden-by-rule-chart"></div>
             </div>
           </div>
         </section>
 
-        <!-- SUB-MODE C: LIVE POLICY SHADOW DIFF SANDBOX -->
-        <section id="dmode-sandbox" class="dmode pad-stage">
+        <!-- Settings Sub-tab: Learned Taste -->
+        <section id="stab-taste" class="stab-panel">
           <div class="two-col">
-            <div class="surface">
-              <div class="s-head">
-                <h3>Policy Shadow-Diff Simulator</h3>
-                <span class="badge-chip teal">Zero-Risk Dry Run</span>
-              </div>
-              <p class="muted small">Stress-test declarative policy thresholds against every stored job and inspect exact verdict flips before editing <code>config/policy.yaml</code>.</p>
+            <div class="card">
+              <div class="card-head"><h3>Learned Preferences</h3></div>
+              <p class="muted small">Adapts automatically as you save, apply, or dismiss roles.</p>
+              <div id="taste-brain-bars" class="mt-12"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Uncertainty Base Rates</h3></div>
+              <div id="taste-base-rates" class="mt-12"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings Sub-tab: Policy Sandbox -->
+        <section id="stab-sandbox" class="stab-panel">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head"><h3>Test Threshold Changes</h3></div>
+              <p class="muted small">Preview how changing rules affects your feed without modifying live settings.</p>
               <div class="slider-stack">
                 <div class="s-row">
                   <label>Private / Remote Floor <strong id="val-priv-floor">$72,000</strong></label>
                   <input type="range" id="sl-priv-floor" min="60000" max="95000" step="1000" value="72000" />
                 </div>
                 <div class="s-row">
-                  <label>Kentucky Public Floor <strong id="val-ky-floor">$75,000</strong></label>
+                  <label>KY Public Floor <strong id="val-ky-floor">$75,000</strong></label>
                   <input type="range" id="sl-ky-floor" min="65000" max="95000" step="1000" value="75000" />
                 </div>
                 <div class="s-row">
-                  <label>Apply Now EV Threshold <strong id="val-ev-thresh">50</strong></label>
+                  <label>Ready Match Threshold <strong id="val-ev-thresh">50</strong></label>
                   <input type="range" id="sl-ev-thresh" min="35" max="75" step="1" value="50" />
                 </div>
                 <div class="s-row">
-                  <label>Unlisted Pay Prior <strong id="val-pay-prior">0.78</strong></label>
+                  <label>Unlisted Pay Weight <strong id="val-pay-prior">0.78</strong></label>
                   <input type="range" id="sl-pay-prior" min="0.40" max="0.95" step="0.02" value="0.78" />
                 </div>
-                <button class="btn btn-teal" id="btn-run-shadow">Simulate Verdict Flips</button>
+                <button class="btn btn-primary" id="btn-run-shadow">Preview Changes</button>
               </div>
             </div>
-            <div class="surface">
-              <div class="s-head"><h3>Simulated Verdict Flips</h3></div>
-              <div id="shadow-diff-output" class="muted small">Move any threshold slider and click <strong>Simulate Verdict Flips</strong>.</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- SUB-MODE D: LEARNABLE TASTE BRAIN -->
-        <section id="dmode-taste" class="dmode pad-stage">
-          <div class="two-col">
-            <div class="surface">
-              <div class="s-head">
-                <h3>Live Learned Taste Affinities</h3>
-                <span class="badge-chip indigo">Transparent Shrinkage (0.82x – 1.18x)</span>
-              </div>
-              <p class="muted small">Updated automatically whenever you click <strong>Mark Applied</strong>, <strong>&starf; Interested</strong>, or <strong>Not For Me</strong>. Hard exclusions are never weakened.</p>
-              <div id="taste-brain-bars"></div>
-            </div>
-            <div class="surface">
-              <div class="s-head">
-                <h3>Empirical 3-State Uncertainty Priors</h3>
-                <span class="badge-chip teal">Closed-Loop Counts</span>
-              </div>
-              <div id="taste-base-rates"></div>
+            <div class="card">
+              <div class="card-head"><h3>Impact Preview</h3></div>
+              <div id="shadow-diff-output" class="muted small">Adjust sliders and click Preview Changes.</div>
             </div>
           </div>
         </section>
       </main>
-
-      <!-- ==================== 2. JOBS (COMPREHENSIVE CHRONOLOGICAL FEED) ==================== -->
-      <main id="view-jobs" class="view pad-stage">
-        <div class="view-head">
-          <div>
-            <div class="eyebrow">COMPLETE LIVE UNIVERSE &bull; HOURLY AUTO-RECONCILED</div>
-            <h1 class="studio-title">All Discovered Jobs (Most Recent First)</h1>
-            <p class="muted small">Every active posting ordered newest post &rarr; oldest post. Refreshes hourly to add newly posted roles and automatically remove closed ones.</p>
-          </div>
-          <div class="btn-row">
-            <input type="search" id="all-jobs-search" class="input" style="width:230px" placeholder="Search all jobs..." />
-            <select id="all-jobs-bucket-filter" style="width:auto">
-              <option value="all">All Buckets</option>
-              <option value="apply_now">Apply Now</option>
-              <option value="stretch">Stretch</option>
-              <option value="unverified">Unverified</option>
-              <option value="excluded">Excluded</option>
-            </select>
-            <button class="btn btn-teal btn-sm" id="btn-jobs-refresh">Sync Now</button>
-          </div>
-        </div>
-
-        <div class="surface">
-          <div class="table-wrap">
-            <table class="studio-table" id="all-jobs-table">
-              <thead>
-                <tr>
-                  <th>Posted Date</th>
-                  <th>Bucket</th>
-                  <th>EV</th>
-                  <th>Employer &amp; Unit</th>
-                  <th>Role Title</th>
-                  <th>Location &amp; Mode</th>
-                  <th>Pay</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </main>
-
-      <!-- ==================== 3. APPLICATIONS (TIMING, RESPONSE LATENCY & RATIONALE) ==================== -->
-      <main id="view-applications" class="view pad-stage">
-        <div class="view-head">
-          <div>
-            <div class="eyebrow">OUTCOME LOOP &bull; RESPONSE-LATENCY ANALYTICS</div>
-            <h1 class="studio-title">Applications &amp; Response Tracker</h1>
-            <p class="muted small">Measures when you applied, posting-to-application speed, days until employer response, and your verified rationale for applying.</p>
-          </div>
-          <button class="btn btn-teal" id="btn-apps-add-ext">+ Log External Application</button>
-        </div>
-
-        <div class="kpi-grid" id="tracker-kpis"></div>
-
-        <div class="two-col">
-          <div class="surface">
-            <div class="s-head">
-              <h3>Application History</h3>
-              <span class="muted small">Click any stage chip to record employer response time</span>
-            </div>
-            <div id="applications-list" class="apps-stack"></div>
-          </div>
-          <div class="surface">
-            <div class="s-head">
-              <h3>Empirical Priors &amp; Taste</h3>
-              <span class="badge-chip teal">Live Posteriors</span>
-            </div>
-            <div id="base-rates-list"></div>
-          </div>
-        </div>
-      </main>
-
-      <!-- ==================== 4. SETTINGS (SYSTEM TELEMETRY, COVERAGE & BACKUPS) ==================== -->
-      <main id="view-settings" class="view pad-stage">
-        <div class="view-head">
-          <div>
-            <div class="eyebrow">AEGIS GOVERNANCE &bull; ZERO-PII OBSERVABILITY</div>
-            <h1 class="studio-title">Settings &amp; Coverage Telemetry</h1>
-            <p class="muted small">Declarative policy summary, hourly automation status, 6-track employer readability matrix, verified backups, and sanitized <code>status_snapshot.json</code>.</p>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-ghost" id="btn-reeval">Re-Evaluate All</button>
-            <button class="btn btn-ghost" id="btn-backup">Verified Backup</button>
-            <button class="btn btn-teal" id="btn-health-refresh">Refresh Snapshot</button>
-          </div>
-        </div>
-
-        <div class="kpi-grid" id="settings-kpis"></div>
-
-        <div class="surface">
-          <div class="s-head">
-            <h3>6-Track Employer Universe Coverage</h3>
-            <span class="muted small" id="snapshot-timestamp"></span>
-          </div>
-          <div class="table-wrap">
-            <table class="studio-table" id="coverage-table">
-              <thead>
-                <tr>
-                  <th>Segment</th>
-                  <th>Employers</th>
-                  <th>Readable</th>
-                  <th>Blocked</th>
-                  <th>Last 24h</th>
-                  <th>Total Yield</th>
-                  <th>Health</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="surface mt-16">
-          <div class="s-head">
-            <h3>Sanitized <code>logs/status_snapshot.json</code></h3>
-            <button class="btn btn-ghost btn-sm" id="btn-copy-snapshot">Copy JSON</button>
-          </div>
-          <pre id="snapshot-json" class="json-viewer"></pre>
-        </div>
-      </main>
-    </div>
-
-    <!-- FLOATING COMPARE DOCK -->
-    <div id="compare-tray" class="compare-dock hidden">
-      <span id="compare-tray-label">0 selected</span>
-      <div class="btn-row">
-        <button class="btn btn-ghost btn-sm" id="btn-compare-clear">Clear</button>
-        <button class="btn btn-teal btn-sm" id="btn-compare-open">Compare Side-by-Side</button>
-      </div>
     </div>
 
     <!-- MODAL -->
@@ -463,7 +361,7 @@
       <div class="modal-sheet">
         <div class="modal-head">
           <h3 id="modal-title">Modal</h3>
-          <button class="btn btn-icon" id="modal-close" aria-label="Close">&times;</button>
+          <button class="btn-close" id="modal-close" aria-label="Close">&times;</button>
         </div>
         <div id="modal-body"></div>
       </div>
