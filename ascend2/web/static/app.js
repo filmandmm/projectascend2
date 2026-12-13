@@ -414,10 +414,26 @@
         </div>
 
         <div id="dismiss-strip" class="dismiss-strip hidden">
-          <span class="small">Hide immediately &amp; train taste model:</span>
-          ${["Wrong domain", "Pay too low", "Not remote", "Not easily applicable", "Not interesting"].map(
-            (r) => `<button class="btn btn-sm btn-rose dismiss-reason" data-reason="${esc(r)}">${esc(r)}</button>`
-          ).join("")}
+          <span class="small dismiss-label">Why not?</span>
+          <div class="dismiss-chips">
+            ${[
+              "Wrong type of work",
+              "Incorrect for me",
+              "Customer-facing / sales",
+              "Wrong industry",
+              "Pay too low",
+              "Not remote / location",
+              "Missing credentials",
+              "Bad employer",
+              "Stale / closed",
+            ].map(
+              (r) => `<button class="btn btn-sm btn-rose dismiss-reason" data-reason="${esc(r)}">${esc(r)}</button>`
+            ).join("")}
+          </div>
+          <div class="dismiss-custom-row">
+            <input id="dismiss-custom-input" class="input input-sm" type="text" maxlength="120" placeholder="Other reason..." aria-label="Custom dismiss reason" />
+            <button class="btn btn-sm btn-rose" id="btn-dismiss-custom" type="button">Hide</button>
+          </div>
         </div>
       </div>
 
@@ -460,6 +476,14 @@
     $("#btn-toggle-cmp", root).addEventListener("click", () => { toggleCompare(job.posting_id); renderInspector(job); });
     $("#btn-show-dismiss", root).addEventListener("click", () => $("#dismiss-strip", root).classList.toggle("hidden"));
     $$(".dismiss-reason", root).forEach((btn) => btn.addEventListener("click", () => dismissJob(job.posting_id, btn.dataset.reason)));
+    const submitCustomDismiss = () => {
+      const val = ($("#dismiss-custom-input", root)?.value || "").trim();
+      dismissJob(job.posting_id, val || "Not for me");
+    };
+    $("#btn-dismiss-custom", root)?.addEventListener("click", submitCustomDismiss);
+    $("#dismiss-custom-input", root)?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); submitCustomDismiss(); }
+    });
     if (prep) renderPrepStudio(job, prep);
   }
 
