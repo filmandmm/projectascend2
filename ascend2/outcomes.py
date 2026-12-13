@@ -12,12 +12,14 @@ Key guarantees (ADR-006):
 
 from __future__ import annotations
 
+import hashlib
 import json
 import statistics
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+import yaml
 from docx import Document
 from docx.shared import Inches, Pt
 from reportlab.lib.pagesizes import letter
@@ -605,3 +607,66 @@ def generate_full_application_package(
         "ats_resume_text": prep["ats_resume_text"],
         "artifacts": artifacts,
     }
+
+
+DEFAULT_SUBMITTED_APPS_PATH = Path(__file__).resolve().parent.parent / "config" / "submitted_applications.yaml"
+
+
+def seed_confirmed_applications(conn, seed_path: Path | None = None) -> int:
+    """Idempotently seed verified submitted applications from config/submitted_applications.yaml.
+
+    Never duplicates existing records and never overwrites user-updated outcome stages or notes.
+    """
+    path = seed_path or DEFAULT_SUBMITTED_APPS_PATH
+    if not path.exists():
+        return 0
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    entries = raw.get("applications") if isinstance(raw, dict) else []
+    if not isinstance(entries, list):
+        return 0
+
+    inserted = 0
+    for item in entries:
+        employer = str(item.get("employer", "")).strip()
+        title = str(item.get("title", "")).strip()
+        if not employer or not title:
+            continue
+        applied_at = str(item.get("applied_at") or utc_now_iso()).strip()
+        status = str(item.get("status") or "applied").strip()
+        if status not in VALID_OUTCOMES:
+            status = "applied"
+        notes = str(item.get("notes") or "").strip()
+        platform = str(item.get("platform") or "").strip()
+        url = str(item.get("url") or "https://example.com").strip()
+        rationale = f"Submitted via {platform}." if platform else "Confirmed submitted application."
+
+        pid = "seed_app_" + hashlib.sha256(f"{employer.lower()}|{title.lower()}|{applied_at}".encode()).hexdigest()[:12]
+        src_key = f"submitted_seed:{pid}"
+        clean_text = (
+            f"{title} at {employer}. Confirmed submitted application ({notes or applied_at}). "
+            f"Tracked in Project ASCEND 2 for closed-loop response and interview analytics."
+        )
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO postings (
+                posting_id, source_key, dedupe_key, raw_employer_name, title,
+                location_raw, url, apply_url, source_type, is_lead_only,
+                posted_at, posted_at_source, discovered_at, updated_at,
+                clean_text, structured_meta_json, status
+            ) VALUES (?, ?, ?, ?, ?, 'Remote - US', ?, ?, 'manual', 0, ?, 'submitted_log', ?, ?, ?, '{}', 'closed')
+            """,
+            (pid, src_key, f"{employer.lower()}::{title.lower()}", employer, title, url, url, applied_at, applied_at, applied_at, clean_text),
+        )
+        cur = conn.execute(
+            """
+            INSERT OR IGNORE INTO applications (
+                posting_id, status, applied_at, updated_at, notes, rationale
+            ) VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (pid, status, applied_at, applied_at, notes, rationale),
+        )
+        if cur.rowcount > 0:
+            inserted += 1
+    if inserted:
+        conn.commit()
+    return inserted

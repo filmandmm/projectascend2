@@ -212,3 +212,23 @@ def test_cloud_port_and_auto_refresh_config_parsing(tmp_path: Path, monkeypatch)
     assert cfg.auth_username == "admin"
     assert cfg.auth_password == "cloud-pass"
     assert len(cfg.auth_secret) == 64
+
+
+def test_confirmed_submitted_applications_seeded_idempotently(tmp_path: Path):
+    cfg = get_settings(root_dir=tmp_path)
+    client = TestClient(create_app(cfg))
+    apps = client.get("/api/applications").json()["applications"]
+    assert len(apps) == 19
+    employers = {a["employer"] for a in apps}
+    for expected in ("Pearson", "ITHAKA", "College Board", "Stride", "IXL Learning", "SchooLinks", "Equus", "TRM Labs", "Newsela"):
+        assert expected in employers
+
+    # Updating a stage survives app re-initialization without duplication or overwrite
+    first_pid = apps[0]["posting_id"]
+    r_upd = client.post("/api/applications/outcome", json={"posting_id": first_pid, "status": "interview"})
+    assert r_upd.status_code == 200
+
+    client2 = TestClient(create_app(cfg))
+    apps2 = client2.get("/api/applications").json()["applications"]
+    assert len(apps2) == 19
+    assert next(a for a in apps2 if a["posting_id"] == first_pid)["status"] == "interview"

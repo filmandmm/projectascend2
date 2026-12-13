@@ -447,7 +447,15 @@
       ["Avg Response", k.avg_days_to_response != null ? `${k.avg_days_to_response}d` : "—", ""],
     ].map(([l, v, c]) => `<div class="stat-card"><div class="stat-lbl">${l}</div><div class="stat-val ${c}">${esc(v)}</div></div>`).join("");
 
-    const stages = ["applied", "screen", "interview", "final_round", "offer", "rejected", "ghosted"];
+    const stages = ["applied", "screen", "interview", "offer", "rejected", "no_response"];
+    const stageLabels = {
+      applied: "Applied",
+      screen: "Screen",
+      interview: "Interview",
+      offer: "Offer",
+      rejected: "Rejected",
+      no_response: "No Response",
+    };
     const apps = data.applications || [];
     $("#applications-list").innerHTML = apps.length
       ? apps.map((a) => `
@@ -456,12 +464,12 @@
               <div>
                 <div class="jc-emp">${esc(a.employer)}</div>
                 <strong style="font-size:15px">${esc(a.title)}</strong>
-                <div class="muted small mt-8">Applied ${esc(fmtDate(a.applied_at || a.updated_at))}${a.days_to_response != null ? ` &middot; Response in ${a.days_to_response}d` : ""}</div>
+                <div class="muted small mt-8">Applied ${esc(fmtDate(a.applied_at || a.updated_at))}${a.notes ? ` &middot; ${esc(a.notes)}` : ""}${a.days_to_response != null ? ` &middot; Response in ${a.days_to_response}d` : ""}</div>
               </div>
               <a class="btn btn-ghost btn-sm" href="${esc(a.url)}" target="_blank" rel="noopener">Posting &nearr;</a>
             </div>
             <div class="stage-bar">
-              ${stages.map((st) => `<button class="stage-pill ${a.status === st ? "active" : ""}" data-app-pid="${esc(a.posting_id)}" data-stage="${st}">${st.replace("_", " ")}</button>`).join("")}
+              ${stages.map((st) => `<button class="stage-pill ${a.status === st ? "active" : ""}" data-app-pid="${esc(a.posting_id)}" data-stage="${st}">${stageLabels[st]}</button>`).join("")}
             </div>
           </div>`).join("")
       : `<div class="muted small" style="padding:18px;text-align:center">No applications tracked yet. Mark a role as Applied or log an external application.</div>`;

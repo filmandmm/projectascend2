@@ -47,6 +47,7 @@ from ascend2.outcomes import (
     compute_north_star_kpis,
     generate_full_application_package,
     log_application_outcome,
+    seed_confirmed_applications,
 )
 from ascend2.policy import load_policy
 from ascend2.profile import CAREER_TRACKS
@@ -219,6 +220,8 @@ def _compute_age_days(posted_at: str | None) -> float | None:
 def create_app(settings: Settings | None = None) -> FastAPI:
     cfg = settings or get_settings()
     sync_lock = threading.Lock()
+    with contextlib.suppress(Exception), db_session(cfg.db_path) as conn:
+        seed_confirmed_applications(conn)
 
     @contextlib.asynccontextmanager
     async def lifespan(_app: FastAPI):
