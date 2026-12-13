@@ -1,0 +1,36 @@
+# Git & Python caches
+.git/
+.github/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+dist/
+build/
+
+# Secrets, PII & Local Runtime State (NEVER bake into image)
+keys/
+*.env
+.env
+.env.*
+data/
+logs/
+backups/
+exports/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.key
+*.enc
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

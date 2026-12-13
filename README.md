@@ -20,4 +20,4 @@ pytest -v
 python -m ascend2 serve --port 8766
 ```
 
-See [docs/WINDOWS_INSTALL.md](docs/WINDOWS_INSTALL.md), [docs/ADRS.md](docs/ADRS.md), [docs/GOLDEN_PATHS.json](docs/GOLDEN_PATHS.json), and [docs/CEDRIC_JUDGMENT.md](docs/CEDRIC_JUDGMENT.md).
+See [docs/WINDOWS_INSTALL.md](docs/WINDOWS_INSTALL.md), [docs/CLOUD_DEPLOY.md](docs/CLOUD_DEPLOY.md), [docs/ADRS.md](docs/ADRS.md), [docs/GOLDEN_PATHS.json](docs/GOLDEN_PATHS.json), and [docs/CEDRIC_JUDGMENT.md](docs/CEDRIC_JUDGMENT.md).

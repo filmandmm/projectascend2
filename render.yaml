@@ -1,0 +1,36 @@
+# Render Free Blueprint — 1-click $0/month HTTPS deployment from GitHub
+# Note: Render's free tier sleeps after 15m idle and uses an ephemeral filesystem;
+# ASCEND_AUTO_REFRESH=1 automatically syncs fresh postings on cold boot and hourly.
+services:
+  - type: web
+    name: projectascend2
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ASCEND_HOST
+        value: "0.0.0.0"
+      - key: ASCEND_AUTO_REFRESH
+        value: "1"
+      - key: ASCEND_REFRESH_INTERVAL_MINUTES
+        value: "60"
+      - key: ASCEND_AUTH_USER
+        value: "admin"
+      - key: ASCEND_AUTH_PASSWORD
+        generateValue: true
+      - key: ASCEND_AUTH_SECRET
+        generateValue: true
+      - key: ASCEND_CANDIDATE_EMAIL
+        sync: false
+      - key: ASCEND_CANDIDATE_PHONE
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: USAJOBS_API_KEY
+        sync: false
+      - key: USAJOBS_EMAIL
+        sync: false
+      - key: JOOBLE_API_KEY
+        sync: false

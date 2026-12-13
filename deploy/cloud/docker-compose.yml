@@ -1,0 +1,37 @@
+services:
+  ascend2:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ../../keys/ascend.env
+    environment:
+      ASCEND_HOST: "0.0.0.0"
+      ASCEND_PORT: "8766"
+      ASCEND_AUTO_REFRESH: "1"
+      ASCEND_REFRESH_INTERVAL_MINUTES: "60"
+    volumes:
+      - ascend2_state:/var/lib/ascend2
+    expose:
+      - "8766"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      ASCEND_DOMAIN: "${ASCEND_DOMAIN:?Set ASCEND_DOMAIN in shell or .env, e.g. 1-2-3-4.sslip.io}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - ascend2
+
+volumes:
+  ascend2_state:
+  caddy_data:
+  caddy_config:

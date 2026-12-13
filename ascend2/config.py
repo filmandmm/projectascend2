@@ -8,6 +8,7 @@ Strict secret & PII hygiene:
 
 from __future__ import annotations
 
+import hashlib
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -46,6 +47,11 @@ class Settings:
     host: str
     port: int
     allowed_tailscale_logins: tuple[str, ...]
+    auth_username: str
+    auth_password: str
+    auth_secret: str
+    auto_refresh: bool
+    refresh_interval_minutes: int
     candidate_email: str
     candidate_phone: str
     gemini_api_key: str
@@ -79,7 +85,7 @@ def get_settings(root_dir: Path | None = None) -> Settings:
         os.environ.get("ASCEND_UNIVERSE_PATH", REPO_ROOT / "config" / "universe.yaml")
     )
 
-    port_raw = os.environ.get("ASCEND_PORT", "8766").strip()
+    port_raw = (os.environ.get("ASCEND_PORT") or os.environ.get("PORT") or "8766").strip()
     port = int(port_raw) if port_raw.isdigit() else 8766
     host = os.environ.get("ASCEND_HOST", "127.0.0.1").strip() or "127.0.0.1"
 
@@ -87,6 +93,23 @@ def get_settings(root_dir: Path | None = None) -> Settings:
     allowed_logins = tuple(
         item.strip().lower() for item in logins_raw.split(",") if item.strip()
     )
+
+    auth_password = os.environ.get("ASCEND_AUTH_PASSWORD", "").strip()
+    auth_username = os.environ.get("ASCEND_AUTH_USER", "admin").strip() or "admin"
+    auth_secret_raw = os.environ.get("ASCEND_AUTH_SECRET", "").strip()
+    auth_secret = (
+        auth_secret_raw
+        if auth_secret_raw
+        else (
+            hashlib.sha256(f"ascend2-session:{auth_username}:{auth_password}".encode()).hexdigest()
+            if auth_password
+            else ""
+        )
+    )
+
+    auto_refresh = os.environ.get("ASCEND_AUTO_REFRESH", "").strip().lower() in {"1", "true", "yes", "on"}
+    refresh_raw = os.environ.get("ASCEND_REFRESH_INTERVAL_MINUTES", "60").strip()
+    refresh_interval_minutes = max(10, int(refresh_raw)) if refresh_raw.isdigit() else 60
 
     return Settings(
         root_dir=base,
@@ -100,6 +123,11 @@ def get_settings(root_dir: Path | None = None) -> Settings:
         host=host,
         port=port,
         allowed_tailscale_logins=allowed_logins,
+        auth_username=auth_username,
+        auth_password=auth_password,
+        auth_secret=auth_secret,
+        auto_refresh=auto_refresh,
+        refresh_interval_minutes=refresh_interval_minutes,
         candidate_email=os.environ.get("ASCEND_CANDIDATE_EMAIL", "").strip(),
         candidate_phone=os.environ.get("ASCEND_CANDIDATE_PHONE", "").strip(),
         gemini_api_key=os.environ.get("GEMINI_API_KEY", "").strip(),

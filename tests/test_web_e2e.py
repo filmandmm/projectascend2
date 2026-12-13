@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -130,3 +131,84 @@ def test_tailscale_privacy_header_guard(tmp_path: Path):
 
     # Forwarded external request without Tailscale-User-Login is blocked with 403
     assert client.get("/api/health", headers={"X-Forwarded-For": "203.0.113.10"}).status_code == 403
+
+
+def test_cloud_password_auth_guard_login_basic_and_logout(tmp_path: Path):
+    base_cfg = get_settings(root_dir=tmp_path)
+    authed_cfg = replace(
+        base_cfg,
+        auth_username="cedric",
+        auth_password="super-secret-pass-2026",
+        auth_secret="test-signing-secret-xyz",
+    )
+    client = TestClient(create_app(authed_cfg))
+
+    # Health check stays reachable for cloud probes without leaking PII
+    r_health = client.get("/api/health")
+    assert r_health.status_code == 200
+    assert r_health.json()["status"] == "ok"
+
+    # Unauthenticated UI redirects to /login; API returns 401
+    r_home = client.get("/", follow_redirects=False)
+    assert r_home.status_code == 302
+    assert r_home.headers["location"] == "/login"
+    assert client.get("/api/jobs").status_code == 401
+    assert client.get("/api/settings").status_code == 401
+
+    # Login page renders cleanly
+    r_login_page = client.get("/login")
+    assert r_login_page.status_code == 200
+    assert "Sign In" in r_login_page.text
+
+    # Wrong password is rejected with 401 and sets no session cookie
+    r_bad = client.post("/login", data={"username": "cedric", "password": "wrong"})
+    assert r_bad.status_code == 401
+    assert "ascend2_session" not in client.cookies
+
+    # Tampered session cookie is rejected
+    client.cookies.set("ascend2_session", "cedric:9999999999:badsignature")
+    assert client.get("/api/settings").status_code == 401
+    client.cookies.clear()
+
+    # Valid HTTP Basic Auth unlocks API directly
+    basic_val = base64.b64encode(b"cedric:super-secret-pass-2026").decode("ascii")
+    r_basic = client.get("/api/settings", headers={"Authorization": f"Basic {basic_val}"})
+    assert r_basic.status_code == 200
+    assert r_basic.json()["password_auth_active"] is True
+
+    # Invalid HTTP Basic Auth is rejected
+    bad_basic = base64.b64encode(b"cedric:nope").decode("ascii")
+    assert client.get("/api/settings", headers={"Authorization": f"Basic {bad_basic}"}).status_code == 401
+
+    # Valid form login sets HttpOnly cookie and unlocks UI + API
+    r_ok = client.post(
+        "/login",
+        data={"username": "cedric", "password": "super-secret-pass-2026"},
+        follow_redirects=False,
+    )
+    assert r_ok.status_code == 303
+    assert r_ok.headers["location"] == "/"
+    assert "ascend2_session" in client.cookies
+    assert client.get("/").status_code == 200
+    assert client.get("/api/settings").status_code == 200
+
+    # Logout clears cookie and locks endpoints again
+    r_out = client.post("/logout", follow_redirects=False)
+    assert r_out.status_code == 303
+    assert r_out.headers["location"] == "/login"
+    assert client.get("/api/settings").status_code == 401
+
+
+def test_cloud_port_and_auto_refresh_config_parsing(tmp_path: Path, monkeypatch):
+    monkeypatch.delenv("ASCEND_PORT", raising=False)
+    monkeypatch.setenv("PORT", "10000")
+    monkeypatch.setenv("ASCEND_AUTO_REFRESH", "1")
+    monkeypatch.setenv("ASCEND_REFRESH_INTERVAL_MINUTES", "45")
+    monkeypatch.setenv("ASCEND_AUTH_PASSWORD", "cloud-pass")
+    cfg = get_settings(root_dir=tmp_path)
+    assert cfg.port == 10000
+    assert cfg.auto_refresh is True
+    assert cfg.refresh_interval_minutes == 45
+    assert cfg.auth_username == "admin"
+    assert cfg.auth_password == "cloud-pass"
+    assert len(cfg.auth_secret) == 64

@@ -13,16 +13,23 @@ Features:
 
 from __future__ import annotations
 
+import base64
 import contextlib
 import copy
 import hashlib
+import hmac
+import html
 import json
+import logging
+import threading
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -57,6 +64,108 @@ from ascend2.storage import (
 from ascend2.visibility import build_status_snapshot, export_status_snapshot
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+SESSION_COOKIE_NAME = "ascend2_session"
+SESSION_TTL_SECONDS = 14 * 86400
+_LOGGER = logging.getLogger("ascend2.web")
+
+
+def _make_session_token(username: str, secret: str, issued_at: int | None = None) -> str:
+    ts = int(time.time()) if issued_at is None else int(issued_at)
+    payload = f"{username}:{ts}"
+    sig = hmac.new(secret.encode("utf-8"), payload.encode("utf-8"), hashlib.sha256).hexdigest()
+    return f"{payload}:{sig}"
+
+
+def _verify_session_token(token: str, expected_user: str, secret: str) -> bool:
+    if not token or not secret:
+        return False
+    parts = token.split(":")
+    if len(parts) != 3:
+        return False
+    user, ts_raw, sig = parts
+    if not ts_raw.isdigit() or not hmac.compare_digest(user, expected_user):
+        return False
+    ts = int(ts_raw)
+    now = int(time.time())
+    if ts > now + 300 or (now - ts) > SESSION_TTL_SECONDS:
+        return False
+    expected_sig = hmac.new(secret.encode("utf-8"), f"{user}:{ts}".encode(), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(sig, expected_sig)
+
+
+def _verify_basic_auth(auth_header: str, expected_user: str, expected_password: str) -> bool:
+    if not auth_header or not auth_header.lower().startswith("basic "):
+        return False
+    try:
+        decoded = base64.b64decode(auth_header[6:].strip()).decode("utf-8")
+    except Exception:
+        return False
+    if ":" not in decoded:
+        return False
+    user, pwd = decoded.split(":", 1)
+    return hmac.compare_digest(user, expected_user) and hmac.compare_digest(pwd, expected_password)
+
+
+def _render_login_html(error: str = "") -> str:
+    err_block = (
+        f'<div class="err" role="alert">{html.escape(error)}</div>' if error else ""
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Project ASCEND 2</title>
+  <style>
+    :root {{ color-scheme: dark; }}
+    * {{ box-sizing: border-box; }}
+    body {{
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #182235 0%, #0b0f17 65%);
+      color: #e2e8f0; padding: 20px;
+    }}
+    .card {{
+      width: 100%; max-width: 390px; background: #111827;
+      border: 1px solid #243045; border-radius: 16px; padding: 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }}
+    .eyebrow {{ font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #2dd4bf; font-weight: 700; }}
+    h1 {{ margin: 8px 0 6px; font-size: 22px; color: #f8fafc; }}
+    p {{ margin: 0 0 22px; font-size: 13px; color: #94a3b8; line-height: 1.5; }}
+    label {{ display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }}
+    input {{
+      width: 100%; padding: 11px 13px; margin-bottom: 16px; border-radius: 10px;
+      border: 1px solid #2d3b54; background: #0b1220; color: #f8fafc; font-size: 14px;
+    }}
+    input:focus {{ outline: none; border-color: #2dd4bf; }}
+    button {{
+      width: 100%; padding: 11px 16px; border: none; border-radius: 10px; cursor: pointer;
+      background: linear-gradient(135deg, #2dd4bf, #6366f1); color: #061018;
+      font-weight: 700; font-size: 14px;
+    }}
+    .err {{
+      background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.45);
+      color: #fda4af; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px;
+    }}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">Project ASCEND 2</div>
+    <h1>Private Career Studio</h1>
+    <p>Sign in to view live opportunities, application packages, and outcomes.</p>
+    {err_block}
+    <form method="post" action="/login">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" value="admin" required />
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus />
+      <button type="submit">Sign In</button>
+    </form>
+  </main>
+</body>
+</html>"""
 
 
 class LabelRequest(BaseModel):
@@ -109,14 +218,93 @@ def _compute_age_days(posted_at: str | None) -> float | None:
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     cfg = settings or get_settings()
-    app = FastAPI(title="Project ASCEND 2", version="2.0.0")
+    sync_lock = threading.Lock()
+
+    @contextlib.asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        stop_event = threading.Event()
+        worker: threading.Thread | None = None
+        if cfg.auto_refresh:
+
+            def _refresh_loop() -> None:
+                # Short delay on startup so /api/health binds immediately for cloud probes
+                if stop_event.wait(5.0):
+                    return
+                interval_sec = max(600, cfg.refresh_interval_minutes * 60)
+                first_run = True
+                while not stop_event.is_set():
+                    try:
+                        should_run = not first_run
+                        if first_run:
+                            with db_session(cfg.db_path) as conn:
+                                count = int(conn.execute("SELECT COUNT(*) FROM postings").fetchone()[0])
+                            should_run = count == 0
+                            first_run = False
+                        if should_run and sync_lock.acquire(blocking=False):
+                            try:
+                                with db_session(cfg.db_path) as conn:
+                                    run_collection_session(
+                                        conn,
+                                        settings=cfg,
+                                        max_employers=120,
+                                        include_feeds=True,
+                                        include_workday=True,
+                                        budget_seconds=300,
+                                    )
+                                    export_status_snapshot(conn, cfg)
+                            finally:
+                                sync_lock.release()
+                    except Exception:
+                        _LOGGER.exception("Background research refresh failed")
+                    if stop_event.wait(interval_sec):
+                        break
+
+            worker = threading.Thread(target=_refresh_loop, name="ascend2-auto-refresh", daemon=True)
+            worker.start()
+
+        try:
+            yield
+        finally:
+            stop_event.set()
+            if worker is not None:
+                worker.join(timeout=2.0)
+
+    app = FastAPI(title="Project ASCEND 2", version="2.0.0", lifespan=lifespan)
     app.state.settings = cfg
 
-    # Tailscale Privacy Header Guard
+    # Privacy & Authentication Guard (Tailscale Serve and/or Public Cloud Password Login)
     @app.middleware("http")
     async def tailscale_privacy_guard(request: Request, call_next):
+        path = request.url.path
         ts_login = request.headers.get("Tailscale-User-Login", "").strip().lower()
         allowed = cfg.allowed_tailscale_logins
+
+        if cfg.auth_password:
+            if path in {"/api/health", "/login", "/logout"}:
+                return await call_next(request)
+
+            authed_by_ts = bool(ts_login and allowed and ts_login in allowed)
+            authed_by_cookie = _verify_session_token(
+                request.cookies.get(SESSION_COOKIE_NAME, ""),
+                cfg.auth_username,
+                cfg.auth_secret,
+            )
+            authed_by_basic = _verify_basic_auth(
+                request.headers.get("Authorization", ""),
+                cfg.auth_username,
+                cfg.auth_password,
+            )
+            if authed_by_ts or authed_by_cookie or authed_by_basic:
+                return await call_next(request)
+
+            if path.startswith("/api/"):
+                return JSONResponse(
+                    status_code=401,
+                    content={"detail": "Authentication required."},
+                    headers={"WWW-Authenticate": 'Basic realm="Project ASCEND 2"'},
+                )
+            return RedirectResponse(url="/login", status_code=302)
+
         if ts_login:
             if not allowed or ts_login not in allowed:
                 return JSONResponse(
@@ -133,6 +321,60 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     if STATIC_DIR.exists():
         app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+    @app.get("/login", response_class=HTMLResponse)
+    def login_page() -> HTMLResponse:
+        if not cfg.auth_password:
+            return RedirectResponse(url="/", status_code=302)  # type: ignore[return-value]
+        return HTMLResponse(_render_login_html())
+
+    @app.post("/login")
+    async def login_submit(request: Request):
+        if not cfg.auth_password:
+            return RedirectResponse(url="/", status_code=302)
+        ctype = request.headers.get("content-type", "").lower()
+        username = ""
+        password = ""
+        if "application/json" in ctype:
+            try:
+                body = await request.json()
+                username = str(body.get("username", "")).strip()
+                password = str(body.get("password", ""))
+            except Exception:
+                username, password = "", ""
+        else:
+            raw = (await request.body()).decode("utf-8", errors="replace")
+            form = parse_qs(raw)
+            username = (form.get("username") or [""])[0].strip()
+            password = (form.get("password") or [""])[0]
+
+        if not (
+            hmac.compare_digest(username, cfg.auth_username)
+            and hmac.compare_digest(password, cfg.auth_password)
+        ):
+            return HTMLResponse(_render_login_html("Invalid username or password."), status_code=401)
+
+        token = _make_session_token(cfg.auth_username, cfg.auth_secret)
+        is_https = (
+            request.url.scheme == "https"
+            or request.headers.get("X-Forwarded-Proto", "").split(",")[0].strip().lower() == "https"
+        )
+        resp = RedirectResponse(url="/", status_code=303)
+        resp.set_cookie(
+            key=SESSION_COOKIE_NAME,
+            value=token,
+            max_age=SESSION_TTL_SECONDS,
+            httponly=True,
+            samesite="lax",
+            secure=is_https,
+        )
+        return resp
+
+    @app.api_route("/logout", methods=["GET", "POST"])
+    def logout() -> RedirectResponse:
+        resp = RedirectResponse(url="/login" if cfg.auth_password else "/", status_code=303)
+        resp.delete_cookie(SESSION_COOKIE_NAME)
+        return resp
 
     @app.get("/", response_class=HTMLResponse)
     def index() -> HTMLResponse:
@@ -547,7 +789,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "ky_public_floor_usd": pol["compensation"]["ky_public_floor_usd"],
             "apply_now_threshold": pol["ev_ranking"]["apply_now_threshold"],
             "tailscale_guard_active": bool(cfg.allowed_tailscale_logins),
-            "hourly_refresh_minutes": 60,
+            "password_auth_active": bool(cfg.auth_password),
+            "auto_refresh_active": bool(cfg.auto_refresh),
+            "hourly_refresh_minutes": cfg.refresh_interval_minutes,
             "llm_reader_configured": bool(cfg.gemini_api_key or cfg.groq_api_key),
             "usajobs_configured": bool(cfg.usajobs_api_key),
             "jooble_configured": bool(cfg.jooble_api_key),

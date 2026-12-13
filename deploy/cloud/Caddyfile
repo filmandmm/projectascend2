@@ -1,0 +1,4 @@
+{$ASCEND_DOMAIN} {
+    encode gzip
+    reverse_proxy ascend2:8766
+}
