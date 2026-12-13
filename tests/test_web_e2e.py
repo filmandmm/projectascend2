@@ -217,8 +217,14 @@ def test_cloud_port_and_auto_refresh_config_parsing(tmp_path: Path, monkeypatch)
 def test_confirmed_submitted_applications_seeded_idempotently(tmp_path: Path):
     cfg = get_settings(root_dir=tmp_path)
     client = TestClient(create_app(cfg))
-    apps = client.get("/api/applications").json()["applications"]
+    payload = client.get("/api/applications").json()
+    apps = payload["applications"]
     assert len(apps) == 19
+    assert all(len(a["rationale"]) > 25 for a in apps)
+    sr = payload["search_rationale"]
+    assert sr["total_analyzed"] == 19
+    assert len(sr["archetypes"]) == 4
+    assert sum(a["count"] for a in sr["archetypes"]) == 19
     employers = {a["employer"] for a in apps}
     for expected in ("Pearson", "ITHAKA", "College Board", "Stride", "IXL Learning", "SchooLinks", "Equus", "TRM Labs", "Newsela"):
         assert expected in employers

@@ -45,6 +45,7 @@ from ascend2.measure import (
 from ascend2.outcomes import (
     _record_posting_taste,
     compute_north_star_kpis,
+    derive_search_rationale,
     generate_full_application_package,
     log_application_outcome,
     seed_confirmed_applications,
@@ -678,10 +679,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             kpis = compute_north_star_kpis(conn)
             rates = get_base_rates(conn)
             taste = get_taste_affinities(conn)
+            rationale_summary = derive_search_rationale(conn)
         return {
             "kpis": kpis,
             "base_rates": rates,
             "taste_affinities": taste,
+            "search_rationale": rationale_summary,
             "applications": [
                 {
                     **dict(r),

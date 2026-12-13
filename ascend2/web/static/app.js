@@ -447,6 +447,25 @@
       ["Avg Response", k.avg_days_to_response != null ? `${k.avg_days_to_response}d` : "—", ""],
     ].map(([l, v, c]) => `<div class="stat-card"><div class="stat-lbl">${l}</div><div class="stat-val ${c}">${esc(v)}</div></div>`).join("");
 
+    const sr = data.search_rationale;
+    const srBody = $("#search-rationale-body");
+    if (sr && srBody) {
+      const archHtml = (sr.archetypes || []).map((ar) => `
+        <div class="arch-card">
+          <div class="arch-top">
+            <strong>${esc(ar.name)}</strong>
+            <span class="pill pass">${ar.count} ${ar.count === 1 ? "app" : "apps"}</span>
+          </div>
+          <p class="small muted" style="margin:5px 0 8px">${esc(ar.why)}</p>
+          <div class="arch-signals">${(ar.search_signals || []).map((s) => `<span class="pill">${esc(s)}</span>`).join("")}</div>
+        </div>`).join("");
+      srBody.innerHTML = `
+        <p class="rationale-thesis">${esc(sr.thesis)}</p>
+        <div class="arch-grid">${archHtml}</div>
+        <div class="excl-note"><strong>Filtered out of search:</strong> ${(sr.exclusions_applied || []).map(esc).join(" &middot; ")}</div>
+      `;
+    }
+
     const stages = ["applied", "screen", "interview", "offer", "rejected", "no_response"];
     const stageLabels = {
       applied: "Applied",
@@ -465,6 +484,7 @@
                 <div class="jc-emp">${esc(a.employer)}</div>
                 <strong style="font-size:15px">${esc(a.title)}</strong>
                 <div class="muted small mt-8">Applied ${esc(fmtDate(a.applied_at || a.updated_at))}${a.notes ? ` &middot; ${esc(a.notes)}` : ""}${a.days_to_response != null ? ` &middot; Response in ${a.days_to_response}d` : ""}</div>
+                ${a.rationale ? `<div class="app-rationale">${esc(a.rationale)}</div>` : ""}
               </div>
               <a class="btn btn-ghost btn-sm" href="${esc(a.url)}" target="_blank" rel="noopener">Posting &nearr;</a>
             </div>

@@ -1163,10 +1163,10 @@ def _extract_core_functions(title: str, text: str) -> list[str]:
     fn_map = {
         "instructional_design": r"\b(?:instructional\s+design|educational\s+developer|course\s+design|learning\s+experience|lms|pedagogy)\b",
         "curriculum_and_assessment": r"\b(?:curriculum|standards\s+alignment|assessment\s+design|instructional\s+materials|curriculum\s+adoption)\b",
-        "adult_professional_learning": r"\b(?:professional\s+learning|professional\s+development|faculty\s+development|educator\s+training|adult\s+learning|coaching\s+specialist|design\s+and\s+coaching)\b",
-        "district_partnerships": r"\b(?:district\s+partnership|partner\s+success|customer\s+success|client\s+success|school\s+partnership|district\s+onboarding|district\s+relationship)\b",
-        "edtech_solutions_analytics": r"\b(?:solution\s+architect|solutions\s+architect|learning\s+analytics|schoolytics|technical\s+implementation|edtech\s+implementation)\b",
-        "pmo_program_management": r"\b(?:program\s+management\s+office|\bpmo\b|project\s+manager|program\s+manager|program\s+coordinator|strategic\s+projects|commercial\s+operations|business\s+operations|cross-?functional\s+deliverables)\b",
+        "adult_professional_learning": r"\b(?:professional\s+learning|professional\s+development|learning\s+operations|faculty\s+development|educator\s+training|adult\s+learning|coaching\s+specialist|design\s+and\s+coaching)\b",
+        "district_partnerships": r"\b(?:district\s+partnership|partner\s+success|school\s+partnership|district\s+onboarding|district\s+relationship)\b",
+        "edtech_solutions_analytics": r"\b(?:solution\s+architect|solutions\s+architect|learning\s+analytics|schoolytics|technical\s+implementation|edtech\s+implementation|(?<!curriculum\s)implementation\s+manager|outcomes\s+technology|learning\s+product|product\s+management)\b",
+        "pmo_program_management": r"\b(?:program\s+management\s+office|\bpmo\b|project\s+manager|program\s+manager|program\s+director|director\s+of\s+programs|student\s+activation|credit\s+mobility|program\s+coordinator|strategic\s+projects|cross-?functional\s+deliverables)\b",
         "people_culture_workforce": r"\b(?:people\s+and\s+culture|people\s+partner|hr\s+business\s+partner|human\s+resources|workforce\s+development|talent\s+development|organizational\s+development)\b",
         "regulatory_compliance_admin": r"\b(?:regulatory\s+compliance|state\s+licensing|commission|compliance\s+academy|compliance\s+training|public\s+protection|sports\s+governance)\b",
     }

@@ -52,12 +52,13 @@ DEFAULT_UNIVERSE_PATH = Path(__file__).resolve().parent.parent / "config" / "uni
 # Positive-relevance intake signals across the 6 validated tracks (prevents ingesting unrelated engineering/sales junk)
 INTAKE_POSITIVE_TITLE_RX = re.compile(
     r"\b(?:instructional|curriculum|learning|educational|education|faculty|academic|assessment|"
-    r"accreditation|professional\s+development|professional\s+learning|coaching\s+specialist|"
-    r"design\s+and\s+coaching|partner\s+success|"
+    r"accreditation|professional\s+development|professional\s+learning|learning\s+operations|"
+    r"coaching\s+specialist|design\s+and\s+coaching|partner\s+success|"
     r"district\s+partnership|school\s+partnership|implementation|onboarding|solution\s+architect|"
-    r"solutions\s+architect|solutions\s+consultant|program\s+manage(?:r|ment)|project\s+manage(?:r|ment)|"
-    r"strategic\s+projects|commercial\s+operations|business\s+operations|program\s+coordinator|"
-    r"program\s+director|pmo|people\s+(?:and|&)\s+culture|people\s+partner|hr\s+business\s+partner|"
+    r"solutions\s+architect|solutions\s+consultant|product\s+manage(?:r|ment)|outcomes\s+technology|"
+    r"student\s+activation|credit\s+mobility|program\s+manage(?:r|ment)|project\s+manage(?:r|ment)|"
+    r"strategic\s+projects|program\s+coordinator|program\s+director|director.*programs?|"
+    r"pmo|people\s+(?:and|&)\s+culture|people\s+partner|hr\s+business\s+partner|"
     r"human\s+resources|talent\s+development|workforce|operations\s+manager|regulatory|licensing|"
     r"compliance\s+training|academy|enablement|student\s+success|policy\s+coordinator|"
     r"sports\s+operations|event\s+operations|training\s+(?:manager|specialist|coordinator))\b",
@@ -823,10 +824,12 @@ def fetch_remotive(client: httpx.Client) -> tuple[list[dict[str, Any]], str, int
         {"search": "curriculum"},
         {"search": "education"},
         {"search": "learning"},
+        {"search": "implementation manager"},
         {"search": "program manager"},
         {"search": "project manager"},
         {"search": "people partner"},
         {"search": "partner success"},
+        {"search": "product manager education"},
     )
     last_code: int | None = None
     for q in queries:
@@ -1093,8 +1096,11 @@ def fetch_jooble(
     out: list[dict[str, Any]] = []
     queries = (
         "Instructional Designer Higher Education Remote",
-        "Curriculum Adoption Project Manager EdTech Remote",
-        "Partner Success Manager EdTech Remote",
+        "Curriculum Implementation Manager EdTech Remote",
+        "Professional Learning Operations Lead EdTech Remote",
+        "Program Manager Higher Education Student Programs Remote",
+        "EdTech Product Manager Learning Outcomes Remote",
+        "District Partnership Partner Success EdTech Remote",
     )
     for q in queries:
         try:

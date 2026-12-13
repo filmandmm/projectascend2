@@ -48,6 +48,10 @@ employers:
   segment: higher_ed_general
   ats: greenhouse
   slug: 2u
+- name: ITHAKA
+  segment: higher_ed_general
+  ats: greenhouse
+  slug: ithaka
 - name: Guild
   segment: civic_workforce_nonprofit
   ats: greenhouse

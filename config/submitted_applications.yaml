@@ -9,6 +9,7 @@ applications:
     status: "applied"
     platform: "Direct"
     notes: "Submitted Dec 10, 2026"
+    rationale: "Bridges educator/assessment fluency with hands-on digital learning app prototyping (HTML/JS/Firebase) to shape student-outcomes technology products."
     url: "https://pearson.jobs"
 
   - employer: "ITHAKA"
@@ -17,6 +18,7 @@ applications:
     status: "applied"
     platform: "Direct"
     notes: "Submitted Dec 10, 2026"
+    rationale: "Combines higher-ed operations, graduate leadership training (MA Ed / Rank 1), and multi-stakeholder program coordination across institutions."
     url: "https://www.ithaka.org/careers/"
 
   - employer: "College Board"
@@ -25,6 +27,7 @@ applications:
     status: "applied"
     platform: "Direct"
     notes: "Submitted Dec 10, 2026"
+    rationale: "Scales proven program-founding and multi-site execution (district curriculum expansion + statewide KBWC operations) into national student-activation programs."
     url: "https://careers.collegeboard.org"
 
   - employer: "Stride"
@@ -33,6 +36,7 @@ applications:
     status: "applied"
     platform: "Direct"
     notes: "Submitted Dec 10, 2026"
+    rationale: "Applies online learning platform fluency and practical web-tool troubleshooting inside an education technology organization (product-side, distinct from call-center support)."
     url: "https://www.stridelearning.com/careers.html"
 
   - employer: "IXL Learning"
@@ -41,6 +45,7 @@ applications:
     status: "applied"
     platform: "Direct"
     notes: "Submitted Dec 10, 2026"
+    rationale: "Direct bullseye pairing adult educator mentorship and curriculum rollout with structured operations and logistics leadership."
     url: "https://www.ixl.com/company/careers"
 
   - employer: "SchooLinks"
@@ -49,6 +54,7 @@ applications:
     status: "applied"
     platform: "Direct"
     notes: "Submitted Dec 10, 2026"
+    rationale: "Translates school-district workflow knowledge and structured rollout discipline into end-to-end EdTech platform implementation."
     url: "https://www.schoolinks.com/careers"
 
   # --- Email-confirmed batch (11:18 AM - 1:54 PM EST) ---
@@ -58,6 +64,7 @@ applications:
     status: "applied"
     platform: "Direct"
     notes: "1:54 PM EST confirmation"
+    rationale: "Core higher-ed instructional design fit: leverages original curriculum architecture, assessment design, digital learning tools, and MA Ed / Rank 1 credentials."
     url: "https://www.ndnu.edu/about/careers/"
 
   - employer: "LENA Foundation"
@@ -66,6 +73,7 @@ applications:
     status: "applied"
     platform: "EdSurge Jobs Board"
     notes: "1:45 PM EST · EdSurge Jobs Board"
+    rationale: "Consultative nonprofit partner enablement—guiding school and community coordinators through implementation milestones and data-informed coaching."
     url: "https://www.lena.org/careers/"
 
   - employer: "Air Reading"
@@ -74,6 +82,7 @@ applications:
     status: "applied"
     platform: "EdSurge Jobs Board"
     notes: "1:44 PM EST · EdSurge Jobs Board"
+    rationale: "Strategic consultative alignment with superintendents and curriculum leaders—leveraging firsthand district credibility without cold quota sales."
     url: "https://airreading.com"
 
   - employer: "CommonLit"
@@ -82,6 +91,7 @@ applications:
     status: "applied"
     platform: "Pinpoint"
     notes: "1:38 PM EST · Pinpoint"
+    rationale: "Direct fit for adult educator coaching: built a district curriculum adopted by 4 educators and regularly mentors teachers on instructional design."
     url: "https://www.commonlit.org/en/careers"
 
   - employer: "Newsela"
@@ -90,6 +100,7 @@ applications:
     status: "applied"
     platform: "Direct (newsela.com)"
     notes: "1:35 PM & 1:38 PM EST · Direct (newsela.com) — 2 identical confirmations sent 3 min apart"
+    rationale: "Human-plus-tech EdTech bridge: pairs real school data/curriculum fluency with HTML/JS/Firebase prototyping and AI-assisted workflow design."
     url: "https://newsela.com/about/company/careers/"
 
   - employer: "Jump 450 Media"
@@ -98,6 +109,7 @@ applications:
     status: "applied"
     platform: "Workable"
     notes: "1:29 PM EST · Workable"
+    rationale: "Cross-industry structured delivery: transfers full-lifecycle event/program execution, timelines, and stakeholder coordination from KBWC and UK Campus Rec."
     url: "https://www.jump450.com"
 
   - employer: "Cambium Learning Group"
@@ -106,6 +118,7 @@ applications:
     status: "applied"
     platform: "Workday (camb)"
     notes: "1:21 PM EST · Workday (camb) confirmation #2"
+    rationale: "Confirmed EdTech curriculum and assessment employer match aligned with instructional design, professional learning, and district implementation."
     url: "https://camb.wd1.myworkdayjobs.com"
 
   - employer: "Cambium Learning Group"
@@ -114,6 +127,7 @@ applications:
     status: "applied"
     platform: "Workday (camb)"
     notes: "1:18 PM EST · Workday (camb) confirmation #1"
+    rationale: "Confirmed EdTech curriculum and assessment employer match aligned with instructional design, professional learning, and district implementation."
     url: "https://camb.wd1.myworkdayjobs.com"
 
   - employer: "Curriculum Associates"
@@ -122,6 +136,7 @@ applications:
     status: "applied"
     platform: "Direct (careers.cainc.com)"
     notes: "1:06 PM EST · Direct (careers.cainc.com)"
+    rationale: "Educator-facing professional learning leadership inside a regional territory (Indianapolis/Midwest) aligned with curriculum adoption and adult facilitation."
     url: "https://careers.cainc.com"
 
   - employer: "Curriculum Associates"
@@ -130,6 +145,7 @@ applications:
     status: "applied"
     platform: "Direct (careers.cainc.com)"
     notes: "1:04 PM EST · Direct (careers.cainc.com)"
+    rationale: "Educator-facing professional learning leadership supporting curriculum adoption and instructional coaching (field territory role, not classroom teaching)."
     url: "https://careers.cainc.com"
 
   - employer: "TRM Labs"
@@ -138,6 +154,7 @@ applications:
     status: "applied"
     platform: "Direct (trmlabs.com)"
     notes: "11:35 AM EST · Direct (trmlabs.com)"
+    rationale: "Unique intersection of curriculum/academy instructional design and 4+ years of state regulatory compliance and licensing administration at KBWC."
     url: "https://www.trmlabs.com/careers"
 
   - employer: "Equus"
@@ -146,6 +163,7 @@ applications:
     status: "applied"
     platform: "SmartRecruiters"
     notes: "11:20 AM EST · SmartRecruiters"
+    rationale: "Transfers multi-site operations, compliance tracking, and cross-functional delivery leadership into a national workforce-development PMO."
     url: "https://careers.smartrecruiters.com"
 
   - employer: "Equus"
@@ -154,4 +172,5 @@ applications:
     status: "applied"
     platform: "SmartRecruiters"
     notes: "11:18 AM EST · SmartRecruiters"
+    rationale: "Leverages adult coaching, officials supervision, residence-life leadership, and workforce-readiness perspective in a people-focused organization."
     url: "https://careers.smartrecruiters.com"

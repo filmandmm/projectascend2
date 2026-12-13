@@ -638,7 +638,9 @@ def seed_confirmed_applications(conn, seed_path: Path | None = None) -> int:
         notes = str(item.get("notes") or "").strip()
         platform = str(item.get("platform") or "").strip()
         url = str(item.get("url") or "https://example.com").strip()
-        rationale = f"Submitted via {platform}." if platform else "Confirmed submitted application."
+        rationale = str(item.get("rationale") or "").strip() or (
+            f"Submitted via {platform}." if platform else "Confirmed submitted application."
+        )
 
         pid = "seed_app_" + hashlib.sha256(f"{employer.lower()}|{title.lower()}|{applied_at}".encode()).hexdigest()[:12]
         src_key = f"submitted_seed:{pid}"
@@ -667,6 +669,106 @@ def seed_confirmed_applications(conn, seed_path: Path | None = None) -> int:
         )
         if cur.rowcount > 0:
             inserted += 1
-    if inserted:
-        conn.commit()
+        elif rationale:
+            # Upgrade placeholder rationale on previously seeded rows without touching stage/notes
+            conn.execute(
+                """
+                UPDATE applications
+                SET rationale = ?
+                WHERE posting_id = ?
+                  AND (rationale = '' OR rationale LIKE 'Submitted via %' OR rationale = 'Confirmed submitted application.')
+                """,
+                (rationale, pid),
+            )
+    conn.commit()
     return inserted
+
+
+def derive_search_rationale(conn) -> dict[str, Any]:
+    """Synthesize a plain-English search rationale directly from tracked submitted applications."""
+    rows = conn.execute(
+        """
+        SELECT p.raw_employer_name AS employer, p.title, a.status, a.rationale
+        FROM applications a
+        JOIN postings p ON p.posting_id = a.posting_id
+        ORDER BY COALESCE(a.applied_at, a.updated_at) DESC
+        """
+    ).fetchall()
+
+    archetype_specs = [
+        (
+            "curriculum_id_pl",
+            "Curriculum, Instructional Design & Professional Learning Operations",
+            "Building learning programs, training academies, faculty development, and educator-facing professional learning at scale (adults & institutions, never K-12 classroom teaching).",
+            ("instructional", "curriculum", "professional learning", "professional development", "educational developer", "academy", "training"),
+            ["Instructional Designer", "Educational Developer", "Professional Learning Lead/Specialist", "Learning Operations", "Academy Curriculum Designer"],
+        ),
+        (
+            "edtech_product_impl",
+            "EdTech Product, Solutions & Platform Implementation",
+            "Bridging real school/assessment fluency with digital product strategy, learning analytics, and structured EdTech platform rollout.",
+            ("product management", "outcomes technology", "solution architect", "implementation", "product support", "cambium", "schoolinks", "pearson"),
+            ["EdTech Product Manager / Specialist", "Solution Architect", "Implementation Manager", "Learning Analytics / Outcomes Tech"],
+        ),
+        (
+            "program_pmo_ops",
+            "Institutional Program Management, PMO & People/Operations Leadership",
+            "Owning multi-stakeholder programs, higher-ed student mobility/activation initiatives, PMO execution, and adult workforce/people leadership.",
+            ("program manager", "program management", "pmo", "project manager", "director, student", "people and culture", "operations"),
+            ["Program Manager (Higher Ed / Credit Mobility)", "Director of Student/Education Programs", "PMO / Project Manager", "People & Culture Partner"],
+        ),
+        (
+            "district_partnerships",
+            "Consultative District & Nonprofit Partnerships (Non-Sales, Non-Support)",
+            "Advising superintendents, school districts, and education nonprofits on strategic adoption—explicitly excluding Customer Success ticket queues and cold quota sales.",
+            ("district partnership", "partner success"),
+            ["School District Partnership Lead", "Institutional Partner Success Manager (Nonprofit/EdTech)"],
+        ),
+    ]
+
+    buckets: dict[str, list[str]] = {spec[0]: [] for spec in archetype_specs}
+    for r in rows:
+        emp = str(r["employer"] or "").strip()
+        title = str(r["title"] or "").strip()
+        hay = f"{emp} {title}".lower()
+        matched_key = None
+        for key, _name, _why, kws, _signals in archetype_specs:
+            if any(kw in hay for kw in kws):
+                matched_key = key
+                break
+        if matched_key is None:
+            matched_key = "program_pmo_ops"
+        buckets[matched_key].append(f"{emp} — {title}")
+
+    archetypes: list[dict[str, Any]] = []
+    for key, name, why, _kws, signals in archetype_specs:
+        examples = buckets[key]
+        archetypes.append(
+            {
+                "id": key,
+                "name": name,
+                "count": len(examples),
+                "why": why,
+                "examples": examples[:4],
+                "search_signals": signals,
+            }
+        )
+    archetypes.sort(key=lambda x: -x["count"])
+
+    total = len(rows)
+    return {
+        "total_analyzed": total,
+        "thesis": (
+            f"Across {total} submitted applications, you are targeting mid-to-senior remote (or Central KY) "
+            "builder and operator roles where education, curriculum, and public-sector operations meet "
+            "technology and program delivery—specifically Instructional Design & Professional Learning Ops, "
+            "EdTech Product & Implementation, Institutional Program/PMO Leadership, and Consultative District Partnerships."
+        ),
+        "exclusions_applied": [
+            "No Customer Success Manager (CSM) or customer-service/support-queue roles (even at EdTech companies)",
+            "No K-12 classroom teaching or campus-bound school roles",
+            "No cold quota sales, RevOps, BizOps, or GTM sales enablement",
+            "No clinical healthcare, banking/lending, insurance, or mandatory PhD/JD/CS-degree gates",
+        ],
+        "archetypes": archetypes,
+    }
