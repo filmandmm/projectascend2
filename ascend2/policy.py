@@ -427,6 +427,8 @@ def evaluate_policy(facts: PostingFacts, policy: dict[str, Any]) -> PolicyEvalua
             if facts.domain_category == "k12_classroom_school"
             else "COLD_SALES"
             if facts.domain_category == "cold_commercial_sales"
+            else "CUSTOMER_SERVICE_FACING"
+            if facts.domain_category == "customer_service_facing"
             else "DOMAIN_EXCLUDED"
         )
         exclusion_codes.append(code)

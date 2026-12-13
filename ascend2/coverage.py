@@ -53,7 +53,7 @@ DEFAULT_UNIVERSE_PATH = Path(__file__).resolve().parent.parent / "config" / "uni
 INTAKE_POSITIVE_TITLE_RX = re.compile(
     r"\b(?:instructional|curriculum|learning|educational|education|faculty|academic|assessment|"
     r"accreditation|professional\s+development|professional\s+learning|coaching\s+specialist|"
-    r"design\s+and\s+coaching|partner\s+success|customer\s+success|client\s+success|"
+    r"design\s+and\s+coaching|partner\s+success|"
     r"district\s+partnership|school\s+partnership|implementation|onboarding|solution\s+architect|"
     r"solutions\s+architect|solutions\s+consultant|program\s+manage(?:r|ment)|project\s+manage(?:r|ment)|"
     r"strategic\s+projects|commercial\s+operations|business\s+operations|program\s+coordinator|"
@@ -70,6 +70,8 @@ INTAKE_OBVIOUS_NON_TARGET_RX = re.compile(
     r"account\s+executive|account\s+director|sales\s+consultant|sales\s+development\s+representative|"
     r"demand\s+generation|\bsdr\b|\bbdr\b|registered\s+nurse|nurse\s+practitioner|physician|pharmacist|dentist|"
     r"clinical\s+trial|general\s+counsel|paralegal|staff\s+accountant|tax\s+manager|actuary|"
+    r"customer\s+success|client\s+success|customer\s+service|customer\s+support|client\s+services|"
+    r"help\s*desk|service\s*desk|call\s+center|technical\s+support|"
     r"underwriter|warehouse\s+associate|forklift|custodian|janitor)\b",
     re.I,
 )

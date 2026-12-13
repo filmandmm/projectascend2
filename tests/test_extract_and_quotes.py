@@ -204,17 +204,17 @@ def test_workday_on_campus_medical_center_dean_and_title_remote_guards():
     # 4. Workday posting with '(Remote) US' in title stays remote even when Workday HQ city is in location_raw
     cengage = {
         "raw_employer_name": "Cengage Group",
-        "title": "Inside Client Success Manager (Remote) US",
+        "title": "Curriculum Implementation Manager (Remote) US",
         "location_raw": "Cleveland, OH, USA",
         "posted_at": "2026-12-08T00:00:00Z",
         "structured_meta": {"employmentType": "Full time"},
         "clean_text": (
             "At Cengage Group we empower educators and learners across higher education institutions nationwide. "
-            "As an Inside Client Success Manager working remotely across the United States, you will partner directly "
+            "As a Curriculum Implementation Manager working remotely across the United States, you will partner directly "
             "with academic departments, instructional designers, and faculty leaders to drive curriculum adoption, "
-            "digital courseware onboarding, renewal readiness, and ongoing institutional success. "
+            "digital courseware rollout, instructional training, and ongoing institutional success. "
             "This is a full-time permanent remote role with competitive benefits, salary range $82,000 - $96,000/year, "
-            "and cross-functional collaboration across product, implementation, and customer education teams."
+            "and cross-functional collaboration across product, implementation, and faculty development teams."
         ),
     }
     dec_cg = evaluate_and_rank_posting("wd_cengage_remote", extract_facts_deterministic(cengage, segment_hint="edtech_curriculum_assessment"), pol)
@@ -234,7 +234,12 @@ def test_business_saas_fintech_and_ml_research_exclusions():
     )
     negatives = [
         ("Rocket Money", "Business Operations Manager - Deposit Products", "BANKING_OR_SALES"),
-        ("CoderPad", "Enterprise Customer Success Manager", "COLD_SALES"),
+        ("CoderPad", "Enterprise Customer Success Manager", "CUSTOMER_SERVICE_FACING"),
+        ("GoGuardian", "Customer Success Manager - Foundation - East", "CUSTOMER_SERVICE_FACING"),
+        ("Committee for Children", "Senior Client Success Manager", "CUSTOMER_SERVICE_FACING"),
+        ("ClearGov", "Associate Customer Success Manager", "CUSTOMER_SERVICE_FACING"),
+        ("Lighthouse", "Project Manager, Client Services", "CUSTOMER_SERVICE_FACING"),
+        ("Instructure", "Customer Support Specialist", "CUSTOMER_SERVICE_FACING"),
         ("1mind", "GTM Enablement Program Manager", "COLD_SALES"),
         ("Skillsoft", "Commercial Operations Manager", "COLD_SALES"),
         ("Committee for Children", "Senior Revenue Operations Manager", "COLD_SALES"),
@@ -248,29 +253,29 @@ def test_business_saas_fintech_and_ml_research_exclusions():
                 "location_raw": "Remote - USA",
                 "posted_at": "2026-12-09T00:00:00Z",
                 "clean_text": f"{emp} is hiring a {title}. {prose}",
-            }
+            },
+            segment_hint="edtech_curriculum_assessment" if emp in {"GoGuardian", "Committee for Children", "Instructure"} else "",
         )
-        dec = evaluate_and_rank_posting(f"neg_{emp}", facts, pol)
+        dec = evaluate_and_rank_posting(f"neg_{emp}_{title}", facts, pol)
         assert dec.hard_excluded is True, f"Expected hard exclusion for {emp} — {title}, got {dec.bucket}"
 
-    # Contrast: Consultative EdTech / Education Nonprofit Partner Success stays Apply Now
-    edu_csm = extract_facts_deterministic(
+    # Contrast: Curriculum/Training Customer Education & Institutional Partner Success stay Apply Now
+    edu_training = extract_facts_deterministic(
         {
-            "raw_employer_name": "Committee for Children",
-            "title": "Senior Client Success Manager",
+            "raw_employer_name": "Edmentum",
+            "title": "Customer Education Manager (Remote)",
             "location_raw": "Remote - US",
             "posted_at": "2026-12-08T00:00:00Z",
             "clean_text": (
-                "Committee for Children is a national education nonprofit supporting K-12 school districts, principals, "
-                "and educators across the United States with evidence-based social-emotional learning curricula. "
-                "As a full-time permanent remote Senior Client Success Manager, you will guide school district partners "
-                "through curriculum adoption, professional learning planning, multi-year implementation success, "
-                "and renewal readiness while collaborating closely with instructional designers and educator coaches. "
+                "Edmentum is a national EdTech curriculum and assessment organization supporting K-12 educators. "
+                "As a full-time permanent remote Customer Education Manager, you will design scalable instructional "
+                "training academies, author digital learning curricula, lead adult professional learning workshops, "
+                "and evaluate educator learning outcomes across school districts. "
                 "Salary Range: $85,000 - $105,000/year with comprehensive benefits and flexible remote work."
             ),
         },
         segment_hint="edtech_curriculum_assessment",
     )
-    dec_edu = evaluate_and_rank_posting("pos_edu_csm", edu_csm, pol)
+    dec_edu = evaluate_and_rank_posting("pos_edu_training", edu_training, pol)
     assert dec_edu.hard_excluded is False
     assert dec_edu.bucket == "apply_now"

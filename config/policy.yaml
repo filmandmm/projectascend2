@@ -76,6 +76,7 @@ domain_exclusions:
     - "law_firm_legal_practice"
     - "k12_classroom_school"
     - "cold_commercial_sales"
+    - "customer_service_facing"
   # University / institution sub-unit exclusions (ONLY when hiring_unit matches, not partner units)
   excluded_hiring_units:
     - "school_of_medicine"

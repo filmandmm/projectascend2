@@ -275,8 +275,6 @@ CAREER_TRACKS: tuple[CareerTrack, ...] = (
             "partner success",
             "school partnership",
             "education partnerships",
-            "customer success",
-            "client success",
             "implementation success",
             "district success",
             "partner manager",

@@ -105,7 +105,7 @@ def extract_functional_pillars(facts: PostingFacts) -> list[str]:
 
     if (
         "district_partnerships" in fns
-        or any(k in title_low for k in ("partner success", "customer success", "district partnership", "client success", "enablement", "onboarding"))
+        or any(k in title_low for k in ("partner success", "district partnership", "enablement", "onboarding"))
     ):
         pillars.append("enabling_partners_teams")
 

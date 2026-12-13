@@ -852,8 +852,25 @@ def _classify_domain(
         if m_k12 and not re.search(r"\b(?:university|college)\b", emp_low):
             return "k12_classroom_school", is_ky_public, m_k12.group(0).strip()
 
-    # 3. Cold Quota Commercial Sales, Corporate SaaS BizOps/RevOps/GTM, & Generic Non-EdTech B2B Enterprise CSM
-    # Consultative Partner/Customer Success is a bullseye ONLY in Education, EdTech, Higher Ed, Nonprofit, Civic, or Workforce!
+    # 3. Customer-Service-Facing Roles (Hard-excluded across ALL employers including EdTech/Public Sector)
+    # Excludes Customer Success (CSM), Client Success, Customer Service, Customer/Client Support,
+    # Client Services, Help/Service Desk, Call Center, and Customer Care/Experience/Operations.
+    # Preserves curriculum/training ("Customer Education") and institutional District/Partner Partnerships.
+    m_cs = re.search(
+        r"\b(?:(?:enterprise\s+|senior\s+|principal\s+|associate\s+|strategic\s+|inside\s+)?(?:customer|client)\s+"
+        r"(?:success|service|services|support|care|experience|advocacy|relations|operations)|"
+        r"(?:technical|product|application|desktop|tier\s*[123])\s+support|"
+        r"help\s*desk|service\s*desk|call\s+center|contact\s+center|"
+        r"(?:customer|client|member|account)\s+support\s*(?:specialist|representative|agent|associate|engineer|lead|manager|analyst)?|"
+        r"member\s+services|\bcsm\b)\b",
+        title,
+        re.I,
+    )
+    if m_cs:
+        return "customer_service_facing", is_ky_public, m_cs.group(0).strip()
+
+    # 3b. Cold Quota Commercial Sales & Corporate SaaS BizOps/RevOps/GTM
+    # Consultative Institutional District/Partner Partnerships remain eligible ONLY in Education/EdTech/Higher Ed/Nonprofit/Civic/Workforce.
     is_edu_or_civic_context = bool(
         segment_hint in {
             "higher_ed_general",
@@ -885,15 +902,14 @@ def _classify_domain(
     is_edtech_consultative = bool(
         is_edu_or_civic_context
         and re.search(
-            r"\b(?:district\s+partnership|partner\s+success|customer\s+success|client\s+success|"
+            r"\b(?:district\s+partnership|partner\s+success|"
             r"school\s+partnership|education\s+partnership|curriculum\s+adoption|implementation\s+success)\b",
             title_low,
         )
-        and not re.search(r"\benterprise\s+(?:customer|client)\s+success\b", title_low)
     )
-    # Generic B2B SaaS Enterprise CSM / Non-Education Customer Success / Hospitality Enablement -> reject
+    # Non-Education Hospitality/Commercial Enablement -> reject
     if not is_edu_or_civic_context and re.search(
-        r"\b(?:(?:enterprise\s+)?customer\s+success|client\s+success|manager,\s*training\s+and\s+enablement)\b",
+        r"\bmanager,\s*training\s+and\s+enablement\b",
         title_low,
     ):
         return "cold_commercial_sales", is_ky_public, title.strip()
