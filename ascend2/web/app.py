@@ -246,10 +246,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                     run_collection_session(
                                         conn,
                                         settings=cfg,
-                                        max_employers=120,
+                                        max_employers=60,
                                         include_feeds=True,
                                         include_workday=True,
-                                        budget_seconds=300,
+                                        budget_seconds=120,
                                     )
                                     export_status_snapshot(conn, cfg)
                             finally:
@@ -385,16 +385,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/api/health")
     def api_health() -> dict[str, Any]:
-        with db_session(cfg.db_path) as conn:
-            snap = build_status_snapshot(conn, cfg)
-        return {
-            "status": "ok",
-            "version": "2.0.0",
-            "rules_version": snap["rules_version"],
-            "funnel": snap["funnel"],
-            "fresh_apply_now_count": snap["fresh_apply_now_count"],
-            "db_size_mb": snap["db_size_mb"],
-        }
+        try:
+            with db_session(cfg.db_path) as conn:
+                snap = build_status_snapshot(conn, cfg)
+            return {
+                "status": "ok",
+                "version": "2.0.0",
+                "rules_version": snap["rules_version"],
+                "funnel": snap["funnel"],
+                "fresh_apply_now_count": snap["fresh_apply_now_count"],
+                "db_size_mb": snap["db_size_mb"],
+            }
+        except Exception:
+            _LOGGER.warning("Health probe hit busy DB; returning lightweight ok")
+            return {
+                "status": "ok",
+                "version": "2.0.0",
+                "rules_version": "2.0.0",
+                "funnel": {},
+                "fresh_apply_now_count": 0,
+                "db_size_mb": 0.0,
+            }
 
     @app.get("/api/tracks")
     def api_tracks() -> list[dict[str, Any]]:

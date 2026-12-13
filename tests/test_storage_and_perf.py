@@ -125,3 +125,37 @@ def test_performance_10000_structured_postings_reevaluate_in_seconds():
 
     assert apply_count == 5000
     assert elapsed < 5.0, f"10,000 re-evaluations took {elapsed:.2f}s (expected < 5.0s)"
+
+
+def test_wal_reads_never_block_during_active_write_transaction(tmp_path: Path):
+    """Proves read-only db_session calls never acquire write locks or 500 while background sync writes."""
+    db_path = tmp_path / "data" / "concurrent.db"
+    with db_session(db_path) as conn:
+        upsert_posting(
+            conn,
+            {
+                "posting_id": "p_conc_1",
+                "source_key": "greenhouse:test:1",
+                "raw_employer_name": "CommonLit",
+                "title": "Program Manager",
+                "location_raw": "Remote - US",
+                "url": "https://example.org/1",
+                "apply_url": "https://example.org/1",
+                "source_type": "greenhouse",
+                "posted_at": "2026-12-09T10:00:00Z",
+                "clean_text": "CommonLit Program Manager full description " * 20,
+            },
+        )
+
+    # Open an active write transaction (simulating background research sync)
+    with db_session(db_path) as writer:
+        writer.execute("BEGIN IMMEDIATE")
+        writer.execute("UPDATE postings SET title = 'Program Manager II' WHERE posting_id = 'p_conc_1'")
+
+        # Concurrent read-only db_session MUST succeed immediately without blocking or raising OperationalError
+        t0 = time.perf_counter()
+        with db_session(db_path) as reader:
+            cnt = int(reader.execute("SELECT COUNT(*) FROM postings").fetchone()[0])
+        elapsed = time.perf_counter() - t0
+        assert cnt == 1
+        assert elapsed < 1.0, f"WAL read blocked for {elapsed:.2f}s during active write transaction"

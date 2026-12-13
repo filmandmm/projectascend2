@@ -13,6 +13,7 @@ import json
 import os
 import sqlite3
 import tempfile
+import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
@@ -20,6 +21,8 @@ from pathlib import Path
 from typing import Any
 
 MAX_CLEAN_TEXT_CHARS = 24000
+_INIT_LOCK = threading.RLock()
+_INITIALIZED_DBS: set[tuple[str, int, int]] = set()
 
 SCHEMA_SQL = """
 PRAGMA journal_mode = WAL;
@@ -206,19 +209,30 @@ def utc_now_iso() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-def connect(db_path: Path) -> sqlite3.Connection:
+def connect(db_path: Path, *, set_wal: bool = False) -> sqlite3.Connection:
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path), timeout=30.0)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode = WAL")
+    if set_wal:
+        conn.execute("PRAGMA journal_mode = WAL")
     conn.execute("PRAGMA synchronous = NORMAL")
     conn.execute("PRAGMA foreign_keys = ON")
-    conn.execute("PRAGMA busy_timeout = 10000")
+    conn.execute("PRAGMA busy_timeout = 30000")
     return conn
 
 
+def _db_identity(db_path: Path) -> tuple[str, int, int] | None:
+    try:
+        st = db_path.stat()
+    except OSError:
+        return None
+    if st.st_size == 0:
+        return None
+    return (str(db_path.resolve()), int(st.st_ino), int(st.st_ctime_ns))
+
+
 def init_db(db_path: Path) -> sqlite3.Connection:
-    conn = connect(db_path)
+    conn = connect(db_path, set_wal=True)
     conn.executescript(SCHEMA_SQL)
     # Safe idempotent column migrations for existing local DBs
     app_cols = {r[1] for r in conn.execute("PRAGMA table_info(applications)").fetchall()}
@@ -238,17 +252,32 @@ def init_db(db_path: Path) -> sqlite3.Connection:
             (key, prior, now),
         )
     conn.commit()
+    ident = _db_identity(db_path)
+    if ident is not None:
+        with _INIT_LOCK:
+            _INITIALIZED_DBS.add(ident)
     return conn
 
 
 @contextmanager
 def db_session(db_path: Path) -> Iterator[sqlite3.Connection]:
-    conn = init_db(db_path)
+    ident = _db_identity(db_path)
+    if ident is not None and ident in _INITIALIZED_DBS:
+        conn = connect(db_path)
+    else:
+        with _INIT_LOCK:
+            ident = _db_identity(db_path)
+            if ident is not None and ident in _INITIALIZED_DBS:
+                conn = connect(db_path)
+            else:
+                conn = init_db(db_path)
     try:
         yield conn
-        conn.commit()
+        if conn.in_transaction:
+            conn.commit()
     except Exception:
-        conn.rollback()
+        if conn.in_transaction:
+            conn.rollback()
         raise
     finally:
         conn.close()
