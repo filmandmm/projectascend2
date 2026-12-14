@@ -241,7 +241,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         should_run = not first_run
                         if first_run:
                             with db_session(cfg.db_path) as conn:
-                                count = int(conn.execute("SELECT COUNT(*) FROM postings").fetchone()[0])
+                                count = int(
+                                    conn.execute(
+                                        "SELECT COUNT(*) FROM postings WHERE status = 'active' AND source_type != 'manual'"
+                                    ).fetchone()[0]
+                                )
                             should_run = count == 0
                             first_run = False
                         if should_run and sync_lock.acquire(blocking=False):

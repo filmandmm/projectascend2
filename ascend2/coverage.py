@@ -177,6 +177,14 @@ def _epoch_ms_to_iso(val: Any) -> str | None:
         return None
 
 
+def _safe_json(resp: httpx.Response) -> Any | None:
+    """Parse JSON response safely, returning None on HTML/empty/malformed bodies."""
+    try:
+        return resp.json()
+    except ValueError:
+        return None
+
+
 # ---------------------------------------------------------------------------
 # Structured ATS & Public Feed Adapters
 # ---------------------------------------------------------------------------
@@ -190,7 +198,9 @@ def fetch_greenhouse(
     resp, status, code = _polite_get(client, url, params={"content": "true"})
     if resp is None:
         return [], status, code
-    data = resp.json()
+    data = _safe_json(resp)
+    if not isinstance(data, dict):
+        return [], "error", code
     jobs = data.get("jobs") or []
     out: list[dict[str, Any]] = []
     for j in jobs:
@@ -236,7 +246,9 @@ def fetch_ashby(
     resp, status, code = _polite_get(client, url, params={"includeCompensation": "true"})
     if resp is None:
         return [], status, code
-    data = resp.json()
+    data = _safe_json(resp)
+    if not isinstance(data, dict):
+        return [], "error", code
     jobs = data.get("jobs") or []
     out: list[dict[str, Any]] = []
     for j in jobs:
@@ -287,7 +299,10 @@ def fetch_lever(
     resp, status, code = _polite_get(client, url, params={"mode": "json"})
     if resp is None:
         return [], status, code
-    jobs = resp.json() if isinstance(resp.json(), list) else []
+    parsed = _safe_json(resp)
+    if parsed is None:
+        return [], "error", code
+    jobs = parsed if isinstance(parsed, list) else []
     out: list[dict[str, Any]] = []
     for j in jobs:
         title = str(j.get("text") or "").strip()
@@ -336,7 +351,10 @@ def fetch_smartrecruiters(
     resp, status, code = _polite_get(client, url, params={"limit": 50})
     if resp is None:
         return [], status, code
-    items = (resp.json() or {}).get("content") or []
+    payload = _safe_json(resp)
+    if not isinstance(payload, dict):
+        return [], "error", code
+    items = payload.get("content") or []
     out: list[dict[str, Any]] = []
     for item in items:
         title = str(item.get("name") or "").strip()
@@ -348,13 +366,14 @@ def fetch_smartrecruiters(
         clean_text = ""
         apply_url = f"https://jobs.smartrecruiters.com/{slug}/{pid}"
         if d_resp is not None:
-            dj = d_resp.json()
-            apply_url = str(dj.get("applyUrl") or apply_url)
-            secs = ((dj.get("jobAd") or {}).get("sections") or {})
-            clean_text = "\n".join(
-                html_to_clean_text(str((secs.get(k) or {}).get("text") or ""))
-                for k in ("companyDescription", "jobDescription", "qualifications", "additionalInformation")
-            ).strip()
+            dj = _safe_json(d_resp)
+            if isinstance(dj, dict):
+                apply_url = str(dj.get("applyUrl") or apply_url)
+                secs = ((dj.get("jobAd") or {}).get("sections") or {})
+                clean_text = "\n".join(
+                    html_to_clean_text(str((secs.get(k) or {}).get("text") or ""))
+                    for k in ("companyDescription", "jobDescription", "qualifications", "additionalInformation")
+                ).strip()
         loc_obj = item.get("location") or {}
         loc_raw = ", ".join(p for p in [loc_obj.get("city"), loc_obj.get("region"), loc_obj.get("country")] if p)
         if loc_obj.get("remote"):
@@ -392,7 +411,10 @@ def fetch_pinpoint(
     resp, status, code = _polite_get(client, url)
     if resp is None:
         return [], status, code
-    jobs = (resp.json() or {}).get("data") or []
+    payload = _safe_json(resp)
+    if not isinstance(payload, dict):
+        return [], "error", code
+    jobs = payload.get("data") or []
     out: list[dict[str, Any]] = []
     for j in jobs:
         title = str(j.get("title") or "").strip()
@@ -441,7 +463,10 @@ def fetch_workable(
             return [], "error", resp.status_code
     except httpx.HTTPError:
         return [], "error", None
-    results = (resp.json() or {}).get("results") or []
+    payload = _safe_json(resp)
+    if not isinstance(payload, dict):
+        return [], "error", resp.status_code
+    results = payload.get("results") or []
     out: list[dict[str, Any]] = []
     for j in results[:40]:
         title = str(j.get("title") or "").strip()
@@ -457,10 +482,11 @@ def fetch_workable(
         d_resp, _, _ = _polite_get(client, f"https://apply.workable.com/api/v2/accounts/{slug}/jobs/{shortcode}")
         clean_text = ""
         if d_resp is not None:
-            dj = d_resp.json()
-            clean_text = "\n".join(
-                html_to_clean_text(str(dj.get(k) or "")) for k in ("description", "requirements", "benefits")
-            ).strip()
+            dj = _safe_json(d_resp)
+            if isinstance(dj, dict):
+                clean_text = "\n".join(
+                    html_to_clean_text(str(dj.get(k) or "")) for k in ("description", "requirements", "benefits")
+                ).strip()
         out.append(
             {
                 "posting_id": _make_id(f"workable:{slug}:{shortcode}"),
@@ -495,7 +521,10 @@ def fetch_bamboohr(
     resp, status, code = _polite_get(client, url, headers={"Accept": "application/json"})
     if resp is None:
         return [], status, code
-    items = (resp.json() or {}).get("result") or []
+    payload = _safe_json(resp)
+    if not isinstance(payload, dict):
+        return [], "error", code
+    items = payload.get("result") or []
     out: list[dict[str, Any]] = []
     for j in items[:40]:
         title = str(j.get("jobOpeningName") or "").strip()
@@ -506,7 +535,8 @@ def fetch_bamboohr(
         d_resp, _, _ = _polite_get(client, detail_url, headers={"Accept": "application/json"})
         clean_text = ""
         if d_resp is not None:
-            dj = (d_resp.json() or {}).get("result", {}).get("jobOpening") or {}
+            d_payload = _safe_json(d_resp)
+            dj = (d_payload.get("result", {}) if isinstance(d_payload, dict) else {}).get("jobOpening") or {}
             clean_text = html_to_clean_text(str(dj.get("description") or ""))
         loc_obj = j.get("location") or {}
         loc_raw = ", ".join(p for p in [loc_obj.get("city"), loc_obj.get("state")] if p)
@@ -547,7 +577,10 @@ def fetch_breezy(
     resp, status, code = _polite_get(client, url, headers={"Accept": "application/json"})
     if resp is None:
         return [], status, code
-    items = resp.json() if isinstance(resp.json(), list) else []
+    parsed = _safe_json(resp)
+    if parsed is None:
+        return [], "error", code
+    items = parsed if isinstance(parsed, list) else []
     out: list[dict[str, Any]] = []
     for j in items[:40]:
         title = str(j.get("name") or "").strip()
@@ -631,8 +664,10 @@ def fetch_workday_cxs(
                 continue
         except httpx.HTTPError:
             continue
+        data = _safe_json(resp)
+        if not isinstance(data, dict):
+            continue
         any_readable = True
-        data = resp.json() or {}
         for item in data.get("jobPostings") or []:
             ext_path = str(item.get("externalPath") or "").strip()
             title = str(item.get("title") or "").strip()
@@ -665,7 +700,8 @@ def fetch_workday_cxs(
         if d_resp is None:
             continue
 
-        dj = (d_resp.json() or {}).get("jobPostingInfo") or {}
+        d_payload = _safe_json(d_resp)
+        dj = (d_payload if isinstance(d_payload, dict) else {}).get("jobPostingInfo") or {}
         req_id = str(dj.get("jobReqId") or item.get("bulletFields", [""])[0] or _make_id(ext_path))
         remote_type = str(dj.get("remoteType") or "")
         desc_html = str(dj.get("jobDescription") or "")
@@ -773,7 +809,8 @@ def fetch_jobicy(client: httpx.Client) -> tuple[list[dict[str, Any]], str, int |
             return out, "blocked", code
         if resp is None:
             continue
-        for j in (resp.json() or {}).get("jobs") or []:
+        jc_payload = _safe_json(resp)
+        for j in (jc_payload if isinstance(jc_payload, dict) else {}).get("jobs") or []:
             jid = str(j.get("id") or j.get("url") or "")
             if not jid or jid in seen_ids:
                 continue
@@ -839,7 +876,8 @@ def fetch_remotive(client: httpx.Client) -> tuple[list[dict[str, Any]], str, int
             return out, "blocked", code
         if resp is None:
             continue
-        for j in (resp.json() or {}).get("jobs") or []:
+        jc_payload = _safe_json(resp)
+        for j in (jc_payload if isinstance(jc_payload, dict) else {}).get("jobs") or []:
             jid = str(j.get("id") or j.get("url") or "")
             if not jid or jid in seen_ids:
                 continue
@@ -903,7 +941,9 @@ def fetch_himalayas(
             return out, "blocked", code
         if resp is None:
             break
-        payload = resp.json() or {}
+        payload = _safe_json(resp)
+        if not isinstance(payload, dict):
+            break
         jobs = payload.get("jobs") or []
         if not jobs:
             break
@@ -1053,7 +1093,10 @@ def fetch_usajobs(
     )
     if resp is None:
         return [], status, code
-    items = (((resp.json() or {}).get("SearchResult") or {}).get("SearchResultItems") or [])
+    u_payload = _safe_json(resp)
+    if not isinstance(u_payload, dict):
+        return [], "error", code
+    items = ((u_payload.get("SearchResult") or {}).get("SearchResultItems") or [])
     out: list[dict[str, Any]] = []
     for item in items:
         d = item.get("MatchedObjectDescriptor") or {}
@@ -1111,7 +1154,8 @@ def fetch_jooble(
                 continue
         except httpx.HTTPError:
             continue
-        for j in (resp.json() or {}).get("jobs") or []:
+        jc_payload = _safe_json(resp)
+        for j in (jc_payload if isinstance(jc_payload, dict) else {}).get("jobs") or []:
             title = str(j.get("title") or "").strip()
             link = str(j.get("link") or "").strip()
             if not title or not link:
@@ -1336,31 +1380,30 @@ def run_collection_session(
             # Stage 1a: Free public remote APIs & optional feeds (fast, always runs)
             if include_feeds:
                 for feed in universe.get("feeds", []):
-                    f_jobs, f_st, _ = fetch_rss_feed(client, feed)
+                    try:
+                        f_jobs, f_st, _ = fetch_rss_feed(client, feed)
+                    except Exception as exc:
+                        errors.append(f"feed {feed.get('name', 'rss')}: {type(exc).__name__}")
+                        continue
                     if f_st == "readable":
                         for j in f_jobs:
                             upsert_posting(conn, j)
                             discovered += 1
-                jc_jobs, _, _ = fetch_jobicy(client)
-                for j in jc_jobs:
-                    upsert_posting(conn, j)
-                    discovered += 1
-                rem_jobs, _, _ = fetch_remotive(client)
-                for j in rem_jobs:
-                    upsert_posting(conn, j)
-                    discovered += 1
-                him_jobs, _, _ = fetch_himalayas(client, max_pages=6)
-                for j in him_jobs:
-                    upsert_posting(conn, j)
-                    discovered += 1
-                u_jobs, _, _ = fetch_usajobs(client, settings)
-                for j in u_jobs:
-                    upsert_posting(conn, j)
-                    discovered += 1
-                j_jobs, _, _ = fetch_jooble(client, settings)
-                for j in j_jobs:
-                    upsert_posting(conn, j)
-                    discovered += 1
+                for feed_name, feed_fn in (
+                    ("jobicy", lambda: fetch_jobicy(client)),
+                    ("remotive", lambda: fetch_remotive(client)),
+                    ("himalayas", lambda: fetch_himalayas(client, max_pages=6)),
+                    ("usajobs", lambda: fetch_usajobs(client, settings)),
+                    ("jooble", lambda: fetch_jooble(client, settings)),
+                ):
+                    try:
+                        f_jobs, _, _ = feed_fn()
+                    except Exception as exc:
+                        errors.append(f"feed {feed_name}: {type(exc).__name__}")
+                        continue
+                    for j in f_jobs:
+                        upsert_posting(conn, j)
+                        discovered += 1
                 conn.commit()
 
             # Stage 1b: Fresh Discovery across direct ATS + Workday boards (bounded by discovery_budget)
@@ -1370,43 +1413,47 @@ def run_collection_session(
                     break
                 emp_id = _make_id(f"{emp['ats']}:{emp['slug']}")
                 ats = emp["ats"]
-                if ats == "greenhouse":
-                    jobs, st, code = fetch_greenhouse(client, emp)
-                elif ats == "ashby":
-                    jobs, st, code = fetch_ashby(client, emp)
-                elif ats == "lever":
-                    jobs, st, code = fetch_lever(client, emp)
-                elif ats == "smartrecruiters":
-                    jobs, st, code = fetch_smartrecruiters(client, emp)
-                elif ats == "pinpoint":
-                    jobs, st, code = fetch_pinpoint(client, emp)
-                elif ats == "workable":
-                    jobs, st, code = fetch_workable(client, emp)
-                elif ats == "bamboohr":
-                    jobs, st, code = fetch_bamboohr(client, emp)
-                elif ats == "breezy":
-                    jobs, st, code = fetch_breezy(client, emp)
-                elif ats == "workday":
-                    seg = emp.get("segment", "")
-                    if seg in {
-                        "edtech_curriculum_assessment",
-                        "edtech_partnerships_solutions",
-                        "civic_workforce_nonprofit",
-                        "sports_governance_and_tech_academy",
-                    }:
-                        wd_queries = ("", "learning", "program")
-                        wd_max = 10
-                    elif seg == "ky_public_and_adult_ed":
-                        wd_queries = ("instructional", "program", "curriculum", "coordinator")
-                        wd_max = 10
+                try:
+                    if ats == "greenhouse":
+                        jobs, st, code = fetch_greenhouse(client, emp)
+                    elif ats == "ashby":
+                        jobs, st, code = fetch_ashby(client, emp)
+                    elif ats == "lever":
+                        jobs, st, code = fetch_lever(client, emp)
+                    elif ats == "smartrecruiters":
+                        jobs, st, code = fetch_smartrecruiters(client, emp)
+                    elif ats == "pinpoint":
+                        jobs, st, code = fetch_pinpoint(client, emp)
+                    elif ats == "workable":
+                        jobs, st, code = fetch_workable(client, emp)
+                    elif ats == "bamboohr":
+                        jobs, st, code = fetch_bamboohr(client, emp)
+                    elif ats == "breezy":
+                        jobs, st, code = fetch_breezy(client, emp)
+                    elif ats == "workday":
+                        seg = emp.get("segment", "")
+                        if seg in {
+                            "edtech_curriculum_assessment",
+                            "edtech_partnerships_solutions",
+                            "civic_workforce_nonprofit",
+                            "sports_governance_and_tech_academy",
+                        }:
+                            wd_queries = ("", "learning", "program")
+                            wd_max = 10
+                        elif seg == "ky_public_and_adult_ed":
+                            wd_queries = ("instructional", "program", "curriculum", "coordinator")
+                            wd_max = 10
+                        else:
+                            wd_queries = ("instructional", "remote", "curriculum")
+                            wd_max = 7
+                        jobs, st, code = fetch_workday_cxs(
+                            client, emp, limit=20, max_details=wd_max, search_queries=wd_queries
+                        )
                     else:
-                        wd_queries = ("instructional", "remote", "curriculum")
-                        wd_max = 7
-                    jobs, st, code = fetch_workday_cxs(
-                        client, emp, limit=20, max_details=wd_max, search_queries=wd_queries
-                    )
-                else:
+                        jobs, st, code = [], "error", None
+                except Exception as exc:
                     jobs, st, code = [], "error", None
+                    errors.append(f"{emp['name']} ({ats}): {type(exc).__name__}")
 
                 employers_checked += 1
                 fresh_24h = 0

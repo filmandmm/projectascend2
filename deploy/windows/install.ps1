@@ -85,15 +85,23 @@ try {
 }
 
 if (-not $NoSchedule) {
-    Say "7/8 Registering Windows Task Scheduler jobs (ASCEND2 App & ASCEND2 Research)"
+    Say "7/8 Registering Windows Task Scheduler jobs (ASCEND2 App, Watchdog & Research)"
     $RunApp = Join-Path $AppDir "deploy\windows\run_app.ps1"
+    $RunWatch = Join-Path $AppDir "deploy\windows\watchdog.ps1"
     $RunRes = Join-Path $AppDir "deploy\windows\run_research.ps1"
 
-    $appAction = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$RunApp`" -InstallDir `"$InstallDir`"" -WorkingDirectory $AppDir
+    $appAction = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$RunApp`" -InstallDir `"$InstallDir`" -Port $Port" -WorkingDirectory $AppDir
     $appTrigger = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
     $appSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Seconds 0) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1)
     $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
     Register-ScheduledTask -TaskName "ASCEND2 App" -Action $appAction -Trigger $appTrigger -Settings $appSettings -Principal $principal -Force | Out-Null
+
+    $watchAction = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$RunWatch`" -InstallDir `"$InstallDir`" -Port $Port" -WorkingDirectory $AppDir
+    $watchStart = (Get-Date).AddMinutes(1)
+    $watchTrigger = New-ScheduledTaskTrigger -Once -At $watchStart -RepetitionInterval (New-TimeSpan -Minutes 5) -RepetitionDuration (New-TimeSpan -Days 3650)
+    $watchLogon = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
+    $watchSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 4)
+    Register-ScheduledTask -TaskName "ASCEND2 Watchdog" -Action $watchAction -Trigger @($watchTrigger, $watchLogon) -Settings $watchSettings -Principal $principal -Force | Out-Null
 
     $resAction = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$RunRes`" -InstallDir `"$InstallDir`"" -WorkingDirectory $AppDir
     $resDaily = New-ScheduledTaskTrigger -Daily -At "00:05"

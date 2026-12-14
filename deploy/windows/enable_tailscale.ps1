@@ -4,7 +4,8 @@ Maps https://<pc>.<tailnet>.ts.net privately to 127.0.0.1:8766 and locks ASCEND_
 #>
 param(
     [string]$InstallDir = "C:\ProjectAscend2",
-    [int]$Port = 8766
+    [int]$Port = 8766,
+    [int]$HttpsPort = 8766
 )
 
 $ErrorActionPreference = "Stop"
@@ -38,9 +39,15 @@ if (Test-Path $EnvFile) {
 $lines += "ASCEND_ALLOWED_LOGINS=$login"
 [System.IO.File]::WriteAllLines($EnvFile, [string[]]$lines)
 
-& $ts serve --bg $Port
+if ($HttpsPort -eq 443) {
+    & $ts serve --bg "http://127.0.0.1:$Port"
+    $urlDisplay = "https://$dns/"
+} else {
+    & $ts serve --bg --https=$HttpsPort "http://127.0.0.1:$Port"
+    $urlDisplay = "https://${dns}:${HttpsPort}/"
+}
 if (Get-ScheduledTask -TaskName "ASCEND2 App" -ErrorAction SilentlyContinue) {
     Stop-ScheduledTask -TaskName "ASCEND2 App" -ErrorAction SilentlyContinue
     Start-ScheduledTask -TaskName "ASCEND2 App"
 }
-Write-Host "Tailscale Serve mapped privately to https://$dns/ (allowed login: $login)" -ForegroundColor Green
+Write-Host "Tailscale Serve mapped privately to $urlDisplay (allowed login: $login)" -ForegroundColor Green

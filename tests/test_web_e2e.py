@@ -238,3 +238,35 @@ def test_confirmed_submitted_applications_seeded_idempotently(tmp_path: Path):
     apps2 = client2.get("/api/applications").json()["applications"]
     assert len(apps2) == 19
     assert next(a for a in apps2 if a["posting_id"] == first_pid)["status"] == "interview"
+
+
+def test_auto_refresh_triggers_on_fresh_db_even_with_seeded_applications(tmp_path: Path, monkeypatch):
+    """Seeded closed/manual submitted applications must not block initial live discovery."""
+    import threading
+
+    import ascend2.web.app as web_app
+
+    called = threading.Event()
+
+    def fake_collect(conn, **kwargs):
+        called.set()
+        return {"discovered": 0, "evaluated": 0}
+
+    monkeypatch.setenv("ASCEND_AUTO_REFRESH", "1")
+    monkeypatch.setattr(web_app, "run_collection_session", fake_collect)
+    monkeypatch.setattr(web_app, "export_status_snapshot", lambda conn, cfg: None)
+
+    orig_wait = threading.Event.wait
+
+    def fast_wait(self, timeout=None):
+        if timeout == 5.0:
+            return orig_wait(self, 0.01)
+        return orig_wait(self, timeout)
+
+    monkeypatch.setattr(threading.Event, "wait", fast_wait)
+
+    cfg = get_settings(root_dir=tmp_path)
+    app = create_app(cfg)
+    with TestClient(app) as client:
+        assert client.get("/api/health").status_code == 200
+        assert called.wait(timeout=3.0) is True

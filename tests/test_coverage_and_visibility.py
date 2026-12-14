@@ -8,6 +8,7 @@ import httpx
 
 from ascend2.config import get_settings
 from ascend2.coverage import (
+    fetch_bamboohr,
     fetch_greenhouse,
     fetch_workday_cxs,
     load_universe,
@@ -112,3 +113,17 @@ def test_universe_seeding_and_status_snapshot_export(tmp_path: Path):
     assert snap_path.exists()
     assert health_path.exists()
     assert len(snap["coverage_by_segment"]) == 6
+
+
+def test_bamboohr_handles_non_json_http_200_gracefully():
+    transport = httpx.MockTransport(
+        lambda req: httpx.Response(200, text="<html><body>Maintenance</body></html>")
+    )
+    with httpx.Client(transport=transport) as client:
+        jobs, status, code = fetch_bamboohr(
+            client,
+            {"name": "Example Org", "slug": "example", "segment": "civic_workforce_nonprofit"},
+        )
+    assert jobs == []
+    assert status == "error"
+    assert code == 200

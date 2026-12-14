@@ -34,6 +34,7 @@ function Rollback([string]$reason) {
         git reset --hard $prevSha | Out-Null
     }
     try { Enable-ScheduledTask -TaskName "ASCEND2 Research" -ErrorAction SilentlyContinue | Out-Null } catch {}
+    try { Enable-ScheduledTask -TaskName "ASCEND2 Watchdog" -ErrorAction SilentlyContinue | Out-Null } catch {}
     try { Start-ScheduledTask -TaskName "ASCEND2 App" -ErrorAction SilentlyContinue | Out-Null } catch {}
     try { & $Vpy -m ascend2 snapshot | Out-Null } catch {}
     Pop-Location
@@ -42,6 +43,10 @@ function Rollback([string]$reason) {
 
 try {
     Say "1/6 Pausing scheduled tasks cleanly"
+    if (Get-ScheduledTask -TaskName "ASCEND2 Watchdog" -ErrorAction SilentlyContinue) {
+        Disable-ScheduledTask -TaskName "ASCEND2 Watchdog" | Out-Null
+        Stop-ScheduledTask -TaskName "ASCEND2 Watchdog" -ErrorAction SilentlyContinue
+    }
     if (Get-ScheduledTask -TaskName "ASCEND2 Research" -ErrorAction SilentlyContinue) {
         Disable-ScheduledTask -TaskName "ASCEND2 Research" | Out-Null
         Stop-ScheduledTask -TaskName "ASCEND2 Research" -ErrorAction SilentlyContinue
@@ -49,6 +54,8 @@ try {
     if (Get-ScheduledTask -TaskName "ASCEND2 App" -ErrorAction SilentlyContinue) {
         Stop-ScheduledTask -TaskName "ASCEND2 App" -ErrorAction SilentlyContinue
     }
+    $supProcs = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -match "ProjectAscend2\\app\\deploy\\windows\\run_app\.ps1" }
+    foreach ($p in $supProcs) { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue }
     $appProcs = Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -match "ascend2 serve" }
     foreach ($p in $appProcs) { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue }
 
@@ -76,6 +83,9 @@ try {
     if ($LASTEXITCODE -ne 0) { Rollback "Re-evaluation failed." }
     if (Get-ScheduledTask -TaskName "ASCEND2 Research" -ErrorAction SilentlyContinue) {
         Enable-ScheduledTask -TaskName "ASCEND2 Research" | Out-Null
+    }
+    if (Get-ScheduledTask -TaskName "ASCEND2 Watchdog" -ErrorAction SilentlyContinue) {
+        Enable-ScheduledTask -TaskName "ASCEND2 Watchdog" | Out-Null
     }
     if (Get-ScheduledTask -TaskName "ASCEND2 App" -ErrorAction SilentlyContinue) {
         Start-ScheduledTask -TaskName "ASCEND2 App"
