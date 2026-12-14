@@ -65,21 +65,24 @@ class Settings:
 def get_settings(root_dir: Path | None = None) -> Settings:
     """Resolve runtime settings from environment and local gitignored keys/ascend.env."""
     base = Path(root_dir) if root_dir else Path(os.environ.get("ASCEND_ROOT", REPO_ROOT))
-    env_candidates = [
-        Path(os.environ["ASCEND_ENV_FILE"]) if os.environ.get("ASCEND_ENV_FILE") else None,
-        base / "keys" / "ascend.env",
-        REPO_ROOT / "keys" / "ascend.env",
-    ]
+    if root_dir is None:
+        env_candidates = [
+            Path(os.environ["ASCEND_ENV_FILE"]) if os.environ.get("ASCEND_ENV_FILE") else None,
+            base / "keys" / "ascend.env",
+            REPO_ROOT / "keys" / "ascend.env",
+        ]
+    else:
+        env_candidates = [base / "keys" / "ascend.env"]
     for candidate in env_candidates:
         if candidate is not None and candidate.exists():
             load_env_file(candidate)
             break
 
-    data_dir = Path(os.environ.get("ASCEND_DATA", base / "data"))
-    logs_dir = Path(os.environ.get("ASCEND_LOGS", base / "logs"))
-    backups_dir = Path(os.environ.get("ASCEND_BACKUPS", base / "backups"))
-    exports_dir = Path(os.environ.get("ASCEND_EXPORTS", base / "exports"))
-    db_path = Path(os.environ.get("ASCEND_DB", data_dir / "ascend2.db"))
+    data_dir = Path(os.environ.get("ASCEND_DATA", base / "data")) if root_dir is None else (base / "data")
+    logs_dir = Path(os.environ.get("ASCEND_LOGS", base / "logs")) if root_dir is None else (base / "logs")
+    backups_dir = Path(os.environ.get("ASCEND_BACKUPS", base / "backups")) if root_dir is None else (base / "backups")
+    exports_dir = Path(os.environ.get("ASCEND_EXPORTS", base / "exports")) if root_dir is None else (base / "exports")
+    db_path = Path(os.environ.get("ASCEND_DB", data_dir / "ascend2.db")) if root_dir is None else (data_dir / "ascend2.db")
     policy_path = Path(os.environ.get("ASCEND_POLICY_PATH", REPO_ROOT / "config" / "policy.yaml"))
     universe_path = Path(
         os.environ.get("ASCEND_UNIVERSE_PATH", REPO_ROOT / "config" / "universe.yaml")

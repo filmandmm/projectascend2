@@ -71,8 +71,16 @@ try {
     Say "4/6 Updating dependencies and running tests + policy diff + shadow compare"
     & $Vpy -m pip install -r requirements.txt -q
     if ($LASTEXITCODE -ne 0) { Rollback "pip install failed." }
-    & $Vpy -m pytest -q
-    if ($LASTEXITCODE -ne 0) { Rollback "Automated test suite failed after update." }
+    # Isolate pytest from production keys\ascend.env
+    $savedEnvFile = $env:ASCEND_ENV_FILE
+    $env:ASCEND_ENV_FILE = ""
+    try {
+        & $Vpy -m pytest -q
+        $pytestRc = $LASTEXITCODE
+    } finally {
+        $env:ASCEND_ENV_FILE = $savedEnvFile
+    }
+    if ($pytestRc -ne 0) { Rollback "Automated test suite failed after update." }
     & $Vpy -m ascend2 policy diff
     if ($LASTEXITCODE -ne 0) { Rollback "policy diff failed." }
     & $Vpy -m ascend2 shadow compare | Out-Null
